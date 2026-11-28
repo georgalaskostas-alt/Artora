@@ -14,16 +14,19 @@ struct StudioView: View {
     private var file: URL { URL.documentsDirectory.appendingPathComponent("studio.pkdrawing") }
     var body: some View {
         VStack(spacing: 12) {
+            Text(greek ? "Ο δημιουργικός σου χώρος" : "Your creative space").font(.title2.bold()).frame(maxWidth: .infinity, alignment: .leading)
             HStack {
                 ColorPicker(greek ? "Χρώμα" : "Color", selection: $color, supportsOpacity: false)
-                Button { eraser.toggle() } label: { Image(systemName: eraser ? "eraser.fill" : "eraser") }
-                Button { canvas.undoManager?.undo() } label: { Image(systemName:"arrow.uturn.backward") }
-                Button { canvas.undoManager?.redo() } label: { Image(systemName:"arrow.uturn.forward") }
-                Button { showClear = true } label: { Image(systemName:"trash") }
+                Button { eraser.toggle() } label: { Image(systemName: eraser ? "eraser.fill" : "eraser") }.accessibilityLabel(greek ? "Γόμα" : "Eraser").accessibilityAddTraits(eraser ? .isSelected : [])
+                Button { canvas.undoManager?.undo() } label: { Image(systemName:"arrow.uturn.backward") }.accessibilityLabel(greek ? "Αναίρεση" : "Undo")
+                Button { canvas.undoManager?.redo() } label: { Image(systemName:"arrow.uturn.forward") }.accessibilityLabel(greek ? "Επανάληψη" : "Redo")
+                Button { showClear = true } label: { Image(systemName:"trash") }.accessibilityLabel(greek ? "Καθαρισμός" : "Clear")
             }
+            HStack { Text(greek ? "Πάχος γραμμής" : "Stroke width").font(.caption); Spacer(); Text(width.formatted(.number.precision(.fractionLength(1)))).font(.caption.monospacedDigit()) }
             Slider(value: $width, in: 1...20).accessibilityLabel(greek ? "Πάχος" : "Stroke width")
             StudioCanvas(canvas: canvas, color: color, width: width, eraser: eraser)
                 .clipShape(RoundedRectangle(cornerRadius: 18))
+                .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(ArtoraTheme.accent.opacity(0.25)).allowsHitTesting(false) }
             Button(greek ? "Αποθήκευση" : "Save drawing") { save() }.buttonStyle(.borderedProminent)
             Button(greek ? "Προσθήκη στη συλλογή" : "Add to gallery") {
                 guard !canvas.drawing.strokes.isEmpty else { return }
@@ -44,6 +47,8 @@ struct StudioView: View {
             Text(status).font(.caption)
         }
         .padding()
+        .foregroundStyle(ArtoraTheme.ink)
+        .background(ArtoraTheme.paper.ignoresSafeArea())
         .navigationTitle(greek ? "Εργαστήριο" : "Studio")
         .onAppear { if let data = try? Data(contentsOf: file), let drawing = try? PKDrawing(data: data) { canvas.drawing = drawing } }
         .confirmationDialog(greek ? "Διαγραφή σχεδίου;" : "Clear drawing?", isPresented: $showClear) {
