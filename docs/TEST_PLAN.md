@@ -47,3 +47,5 @@ Test persistence, resume, completion, deletion, invalid stage counts, corrupt fi
 
 ## Premium UI
 Check search combined with category filters, empty results, featured lesson navigation, lesson scroll on small screens and accessibility sizes, light/dark contrast and VoiceOver selection.
+
+Check studio toolbar accessibility, stroke width display, drawing and save regression, saved lesson thumbnails and progress, coach readability, and progress totals in both languages.
