@@ -3,10 +3,11 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var progress: ProgressStore
     @State private var selectedCategory: LessonCategory?
+    @State private var search = ""
 
     private var language: LearningLanguage { progress.preferredLanguage }
     private var shownLessons: [Lesson] {
-        LessonCatalog.lessons.filter { selectedCategory == nil || $0.category == selectedCategory }
+        LessonCatalog.lessons.filter { (selectedCategory == nil || $0.category == selectedCategory) && (search.isEmpty || $0.title(for: language).localizedCaseInsensitiveContains(search)) }
     }
 
     var body: some View {
@@ -31,7 +32,7 @@ struct HomeView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 15) {
-                        Text(language == .greek ? "Ο δικός σου καμβάς" : "Your drawing journey")
+                        Label(language == .greek ? "Ο δικός σου καμβάς" : "Your drawing journey", systemImage: "sparkles")
                             .font(.title3.bold())
                         Text(language == .greek ? "Πάρε χαρτί και μολύβι. Μια γραμμή τη φορά." : "Grab paper and a pencil. One line at a time.")
                             .foregroundStyle(.secondary)
@@ -42,12 +43,25 @@ struct HomeView: View {
                     }
                     .padding(22)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .foregroundStyle(ArtoraTheme.ink)
                     .background(ArtoraTheme.soft, in: RoundedRectangle(cornerRadius: 26))
 
                     if let next = LearningPath.next(in: LessonCatalog.lessons, completed: progress.completedIDs, preferred: selectedCategory) {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(language == .greek ? "Επόμενο για εσένα" : "Next for you").font(.headline)
-                            NavigationLink(value: next) { LessonCard(lesson: next, language: language, complete: false) }.buttonStyle(.plain)
+                            NavigationLink(value: next) {
+                                VStack(alignment: .leading, spacing: 14) {
+                                    SketchIllustration(lessonID: next.id, step: next.steps.count - 1)
+                                        .frame(height: 180).frame(maxWidth: .infinity)
+                                        .background(ArtoraTheme.soft, in: RoundedRectangle(cornerRadius: 22))
+                                        .accessibilityHidden(true)
+                                    Text(next.title(for: language)).font(.title2.bold())
+                                    Label(language == .greek ? "Ξεκίνα το μάθημα" : "Start lesson", systemImage: "arrow.right.circle.fill")
+                                        .font(.headline).foregroundStyle(ArtoraTheme.accent)
+                                }.padding(16).frame(maxWidth: .infinity, alignment: .leading)
+                                    .foregroundStyle(ArtoraTheme.ink)
+                                    .background(.white, in: RoundedRectangle(cornerRadius: 28))
+                            }.buttonStyle(.plain)
                         }
                     }
                     HStack {
@@ -72,6 +86,9 @@ struct HomeView: View {
                         }
                     }
 
+                    TextField(language == .greek ? "Αναζήτηση μαθημάτων" : "Search lessons", text: $search)
+                        .padding(14).foregroundStyle(ArtoraTheme.ink).background(.white, in: RoundedRectangle(cornerRadius: 16))
+                    if shownLessons.isEmpty { Text(language == .greek ? "Δεν βρέθηκαν μαθήματα" : "No lessons found").foregroundStyle(ArtoraTheme.ink) }
                     LazyVStack(spacing: 12) {
                         ForEach(shownLessons) { lesson in
                             NavigationLink(value: lesson) {
@@ -101,6 +118,7 @@ struct HomeView: View {
                 .foregroundStyle(selectedCategory == category ? Color.white : ArtoraTheme.ink)
                 .background(selectedCategory == category ? ArtoraTheme.accent : Color.white,
                             in: Capsule())
+                .accessibilityAddTraits(selectedCategory == category ? .isSelected : [])
         }
     }
 }
