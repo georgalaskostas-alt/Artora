@@ -19,7 +19,7 @@ enum ExtraIllustrations {
             return [Path(CGRect(x:65,y:100,width:110,height:110)),l([[50,100,120,35,190,100,50,100]]),Path { p in p.addRect(CGRect(x:105,y:155,width:30,height:55)); p.addRect(CGRect(x:78,y:120,width:24,height:24)) }]
         case "cube":
             return [Path(CGRect(x:45,y:85,width:100,height:100)),l([[45,85,90,40],[145,85,190,40],[145,185,190,140]]),l([[90,40,190,40,190,140]])]
-        default: return []
+        default: return ExpandedIllustrations.paths(for: id)
         }
     }
 }
