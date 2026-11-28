@@ -25,5 +25,6 @@
 | Rule-based drawing coach | P4 | Prototype, unverified | Advice rules and human review |
 | Photo lesson generator | P7 | Prototype, unverified | Progressive edges and photo QA |
 | Foreground isolation | P7 | Prototype, unverified | Device Vision mask and fallback QA |
-
 | Geometric construction guides | P7 | Prototype, unverified | Bounds tests and visual QA |
+
+| Personal lesson library | P7 | Implemented, unverified | Save, resume, complete, delete |
