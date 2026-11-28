@@ -44,3 +44,6 @@ Test blank and malformed input, bounding box placement and four-stage navigation
 
 ## Personal lessons
 Test persistence, resume, completion, deletion, invalid stage counts, corrupt files and relaunch. Check storage failures and large collections on device.
+
+## Premium UI
+Check search combined with category filters, empty results, featured lesson navigation, lesson scroll on small screens and accessibility sizes, light/dark contrast and VoiceOver selection.
