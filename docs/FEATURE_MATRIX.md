@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Original SwiftUI app shell | P0 | Implemented, unverified build | CI + Xcode build |
 | Greek/English in-app language selection | P0 | Implemented, unverified build | Labels and lesson instructions switch |
-| Original sample lesson catalog | P0 | Implemented, unverified build | 8 lessons display |
+| Original sample lesson catalog | P0 | Implemented, unverified build | 14 lessons display |
 | Guided lesson steps | P0 | Implemented, unverified build | Next/back through steps |
 | Persisted completion | P0 | Implemented, unverified build | Unit test + relaunch |
 | Single premium direction (delegated choice) | P1 | Implemented, unverified | Visual selection |
@@ -13,7 +13,7 @@
 | PencilKit studio | P5 | Implemented, unverified | Draw, undo, save |
 | Offline lessons | P2 | Partially supported, unverified | No connectivity needed for sample text |
 | Subscriptions | P7 | Planned | StoreKit sandbox tests |
-| Original incremental illustrations | P2 | Implemented, unverified | Eight lessons |
+| Original incremental illustrations | P2 | Implemented, unverified | Fourteen lessons |
 | Paper perspective correction | P3 | Prototype, unverified | Device image tests |
 | Onboarding and tab navigation | P1 | Implemented, unverified | UI tests |
 | Experimental image metrics | P4 | Implemented, unverified | Synthetic tests and photo QA |
@@ -29,5 +29,4 @@
 | Personal lesson library | P7 | Implemented, unverified | Save, resume, complete, delete |
 | Premium home and lesson player | P1 | Implemented, unverified | Search, layout, accessibility QA |
 | Premium studio, personal library, coach and progress | P1 | Implemented, unverified | Device layout and regression QA |
-
 | Personalized onboarding and learning academy | P1/P6 | Implemented, unverified | Preference persistence and navigation |
