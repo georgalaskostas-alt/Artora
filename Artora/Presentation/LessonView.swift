@@ -11,12 +11,12 @@ struct LessonView: View {
     private var language: LearningLanguage { progress.preferredLanguage }
 
     var body: some View {
-        VStack(spacing: 28) {
+        ScrollView {
+        VStack(spacing: 20) {
             HStack {
                 Text(language == .greek ? "Βήμα \(currentStep + 1) από \(lesson.steps.count)" : "Step \(currentStep + 1) of \(lesson.steps.count)")
                     .font(.subheadline.weight(.semibold))
-                Spacer()
-                Text("\(Int(Double(currentStep + 1) / Double(lesson.steps.count) * 100))%")
+                    Text("\(Int(Double(currentStep + 1) / Double(lesson.steps.count) * 100))%")
                     .font(.subheadline.monospacedDigit())
             }
             ProgressView(value: Double(currentStep + 1), total: Double(lesson.steps.count))
@@ -25,10 +25,15 @@ struct LessonView: View {
             Spacer()
             SketchIllustration(lessonID: lesson.id, step: currentStep)
                 .frame(maxWidth: .infinity)
-                .frame(height: 230)
+                .frame(height: 280)
                 .background(ArtoraTheme.soft, in: RoundedRectangle(cornerRadius: 30))
                 .accessibilityHidden(true)
 
+            HStack(spacing: 6) {
+                ForEach(lesson.steps.indices, id: \.self) { index in
+                    Capsule().fill(index <= currentStep ? ArtoraTheme.accent : ArtoraTheme.soft).frame(height: 5)
+                }
+            }.accessibilityHidden(true)
             Text(lesson.steps[currentStep].instruction(for: language))
                 .font(.system(size: 25, weight: .medium, design: .serif))
                 .multilineTextAlignment(.center)
@@ -66,6 +71,8 @@ struct LessonView: View {
             }
         }
         .padding(24)
+        }
+        .foregroundStyle(ArtoraTheme.ink)
         .background(ArtoraTheme.paper.ignoresSafeArea())
         .navigationTitle(lesson.title(for: language))
         .navigationBarTitleDisplayMode(.inline)
