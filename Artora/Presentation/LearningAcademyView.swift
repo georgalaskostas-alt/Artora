@@ -45,7 +45,8 @@ struct LearnerPreferencesView: View {
             Picker(greek ? "Εμπειρία" : "Experience",selection:$level) {
                 Text(greek ? "Αρχάριος" : "Beginner").tag(1)
                 Text(greek ? "Με εμπειρία" : "Some experience").tag(2)
-            }.pickerStyle(.segmented)
+                Text(greek ? "Προχωρημένος" : "Advanced").tag(3)
+            }.pickerStyle(.menu)
             Picker(greek ? "Ενδιαφέρον" : "Interest",selection:$interest) {
                 Text(greek ? "Όλα" : "All").tag("")
                 ForEach(LessonCategory.allCases) { category in Text(category.name(for:progress.preferredLanguage)).tag(category.rawValue) }
