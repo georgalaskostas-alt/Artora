@@ -52,3 +52,5 @@ Check studio toolbar accessibility, stroke width display, drawing and save regre
 
 ## Learner preferences
 Verify level proximity, category tie-break, completed exclusion, onboarding scrolling, settings changes, relaunch persistence and navigation to lessons.
+
+Verify expanded catalog unique IDs, bilingual steps, all 14 illustration sequences, and visual fidelity of the six new polygonal sketches.
