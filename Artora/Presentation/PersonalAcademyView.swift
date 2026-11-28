@@ -13,17 +13,23 @@ struct PersonalAcademyView: View {
                 NavigationLink {
                     SavedLessonView(lesson: lesson, greek: greek)
                 } label: {
-                    VStack(alignment: .leading) {
-                        Text(lesson.title)
+                    HStack(spacing: 14) {
+                        if let data = lesson.stages.last, let image = UIImage(data: data) {
+                            Image(uiImage: image).resizable().scaledToFit().frame(width: 64, height: 64).background(.white).clipShape(RoundedRectangle(cornerRadius: 12)).accessibilityHidden(true)
+                        }
+                        VStack(alignment: .leading, spacing: 8) {
+                        Text(lesson.title).font(.headline)
+                        ProgressView(value: lesson.completed ? 1 : Double(lesson.step + 1) / 4).tint(ArtoraTheme.accent)
                         Text(lesson.completed ? (greek ? "Ολοκληρώθηκε" : "Completed") : "\(lesson.step+1) / 4").font(.caption)
-                    }
+                        }
+                    }.padding(.vertical, 6)
                 }
             }.onDelete { offsets in
                 do { for index in offsets { try store.remove(lessons[index].id) }; reload() }
                 catch { reload(); storageError = true }
             }
             if storageError { Text(greek ? "Σφάλμα αποθήκευσης ή ανάγνωσης." : "Storage or reading error.").foregroundStyle(.red) }
-        }.navigationTitle(greek ? "Τα μαθήματά μου" : "My lessons").onAppear { reload() }
+        }.scrollContentBackground(.hidden).background(ArtoraTheme.paper).navigationTitle(greek ? "Τα μαθήματά μου" : "My lessons").onAppear { reload() }
     }
     private func reload() { do { lessons = try store.load(); storageError = false } catch { storageError = true } }
 }
