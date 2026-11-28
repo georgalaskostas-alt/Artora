@@ -54,3 +54,5 @@ Check studio toolbar accessibility, stroke width display, drawing and save regre
 Verify level proximity, category tie-break, completed exclusion, onboarding scrolling, settings changes, relaunch persistence and navigation to lessons.
 
 Verify expanded catalog unique IDs, bilingual steps, all 14 illustration sequences, and visual fidelity of the six new polygonal sketches.
+
+Verify all six advanced lesson path sequences, level 3 preference and readability of construction guides, hatching and face proportions.
