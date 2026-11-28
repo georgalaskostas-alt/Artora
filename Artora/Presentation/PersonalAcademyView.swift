@@ -4,7 +4,7 @@ import UIKit
 struct PersonalAcademyView: View {
     let greek: Bool
     @State private var lessons: [PersonalLesson] = []
-    @State private var error = false
+    @State private var storageError = false
     private let store = PersonalLessonStore()
     var body: some View {
         List {
@@ -20,18 +20,18 @@ struct PersonalAcademyView: View {
                 }
             }.onDelete { offsets in
                 do { for index in offsets { try store.remove(lessons[index].id) }; reload() }
-                catch { reload(); error = true }
+                catch { reload(); storageError = true }
             }
-            if error { Text(greek ? "Σφάλμα αποθήκευσης ή ανάγνωσης." : "Storage or reading error.").foregroundStyle(.red) }
+            if storageError { Text(greek ? "Σφάλμα αποθήκευσης ή ανάγνωσης." : "Storage or reading error.").foregroundStyle(.red) }
         }.navigationTitle(greek ? "Τα μαθήματά μου" : "My lessons").onAppear { reload() }
     }
-    private func reload() { do { lessons = try store.load(); error = false } catch { error = true } }
+    private func reload() { do { lessons = try store.load(); storageError = false } catch { storageError = true } }
 }
 
 struct SavedLessonView: View {
     @State var lesson: PersonalLesson
     let greek: Bool
-    @State private var error = false
+    @State private var storageError = false
     private let store = PersonalLessonStore()
     var body: some View {
         ScrollView {
@@ -47,10 +47,10 @@ struct SavedLessonView: View {
                     Button(greek ? "Επόμενο" : "Next") { change(1) }.disabled(lesson.step == 3)
                 }.buttonStyle(.bordered)
                 if lesson.step == 3 { Button(greek ? "Ολοκλήρωση" : "Complete") { var next = lesson; next.completed = true; persist(next) }.disabled(lesson.completed).buttonStyle(.borderedProminent) }
-                if error { Text(greek ? "Δεν αποθηκεύτηκε η πρόοδος." : "Progress could not be saved.").foregroundStyle(.red) }
+                if storageError { Text(greek ? "Δεν αποθηκεύτηκε η πρόοδος." : "Progress could not be saved.").foregroundStyle(.red) }
             }.padding()
         }.navigationTitle(lesson.title)
     }
     private func change(_ delta: Int) { var next = lesson; next.step += delta; persist(next) }
-    private func persist(_ next: PersonalLesson) { do { try store.save(next); lesson = next; error = false } catch { error = true } }
+    private func persist(_ next: PersonalLesson) { do { try store.save(next); lesson = next; storageError = false } catch { storageError = true } }
 }
