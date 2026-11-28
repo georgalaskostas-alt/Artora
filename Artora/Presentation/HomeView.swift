@@ -4,6 +4,8 @@ struct HomeView: View {
     @EnvironmentObject private var progress: ProgressStore
     @State private var selectedCategory: LessonCategory?
     @State private var search = ""
+    @AppStorage("artora.interest") private var interest = ""
+    @AppStorage("artora.level") private var level = 1
 
     private var language: LearningLanguage { progress.preferredLanguage }
     private var shownLessons: [Lesson] {
@@ -46,7 +48,7 @@ struct HomeView: View {
                     .foregroundStyle(ArtoraTheme.ink)
                     .background(ArtoraTheme.soft, in: RoundedRectangle(cornerRadius: 26))
 
-                    if let next = LearningPath.next(in: LessonCatalog.lessons, completed: progress.completedIDs, preferred: selectedCategory) {
+                    if let next = LearnerPlan.ordered(LessonCatalog.lessons, completed: progress.completedIDs, interest: selectedCategory ?? LessonCategory(rawValue: interest), level: level).first {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(language == .greek ? "Επόμενο για εσένα" : "Next for you").font(.headline)
                             NavigationLink(value: next) {
@@ -64,6 +66,9 @@ struct HomeView: View {
                             }.buttonStyle(.plain)
                         }
                     }
+                    NavigationLink { LearningAcademyView() } label: {
+                        Label(language == .greek ? "Η εκπαιδευτική μου διαδρομή" : "My learning path", systemImage: "map").font(.headline).frame(maxWidth: .infinity, alignment: .leading).padding(16).background(ArtoraTheme.soft, in: RoundedRectangle(cornerRadius: 18)).foregroundStyle(ArtoraTheme.ink)
+                    }.buttonStyle(.plain)
                     HStack {
                         Text(language == .greek ? "Ανακάλυψε" : "Explore")
                             .font(.title2.bold())
