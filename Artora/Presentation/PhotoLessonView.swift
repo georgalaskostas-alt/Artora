@@ -9,6 +9,9 @@ struct PhotoLessonView: View {
     @State private var failed = false
     @State private var isolateSubject = true
     @State private var isolated = false
+    @State private var saved = false
+    @State private var saveError = false
+    @State private var title = ""
     @StateObject private var narrator = LessonNarrator()
     private var instructions: [String] {
         greek ? ["Σχεδίασε απαλά το βοηθητικό πλαίσιο και τις κεντρικές γραμμές. Δεν είναι απαραίτητα άξονες συμμετρίας.", "Σχεδίασε πρώτα τις πιο έντονες γραμμές. Αγνόησε τις μικρές λεπτομέρειες.", "Πρόσθεσε τις νέες γραμμές και σύγκρινε τις αποστάσεις.", "Πρόσθεσε μόνο τις λεπτομέρειες που βοηθούν το σχέδιό σου."] : ["Lightly draw the bounding box and center guides. These are not necessarily symmetry axes.", "Start with the strongest lines. Ignore small details.", "Add the new lines and compare distances.", "Add only the details that help your drawing."]
@@ -25,6 +28,15 @@ struct PhotoLessonView: View {
                 Image(uiImage: stages[step]).resizable().interpolation(.none).scaledToFit().frame(maxHeight: 350).background(.white)
                 Text(instructions[step])
                 Button { narrator.speak(instructions[step], language: greek ? .greek : .english) } label: { Label(greek ? "Άκουσε" : "Listen", systemImage: "speaker.wave.2") }
+                TextField(greek ? "Τίτλος μαθήματος" : "Lesson title", text: $title).textFieldStyle(.roundedBorder)
+                Button(greek ? "Αποθήκευση μαθήματος" : "Save lesson") {
+                    let data = stages.compactMap { $0.pngData() }
+                    let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
+                    let lesson = PersonalLesson(id: UUID(), created: Date(), title: name.isEmpty ? (greek ? "Προσωπικό μάθημα" : "Personal lesson") : String(name.prefix(100)), stages: data, step: step, completed: false)
+                    do { try PersonalLessonStore().save(lesson); saved = true; saveError = false } catch { saveError = true }
+                }.disabled(saved).buttonStyle(.borderedProminent)
+                if saved { Text(greek ? "Αποθηκεύτηκε στα μαθήματά μου" : "Saved to My lessons").font(.caption) }
+                if saveError { Text(greek ? "Αποτυχία αποθήκευσης" : "Save failed").foregroundStyle(.red) }
                 HStack {
                     Button(greek ? "Πίσω" : "Back") { step -= 1 }.disabled(step == 0)
                     Spacer()
@@ -37,7 +49,7 @@ struct PhotoLessonView: View {
         }.padding().task(id: isolateSubject) { generate() }.onDisappear { narrator.stop() }.onChange(of: step) { _,_ in narrator.stop() }
     }
     private func generate() {
-        narrator.stop(); stages = []; step = 0; failed = false; isolated = false
+        narrator.stop(); stages = []; step = 0; failed = false; isolated = false; saved = false; saveError = false
         let n = 256, s = CGFloat(n)
         guard image.size.width > 0, image.size.height > 0 else { failed = true; return }
         let format = UIGraphicsImageRendererFormat(); format.scale = 1; format.opaque = true
