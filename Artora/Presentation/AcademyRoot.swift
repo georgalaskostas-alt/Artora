@@ -13,6 +13,7 @@ struct AcademyRoot: View {
             NavigationStack {
                 List {
                     Section(greek ? "Πρόοδος" : "Progress") {
+                        NavigationLink { PersonalAcademyView(greek: greek) } label: { Label(greek ? "Τα μαθήματά μου" : "My lessons", systemImage: "books.vertical") }
                         ProgressView(value:progress.completionRate(for:LessonCatalog.lessons))
                         ForEach(LessonCatalog.lessons.filter { progress.isComplete($0) }) { lesson in
                             Label(lesson.title(for:progress.preferredLanguage),systemImage:"checkmark.circle")
