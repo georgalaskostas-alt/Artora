@@ -28,6 +28,7 @@ struct AcademyRoot: View {
                         Picker(greek ? "Γλώσσα" : "Language",selection:$progress.preferredLanguage) {
                             ForEach(LearningLanguage.allCases) { Text($0.label).tag($0) }
                         }
+                        LearnerPreferencesView()
                         Button(greek ? "Εισαγωγή" : "Show introduction") { onboarded = false }
                     }
                 }.scrollContentBackground(.hidden).background(ArtoraTheme.paper).navigationTitle(greek ? "Η πορεία μου" : "My journey")
@@ -35,16 +36,17 @@ struct AcademyRoot: View {
         }
         .tint(ArtoraTheme.accent)
         .fullScreenCover(isPresented: Binding(get:{ !onboarded },set:{ onboarded = !$0 })) {
+            ScrollView {
             VStack(spacing: 24) {
-                Spacer()
                 SketchIllustration(lessonID:"simple-leaf",step:3).frame(height:220)
                 Text("ARTORA").font(.caption.bold()).tracking(6)
                 Text(greek ? "Κάθε γραμμή είναι μια αρχή." : "Every line is a beginning.").font(.largeTitle.bold()).multilineTextAlignment(.center)
                 Text(greek ? "Χαρτί, μολύβι και λίγα λεπτά κάθε μέρα." : "Paper, pencil, and a few minutes each day.").multilineTextAlignment(.center)
                 Picker("Language",selection:$progress.preferredLanguage) { ForEach(LearningLanguage.allCases) { Text($0.label).tag($0) } }.pickerStyle(.segmented)
-                Spacer()
+                LearnerPreferencesView()
                 Button { onboarded = true } label: { Text(greek ? "Ξεκινάμε" : "Begin").frame(maxWidth:.infinity).padding(10) }.buttonStyle(.borderedProminent).tint(ArtoraTheme.accent)
-            }.padding(30).background(ArtoraTheme.paper.ignoresSafeArea()).foregroundStyle(ArtoraTheme.ink)
+            }.padding(30)
+            }.background(ArtoraTheme.paper.ignoresSafeArea()).foregroundStyle(ArtoraTheme.ink)
         }
     }
 }
