@@ -41,3 +41,6 @@ On iOS 17+ test single/multiple subjects, white objects, no subject, mask errors
 
 ## Geometry guides
 Test blank and malformed input, bounding box placement and four-stage navigation. Verify guide orientation and sensitivity to stray edges on device.
+
+## Personal lessons
+Test persistence, resume, completion, deletion, invalid stage counts, corrupt files and relaunch. Check storage failures and large collections on device.
