@@ -9,6 +9,8 @@ struct ReferenceComparisonView: View {
     @State private var message = ""
     @State private var correctRotation = false
     @State private var localContrast = true
+    @State private var busy = false
+    @State private var generation = UUID()
     private let side = 128
     private var lesson: Lesson { LessonCatalog.lessons.first { $0.id == lessonID } ?? LessonCatalog.lessons[0] }
 
@@ -22,7 +24,8 @@ struct ReferenceComparisonView: View {
             Text(greek ? "Χρησιμοποίησε καθαρή, κάθετη φωτογραφία με το σχέδιο με το χαρτί χωρίς σκιές και περιστροφή." : "Use a clear overhead photo with your sketch without shadows or rotation.").font(.caption)
             Toggle(greek ? "Διόρθωση μικρής περιστροφής" : "Correct small rotation", isOn: $correctRotation)
             Toggle(greek ? "Τοπική αντίθεση φωτογραφίας" : "Local photo contrast", isOn: $localContrast)
-            Button(greek ? "Σύγκριση" : "Compare") { compare() }.buttonStyle(.borderedProminent)
+            Button(greek ? "Σύγκριση" : "Compare") { compare() }.buttonStyle(.borderedProminent).disabled(busy)
+            if busy { ProgressView(greek ? "Επεξεργασία…" : "Analyzing…") }
             if let result {
                 Canvas { context,size in
                     let cell = min(size.width,size.height)/CGFloat(side)
@@ -42,10 +45,13 @@ struct ReferenceComparisonView: View {
             Text(message).font(.caption)
             Text(greek ? "Πειραματική σύγκριση pixels με κανονικοποίηση θέσης και κλίμακας, με προαιρετική μικρή περιστροφή. Δεν αποτελεί βαθμολογία ή AI αξιολόγηση." : "Experimental pixel comparison with position and scale normalization, with optional small rotation. Not a grade or AI assessment.").font(.caption).foregroundStyle(.secondary)
         }.padding().background(.thinMaterial,in:RoundedRectangle(cornerRadius:18))
-        .onChange(of:lessonID) { _,_ in result = nil; message = "" }
-        .onChange(of:correctRotation) { _,_ in result = nil; message = "" }
-        .onChange(of:localContrast) { _,_ in result = nil; message = "" }
+        .onChange(of:lessonID) { _,_ in invalidate() }
+        .onChange(of:correctRotation) { _,_ in invalidate() }
+        .onChange(of:localContrast) { _,_ in invalidate() }
+        .onDisappear { invalidate() }
     }
+
+    @MainActor private func invalidate() { generation = UUID(); busy = false; result = nil; message = "" }
 
     @MainActor private func compare() {
         result = nil
@@ -53,13 +59,20 @@ struct ReferenceComparisonView: View {
         renderer.scale = 1
         guard let reference = renderer.uiImage,
               let a = mask(reference), let b = mask(image, adaptive: localContrast),
-              b.count > 12, b.count < side*side/2,
-              let match = SketchRegistration.match(reference:a,drawing:b,correctRotation:correctRotation) else {
+              SketchQuality.assess(b) == .usable else {
             message = greek ? "Δεν βρέθηκε κατάλληλο σχέδιο. Δοκίμασε καλύτερο φωτισμό." : "No suitable sketch detected. Try better lighting."
             return
         }
-        result = match.comparison
-        message = (greek ? "Δοκιμαστική περιστροφή: " : "Trial rotation: ") + "\(match.degrees)°"
+        let token = UUID(); generation = token; busy = true
+        let rotation = correctRotation
+        Task { @MainActor in
+            let match = await Task.detached(priority: .userInitiated) { SketchRegistration.match(reference:a,drawing:b,correctRotation:rotation) }.value
+            guard generation == token else { return }
+            busy = false
+            guard let match else { message = greek ? "Η σύγκριση δεν ήταν δυνατή." : "Comparison unavailable."; return }
+            result = match.comparison
+            message = (greek ? "Δοκιμαστική περιστροφή: " : "Trial rotation: ") + "\(match.degrees)°"
+        }
     }
 
     private func mask(_ image:UIImage, adaptive: Bool = false) -> SketchMask? {
