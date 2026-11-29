@@ -63,3 +63,5 @@ Verify chapter partition and estimated duration, favorite toggle and relaunch, m
 Verify seven category labels and symbols, specialty lesson illustrations, stable completion/favorite IDs after reclassification, and all category filters.
 
 Verify six project lessons, path count and nonempty paths, and manually review anatomy, perspective and instruction fidelity.
+
+Verify 50 unique lessons, all incremental paths, malformed vector commands, bilingual instructions and manual pedagogical review of all 157 steps.
