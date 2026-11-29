@@ -26,7 +26,7 @@ struct LessonStep: Identifiable, Hashable {
 }
 
 enum LessonCategory: String, CaseIterable, Identifiable {
-    case foundations, nature, animals, objects
+    case foundations, nature, animals, objects, portraits, architecture, landscapes
 
     var id: String { rawValue }
 
@@ -36,6 +36,9 @@ enum LessonCategory: String, CaseIterable, Identifiable {
         case .nature: return "leaf"
         case .animals: return "pawprint"
         case .objects: return "cube"
+        case .portraits: return "person.crop.circle"
+        case .architecture: return "building.2"
+        case .landscapes: return "mountain.2"
         }
     }
 
@@ -49,6 +52,12 @@ enum LessonCategory: String, CaseIterable, Identifiable {
         case (.animals, .english): return "Animals"
         case (.objects, .greek): return "Αντικείμενα"
         case (.objects, .english): return "Objects"
+        case (.portraits, .greek): return "Πορτρέτα"
+        case (.portraits, .english): return "Portraits"
+        case (.architecture, .greek): return "Αρχιτεκτονική"
+        case (.architecture, .english): return "Architecture"
+        case (.landscapes, .greek): return "Τοπία"
+        case (.landscapes, .english): return "Landscapes"
         }
     }
 }
@@ -88,5 +97,5 @@ enum LessonCatalog {
                 LessonStep(id: "cup-2", instructionEN: "Drop two sides from the oval.", instructionEL: "Κατέβασε δύο πλευρές από την έλλειψη."),
                 LessonStep(id: "cup-3", instructionEN: "Connect the bottom with a soft curve and add a handle.", instructionEL: "Ένωσε τη βάση με μια απαλή καμπύλη και πρόσθεσε χερούλι.")
             ])
-    ] + ExtraLessons.lessons + ExpandedLessons.lessons + AdvancedLessons.lessons
+    ] + ExtraLessons.lessons + ExpandedLessons.lessons + AdvancedLessons.lessons + SpecialtyLessons.lessons
 }
