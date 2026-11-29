@@ -117,3 +117,6 @@
 
 ## Εικοστός όγδοος κύκλος — 29/11/2026
 - CI 46263374157 pending, τέσσερα προηγούμενα cancelled. Διορθώθηκε κοινό SwiftUI identity στα δύο review views, προστέθηκε έλεγχος άδειας κάμερας και ImageIO thumbnail έως 2048px για εισαγωγή. Camera JPEG conversion παραμένει πιθανό memory spike. Προστέθηκε scripts/prepare-local.sh και DEVICE_QA.md. Δεν εκτελέστηκε Xcode εδώ και δεν προστέθηκαν tests. Επόμενο: πραγματικό local build, διόρθωση compiler errors και device QA πριν νέες λειτουργίες.
+
+## Device QA — 29/11/2026
+- Screenshots πραγματικού iPhone: onboarding, home, lesson steps 1/2, studio, review, gallery, progress εμφανίστηκαν. Μικτό dark/light λόγω σταθερής paper παλέτας και system appearance. Προσωρινό root preferredColorScheme(.light) για συνεπή εμφάνιση. Εκκρεμεί rebuild/device verification, πλήρες adaptive theme, redesign και εκπαιδευτική αναβάθμιση. Δεν επιβεβαιώθηκαν camera capture, persistence ή αγορές από screenshots.
