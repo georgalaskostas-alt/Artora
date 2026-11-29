@@ -44,3 +44,5 @@
 | Brand identity and AppIcon | P7 | Draft, unverified | Asset compiler, device appearance and name clearance |
 
 | Animated stroke demonstration | P2 | Implemented, unverified | Replay, step navigation, reduced motion, device QA |
+
+| Semantic pencil styles and guide visibility | P2 | Prototype, unverified | Role tests and visual QA |
