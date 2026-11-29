@@ -108,3 +108,6 @@
 
 ## Εικοστός πέμπτος κύκλος — 29/11/2026
 - Τα πέντε τελευταία CI runs ήταν queued (νεότερο 46262998279). Προστέθηκε concurrency cancellation για μελλοντικά superseded runs και timeout 40 λεπτών. Προστέθηκαν draft privacy manifest (UserDefaults CA92.1), δίγλωσση ενημέρωση απορρήτου και RELEASE_CHECKLIST.md. Δεν αποτελεί πλήρη privacy audit. Δεν ενεργοποιήθηκαν συνδρομές ή υποβολή App Store. Δεν προστέθηκαν unit tests. Εκκρεμεί επιβεβαίωση CI και packaging manifest.
+
+## Εικοστός έκτος κύκλος — 29/11/2026
+- Πρωτότυπο μονόγραμμα A σε πράσινο/υπόλευκο/χρυσό, SVG master, AppIcon asset και SwiftUI BrandMark στο onboarding. Display name Artora. Το system launch screen παραμένει αυτόματα παραγόμενο. Απαιτείται έλεγχος actool για SVG app icon και πιθανή μετατροπή σε opaque PNG. CI 46263128428 queued, δύο προηγούμενα cancelled. Δεν προστέθηκαν tests. Έλεγχος εμπορικού σήματος εκκρεμεί.
