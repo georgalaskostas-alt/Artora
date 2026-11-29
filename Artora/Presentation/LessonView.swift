@@ -9,6 +9,7 @@ struct LessonView: View {
     @State private var replayID = UUID()
     @State private var reveal: CGFloat = 0
     @State private var showGuides = true
+    @AppStorage("artora.graphite") private var graphite = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @StateObject private var narrator = LessonNarrator()
 
@@ -27,7 +28,7 @@ struct LessonView: View {
                 .tint(ArtoraTheme.accent)
 
             Spacer()
-            SketchIllustration(lessonID: lesson.id, step: currentStep, reveal: reveal, teachingStyle: true, showGuides: showGuides)
+            SketchIllustration(lessonID: lesson.id, step: currentStep, reveal: reveal, teachingStyle: true, showGuides: showGuides, graphite: graphite)
                 .frame(maxWidth: .infinity)
                 .frame(height: 280)
                 .background(.white, in: RoundedRectangle(cornerRadius: 24))
@@ -39,6 +40,10 @@ struct LessonView: View {
                     .font(.subheadline.weight(.semibold))
             }
             .tint(ArtoraTheme.accent)
+
+            Toggle(language == .greek ? "Υφή μολυβιού" : "Pencil texture", isOn: $graphite)
+                .font(.subheadline)
+                .tint(ArtoraTheme.accent)
 
             if SketchIllustration.paths(for: lesson.id).indices.contains(where: {
                 IllustrationStroke.role(lessonID: lesson.id, step: $0) == .construction
