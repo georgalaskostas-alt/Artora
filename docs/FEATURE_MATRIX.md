@@ -40,3 +40,5 @@
 | Sketch quality screening and asynchronous registration | P4 | Prototype, unverified | Mask rejection, stale result and latency tests |
 
 | Privacy overview and manifest | P7 | Draft, unverified | API audit, bundle inspection and privacy disclosures |
+
+| Brand identity and AppIcon | P7 | Draft, unverified | Asset compiler, device appearance and name clearance |
