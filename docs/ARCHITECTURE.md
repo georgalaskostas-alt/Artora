@@ -17,3 +17,5 @@ App -> Presentation -> Domain <- Infrastructure.
 Architecture decisions are provisional until a real Xcode build and device validation are completed.
 
 Teaching renderer: semantic stroke roles are presentation-only; static reference masks retain legacy rendering.
+
+GraphiteRenderer layers strokes and deterministic paper grain only in teaching mode; reference rendering is unaffected.
