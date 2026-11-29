@@ -78,3 +78,6 @@ Verify sparse/dense/small masks, legitimate thin strokes, rapid setting changes,
 Verify CI concurrency, manifest plist and inclusion in built app, privacy screen in both languages, actual data flows and backup behavior. Follow RELEASE_CHECKLIST.md before distribution.
 
 Verify AppIcon compilation, opaque 1024px output, Home Screen appearance, onboarding mark, and launch transition on device. Convert SVG to PNG if asset compiler requires it.
+
+## Billing
+Verify product discovery, empty/error states, verified entitlements, pending/cancelled purchases, expiry, revocation, refunds, restore and offline behavior in StoreKit sandbox. Verify preview cannot initiate purchases and all lessons remain accessible.
