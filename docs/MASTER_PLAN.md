@@ -34,3 +34,6 @@ P7 Content engine, subscriptions and release readiness.
 
 ## Content checkpoint
 50 built-in lessons authored in code; CI and human visual/pedagogical review remain release gates. Next priorities: assessment benchmark, device QA, accessibility, branding and billing.
+
+## Artora 2.0
+Prioritize coherent appearance, replayable stroke demonstrations and reviewed construction-to-shading curriculum. Existing catalog remains provisional.
