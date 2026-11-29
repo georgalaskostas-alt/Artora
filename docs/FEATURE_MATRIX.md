@@ -34,3 +34,5 @@
 | Specialty categories | P7 | Implemented, unverified | Seven categories and stable lesson IDs |
 
 | Optional small-angle registration and local contrast | P4 | Prototype, unverified | Synthetic tests, real photo benchmark and latency |
+
+| Coach synthetic benchmark | P4 | Authored, execution pending | BENCH logs and held-out human evaluation |
