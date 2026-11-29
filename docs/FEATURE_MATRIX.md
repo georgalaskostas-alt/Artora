@@ -32,3 +32,5 @@
 | Personalized onboarding and learning academy | P1/P6 | Implemented, unverified | Preference persistence and navigation |
 | Curriculum chapters, favorites and achievements | P6 | Implemented, unverified | Chapter totals, persistence and navigation |
 | Specialty categories | P7 | Implemented, unverified | Seven categories and stable lesson IDs |
+
+| Optional small-angle registration and local contrast | P4 | Prototype, unverified | Synthetic tests, real photo benchmark and latency |
