@@ -3,6 +3,8 @@ import PhotosUI
 import UIKit
 import Vision
 import CoreImage
+import AVFoundation
+import ImageIO
 
 struct PhotoReviewView: View {
     @EnvironmentObject private var progress: ProgressStore
@@ -25,9 +27,9 @@ struct PhotoReviewView: View {
                 PhotosPicker(selection: $item, matching: .images) { Label(greek ? "Επιλογή φωτογραφίας" : "Choose photo", systemImage:"photo") }
                     .buttonStyle(.borderedProminent)
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                    Button { camera = true } label: { Label(greek ? "Κάμερα" : "Camera", systemImage:"camera") }.buttonStyle(.bordered)
+                    Button { requestCamera() } label: { Label(greek ? "Κάμερα" : "Camera", systemImage:"camera") }.buttonStyle(.bordered)
                 }
-                if let image = corrected ?? photo { SketchFeedbackView(image: image, greek: greek).id(ObjectIdentifier(image)); ReferenceComparisonView(image: image, greek: greek).id(ObjectIdentifier(image)) }
+                if let image = corrected ?? photo { VStack { SketchFeedbackView(image: image, greek: greek); ReferenceComparisonView(image: image, greek: greek) }.id(ObjectIdentifier(image)) }
                 if let image = corrected ?? photo {
                     Button(greek ? "Αποθήκευση στη συλλογή" : "Save to gallery") {
                         do {
@@ -52,12 +54,32 @@ struct PhotoReviewView: View {
         .task(id: item) {
             guard let selected = item else { return }
             do {
-                if let data = try await selected.loadTransferable(type: Data.self), let image = UIImage(data: data), !Task.isCancelled {
+                if let data = try await selected.loadTransferable(type: Data.self), let image = Self.downsample(data), !Task.isCancelled {
                     photo = image; corrected = nil; message = ""
                 }
             } catch { if !Task.isCancelled { message = greek ? "Αποτυχία εισαγωγής" : "Import failed" } }
         }
-        .sheet(isPresented: $camera) { CameraCapture { image in photo = image; corrected = nil; message = "" } }
+        .sheet(isPresented: $camera) { CameraCapture { image in photo = Self.downsample(image.jpegData(compressionQuality:0.9) ?? Data()) ?? image; corrected = nil; message = "" } }
+    }
+    private static func downsample(_ data: Data) -> UIImage? {
+        guard let source = CGImageSourceCreateWithData(data as CFData,nil),
+              let cg = CGImageSourceCreateThumbnailAtIndex(source,0,[
+                kCGImageSourceCreateThumbnailFromImageAlways:true,
+                kCGImageSourceCreateThumbnailWithTransform:true,
+                kCGImageSourceThumbnailMaxPixelSize:2048
+              ] as CFDictionary) else { return nil }
+        return UIImage(cgImage:cg)
+    }
+    private func requestCamera() {
+        switch AVCaptureDevice.authorizationStatus(for:.video) {
+        case .authorized: camera = true
+        case .notDetermined:
+            Task { @MainActor in
+                if await AVCaptureDevice.requestAccess(for:.video) { camera = true }
+                else { message = greek ? "Δεν δόθηκε άδεια κάμερας. Μπορείς να την αλλάξεις στις Ρυθμίσεις." : "Camera access denied. You can change it in Settings." }
+            }
+        default: message = greek ? "Η κάμερα δεν επιτρέπεται. Έλεγξε τις Ρυθμίσεις." : "Camera access unavailable. Check Settings."
+        }
     }
     private func detectPaper() {
         guard let photo else { return }
