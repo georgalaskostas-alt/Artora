@@ -114,3 +114,6 @@
 
 ## Εικοστός έβδομος κύκλος — 29/11/2026
 - StoreKit 2: provisional monthly/yearly IDs, product discovery, verified current entitlements, transaction updates, purchase/restore methods, bilingual preview. Checkout and restore UI deliberately disabled; all content remains free during development. No prices or App Store Connect products created. CI 46263252435 pending; no new tests, sandbox and expiry/refund validation pending.
+
+## Εικοστός όγδοος κύκλος — 29/11/2026
+- CI 46263374157 pending, τέσσερα προηγούμενα cancelled. Διορθώθηκε κοινό SwiftUI identity στα δύο review views, προστέθηκε έλεγχος άδειας κάμερας και ImageIO thumbnail έως 2048px για εισαγωγή. Camera JPEG conversion παραμένει πιθανό memory spike. Προστέθηκε scripts/prepare-local.sh και DEVICE_QA.md. Δεν εκτελέστηκε Xcode εδώ και δεν προστέθηκαν tests. Επόμενο: πραγματικό local build, διόρθωση compiler errors και device QA πριν νέες λειτουργίες.
