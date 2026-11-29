@@ -1,6 +1,6 @@
 # Artora — Master Plan
 
-Updated: 2026-11-25
+Updated: 2026-11-29
 
 ## Vision
 An original drawing-learning experience on iPhone and iPad. Teach drawing on physical paper, progress from simple shapes to richer projects, then provide accurate, comprehensible optional feedback.
@@ -31,3 +31,6 @@ P7 Content engine, subscriptions and release readiness.
 - App launches to an original localized lesson catalog.
 - A user can open a lesson, navigate steps and mark it complete.
 - State persists locally; basic unit tests verify lesson progress.
+
+## Content checkpoint
+50 built-in lessons authored in code; CI and human visual/pedagogical review remain release gates. Next priorities: assessment benchmark, device QA, accessibility, branding and billing.
