@@ -65,3 +65,6 @@ Verify seven category labels and symbols, specialty lesson illustrations, stable
 Verify six project lessons, path count and nonempty paths, and manually review anatomy, perspective and instruction fidelity.
 
 Verify 50 unique lessons, all incremental paths, malformed vector commands, bilingual instructions and manual pedagogical review of all 157 steps.
+
+## Registration and lighting
+Verify identity, uniform gray rejection, dark stroke on gray and central pixel rotation. Human benchmark must include known rotations, intentional slant, faint pencil, uneven shadows, paper edges and nonmatching drawings; record latency and false advice with both toggles on/off.
