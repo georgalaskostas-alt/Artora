@@ -81,3 +81,5 @@ Verify AppIcon compilation, opaque 1024px output, Home Screen appearance, onboar
 
 ## Billing
 Verify product discovery, empty/error states, verified entitlements, pending/cancelled purchases, expiry, revocation, refunds, restore and offline behavior in StoreKit sandbox. Verify preview cannot initiate purchases and all lessons remain accessible.
+
+Verify denied/restricted camera, first permission prompt, large HEIC/JPEG import, orientation, camera capture memory and distinct review view identity. Execute DEVICE_QA.md on real hardware.
