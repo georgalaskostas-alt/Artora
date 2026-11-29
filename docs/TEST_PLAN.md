@@ -68,3 +68,6 @@ Verify 50 unique lessons, all incremental paths, malformed vector commands, bili
 
 ## Registration and lighting
 Verify identity, uniform gray rejection, dark stroke on gray and central pixel rotation. Human benchmark must include known rotations, intentional slant, faint pencil, uneven shadows, paper edges and nonmatching drawings; record latency and false advice with both toggles on/off.
+
+## Coach benchmark
+Run CoachBenchmarkTests and retain BENCH logs. Follow COACH_VALIDATION.md for independent human evaluation; do not infer real-world accuracy from synthetic fixtures.
