@@ -4,6 +4,8 @@ struct SketchIllustration: View {
     let lessonID: String
     let step: Int
     var reveal: CGFloat = 1
+    var teachingStyle = false
+    var showGuides = true
     var body: some View {
         Canvas { context, size in
             let scale = min(size.width, size.height) / 240
@@ -13,7 +15,17 @@ struct SketchIllustration: View {
             let paths = Self.paths(for: lessonID)
             for (index, path) in paths.prefix(max(0, step + 1)).enumerated() {
                 let visible = index == step ? path.trimmedPath(from: 0, to: min(1, max(0, reveal))) : path
-                ctx.stroke(visible, with: .color(index == step ? ArtoraTheme.accent : ArtoraTheme.ink), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+                if teachingStyle {
+                    let role = IllustrationStroke.role(lessonID: lessonID, step: index)
+                    if role == .construction && !showGuides && index != step { continue }
+                    let color = index == step ? ArtoraTheme.accent : ArtoraTheme.ink
+                    if role == .shadow && (index != step || reveal >= 1) {
+                        ctx.fill(path, with: .color(ArtoraTheme.ink.opacity(0.13)))
+                    }
+                    ctx.stroke(visible, with: .color(color.opacity(role.opacity)), style: role.style)
+                } else {
+                    ctx.stroke(visible, with: .color(index == step ? ArtoraTheme.accent : ArtoraTheme.ink), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+                }
             }
         }
         .accessibilityHidden(true)
