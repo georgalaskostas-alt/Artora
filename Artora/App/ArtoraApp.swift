@@ -9,6 +9,7 @@ struct ArtoraApp: App {
     var body: some Scene {
         WindowGroup {
             AcademyRoot()
+                .preferredColorScheme(.light)
                 .environmentObject(progress)
                 .environmentObject(gallery)
                 .environmentObject(subscriptions)
