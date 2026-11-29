@@ -28,6 +28,7 @@ struct AcademyRoot: View {
                         Picker(greek ? "Γλώσσα" : "Language",selection:$progress.preferredLanguage) {
                             ForEach(LearningLanguage.allCases) { Text($0.label).tag($0) }
                         }
+                        NavigationLink { PrivacyOverviewView(greek: greek) } label: { Label(greek ? "Απόρρητο" : "Privacy", systemImage: "hand.raised") }
                         LearnerPreferencesView()
                         Button(greek ? "Εισαγωγή" : "Show introduction") { onboarded = false }
                     }
