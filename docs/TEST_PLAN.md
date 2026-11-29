@@ -86,3 +86,5 @@ Verify denied/restricted camera, first permission prompt, large HEIC/JPEG import
 
 ## Animated lessons
 Verify prior strokes remain visible, current stroke reveals over 2.4 seconds, replay resets, rapid navigation cancels prior task, Reduce Motion displays full stroke, and static thumbnails/reference masks remain unchanged.
+
+Verify semantic roles, guide visibility (current guide remains visible), shadow fill after reveal, and unchanged static reference rendering.
