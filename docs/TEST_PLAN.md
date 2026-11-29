@@ -59,3 +59,5 @@ Verify all six advanced lesson path sequences, level 3 preference and readabilit
 
 ## Curriculum
 Verify chapter partition and estimated duration, favorite toggle and relaunch, milestone counts excluding unknown IDs, and nested navigation on device.
+
+Verify seven category labels and symbols, specialty lesson illustrations, stable completion/favorite IDs after reclassification, and all category filters.
