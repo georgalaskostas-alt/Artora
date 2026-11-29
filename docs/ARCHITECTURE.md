@@ -15,3 +15,5 @@ Proposed module boundaries:
 App -> Presentation -> Domain <- Infrastructure.
 
 Architecture decisions are provisional until a real Xcode build and device validation are completed.
+
+Teaching renderer: semantic stroke roles are presentation-only; static reference masks retain legacy rendering.
