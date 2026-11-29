@@ -37,3 +37,5 @@ P7 Content engine, subscriptions and release readiness.
 
 ## Artora 2.0
 Prioritize coherent appearance, replayable stroke demonstrations and reviewed construction-to-shading curriculum. Existing catalog remains provisional.
+
+Graphite teaching renderer prototype: validate appearance and frame performance before curriculum-wide artistic refinement.
