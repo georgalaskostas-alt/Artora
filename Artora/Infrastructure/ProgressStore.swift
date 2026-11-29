@@ -4,6 +4,7 @@ import Foundation
 @MainActor
 final class ProgressStore: ObservableObject {
     @Published private(set) var completedIDs: Set<String>
+    @Published private(set) var favoriteIDs: Set<String>
     @Published var preferredLanguage: LearningLanguage {
         didSet { defaults.set(preferredLanguage.rawValue, forKey: languageKey) }
     }
@@ -14,6 +15,7 @@ final class ProgressStore: ObservableObject {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        favoriteIDs = Set(defaults.stringArray(forKey: "artora.favorites.v1") ?? [])
         completedIDs = Set(defaults.stringArray(forKey: completedKey) ?? [])
         let saved = defaults.string(forKey: languageKey)
         let deviceLanguage = Locale.preferredLanguages.first ?? "en"
@@ -23,6 +25,11 @@ final class ProgressStore: ObservableObject {
     func complete(_ lesson: Lesson) {
         completedIDs.insert(lesson.id)
         defaults.set(completedIDs.sorted(), forKey: completedKey)
+    }
+
+    func toggleFavorite(_ lesson: Lesson) {
+        if favoriteIDs.contains(lesson.id) { favoriteIDs.remove(lesson.id) } else { favoriteIDs.insert(lesson.id) }
+        defaults.set(favoriteIDs.sorted(), forKey: "artora.favorites.v1")
     }
 
     func isComplete(_ lesson: Lesson) -> Bool { completedIDs.contains(lesson.id) }
