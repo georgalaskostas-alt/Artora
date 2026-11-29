@@ -46,3 +46,5 @@
 | Animated stroke demonstration | P2 | Implemented, unverified | Replay, step navigation, reduced motion, device QA |
 
 | Semantic pencil styles and guide visibility | P2 | Prototype, unverified | Role tests and visual QA |
+
+| Graphite texture and persistent preference | P2 | Prototype, unverified | Determinism, frame performance, visual QA |
