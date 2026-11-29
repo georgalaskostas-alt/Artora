@@ -8,6 +8,7 @@ struct LessonView: View {
     @State private var currentStep = 0
     @State private var replayID = UUID()
     @State private var reveal: CGFloat = 0
+    @State private var showGuides = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @StateObject private var narrator = LessonNarrator()
 
@@ -26,7 +27,7 @@ struct LessonView: View {
                 .tint(ArtoraTheme.accent)
 
             Spacer()
-            SketchIllustration(lessonID: lesson.id, step: currentStep, reveal: reveal)
+            SketchIllustration(lessonID: lesson.id, step: currentStep, reveal: reveal, teachingStyle: true, showGuides: showGuides)
                 .frame(maxWidth: .infinity)
                 .frame(height: 280)
                 .background(.white, in: RoundedRectangle(cornerRadius: 24))
@@ -38,6 +39,14 @@ struct LessonView: View {
                     .font(.subheadline.weight(.semibold))
             }
             .tint(ArtoraTheme.accent)
+
+            if SketchIllustration.paths(for: lesson.id).indices.contains(where: {
+                IllustrationStroke.role(lessonID: lesson.id, step: $0) == .construction
+            }) {
+                Toggle(language == .greek ? "Βοηθητικές γραμμές" : "Construction guides", isOn: $showGuides)
+                    .font(.subheadline)
+                    .tint(ArtoraTheme.accent)
+            }
 
             HStack(spacing: 6) {
                 ForEach(lesson.steps.indices, id: \.self) { index in
