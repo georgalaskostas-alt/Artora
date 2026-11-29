@@ -56,3 +56,6 @@ Verify level proximity, category tie-break, completed exclusion, onboarding scro
 Verify expanded catalog unique IDs, bilingual steps, all 14 illustration sequences, and visual fidelity of the six new polygonal sketches.
 
 Verify all six advanced lesson path sequences, level 3 preference and readability of construction guides, hatching and face proportions.
+
+## Curriculum
+Verify chapter partition and estimated duration, favorite toggle and relaunch, milestone counts excluding unknown IDs, and nested navigation on device.
