@@ -39,7 +39,7 @@ struct AcademyRoot: View {
         .fullScreenCover(isPresented: Binding(get:{ !onboarded },set:{ onboarded = !$0 })) {
             ScrollView {
             VStack(spacing: 24) {
-                SketchIllustration(lessonID:"simple-leaf",step:3).frame(height:220)
+                BrandMark().frame(width:128,height:128)
                 Text("ARTORA").font(.caption.bold()).tracking(6)
                 Text(greek ? "Κάθε γραμμή είναι μια αρχή." : "Every line is a beginning.").font(.largeTitle.bold()).multilineTextAlignment(.center)
                 Text(greek ? "Χαρτί, μολύβι και λίγα λεπτά κάθε μέρα." : "Paper, pencil, and a few minutes each day.").multilineTextAlignment(.center)
