@@ -76,3 +76,5 @@ Verify sparse/dense/small masks, legitimate thin strokes, rapid setting changes,
 
 ## Release preparation
 Verify CI concurrency, manifest plist and inclusion in built app, privacy screen in both languages, actual data flows and backup behavior. Follow RELEASE_CHECKLIST.md before distribution.
+
+Verify AppIcon compilation, opaque 1024px output, Home Screen appearance, onboarding mark, and launch transition on device. Convert SVG to PNG if asset compiler requires it.
