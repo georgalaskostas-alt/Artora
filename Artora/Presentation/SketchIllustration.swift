@@ -6,12 +6,14 @@ struct SketchIllustration: View {
     var reveal: CGFloat = 1
     var teachingStyle = false
     var showGuides = true
+    var graphite = false
     var body: some View {
         Canvas { context, size in
             let scale = min(size.width, size.height) / 240
             var ctx = context
             ctx.translateBy(x: (size.width - 240 * scale)/2, y: (size.height - 240 * scale)/2)
             ctx.scaleBy(x: scale, y: scale)
+            if teachingStyle && graphite { GraphiteRenderer.paper(in: ctx) }
             let paths = Self.paths(for: lessonID)
             for (index, path) in paths.prefix(max(0, step + 1)).enumerated() {
                 let visible = index == step ? path.trimmedPath(from: 0, to: min(1, max(0, reveal))) : path
@@ -22,7 +24,11 @@ struct SketchIllustration: View {
                     if role == .shadow && (index != step || reveal >= 1) {
                         ctx.fill(path, with: .color(ArtoraTheme.ink.opacity(0.13)))
                     }
-                    ctx.stroke(visible, with: .color(color.opacity(role.opacity)), style: role.style)
+                    if graphite {
+                        GraphiteRenderer.stroke(visible, role: role, active: index == step, in: ctx)
+                    } else {
+                        ctx.stroke(visible, with: .color(color.opacity(role.opacity)), style: role.style)
+                    }
                 } else {
                     ctx.stroke(visible, with: .color(index == step ? ArtoraTheme.accent : ArtoraTheme.ink), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
                 }
