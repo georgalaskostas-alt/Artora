@@ -71,3 +71,5 @@ Verify identity, uniform gray rejection, dark stroke on gray and central pixel r
 
 ## Coach benchmark
 Run CoachBenchmarkTests and retain BENCH logs. Follow COACH_VALIDATION.md for independent human evaluation; do not infer real-world accuracy from synthetic fixtures.
+
+Verify sparse/dense/small masks, legitimate thin strokes, rapid setting changes, navigation during analysis, stale results and device responsiveness. Measure preprocessing separately from registration.
