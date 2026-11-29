@@ -111,3 +111,6 @@
 
 ## Εικοστός έκτος κύκλος — 29/11/2026
 - Πρωτότυπο μονόγραμμα A σε πράσινο/υπόλευκο/χρυσό, SVG master, AppIcon asset και SwiftUI BrandMark στο onboarding. Display name Artora. Το system launch screen παραμένει αυτόματα παραγόμενο. Απαιτείται έλεγχος actool για SVG app icon και πιθανή μετατροπή σε opaque PNG. CI 46263128428 queued, δύο προηγούμενα cancelled. Δεν προστέθηκαν tests. Έλεγχος εμπορικού σήματος εκκρεμεί.
+
+## Εικοστός έβδομος κύκλος — 29/11/2026
+- StoreKit 2: provisional monthly/yearly IDs, product discovery, verified current entitlements, transaction updates, purchase/restore methods, bilingual preview. Checkout and restore UI deliberately disabled; all content remains free during development. No prices or App Store Connect products created. CI 46263252435 pending; no new tests, sandbox and expiry/refund validation pending.
