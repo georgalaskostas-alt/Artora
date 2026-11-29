@@ -6,6 +6,9 @@ struct LessonView: View {
     @EnvironmentObject private var progress: ProgressStore
     @Environment(\.dismiss) private var dismiss
     @State private var currentStep = 0
+    @State private var replayID = UUID()
+    @State private var reveal: CGFloat = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @StateObject private var narrator = LessonNarrator()
 
     private var language: LearningLanguage { progress.preferredLanguage }
@@ -23,11 +26,18 @@ struct LessonView: View {
                 .tint(ArtoraTheme.accent)
 
             Spacer()
-            SketchIllustration(lessonID: lesson.id, step: currentStep)
+            SketchIllustration(lessonID: lesson.id, step: currentStep, reveal: reveal)
                 .frame(maxWidth: .infinity)
                 .frame(height: 280)
-                .background(ArtoraTheme.soft, in: RoundedRectangle(cornerRadius: 30))
+                .background(.white, in: RoundedRectangle(cornerRadius: 24))
+                .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(ArtoraTheme.soft, lineWidth: 1) }
                 .accessibilityHidden(true)
+
+            Button { replayID = UUID() } label: {
+                Label(language == .greek ? "Επανάληψη επίδειξης" : "Replay demonstration", systemImage: "arrow.counterclockwise")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .tint(ArtoraTheme.accent)
 
             HStack(spacing: 6) {
                 ForEach(lesson.steps.indices, id: \.self) { index in
@@ -67,6 +77,7 @@ struct LessonView: View {
                         .frame(maxWidth: .infinity).padding(.vertical, 9)
                 }
                 .buttonStyle(.borderedProminent)
+                .foregroundStyle(.white)
                 .tint(ArtoraTheme.accent)
             }
         }
@@ -77,6 +88,18 @@ struct LessonView: View {
         .navigationTitle(lesson.title(for: language))
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { narrator.stop() }
-        .onChange(of: currentStep) { _, _ in narrator.stop() }
+        .onChange(of: currentStep) { _, _ in narrator.stop(); replayID = UUID() }
+        .task(id: replayID) {
+            if reduceMotion { reveal = 1; return }
+            reveal = 0
+            let start = ContinuousClock.now
+            while !Task.isCancelled {
+                let elapsed = start.duration(to: .now).components
+                let seconds = Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18
+                reveal = CGFloat(min(1, seconds / 2.4))
+                if reveal >= 1 { break }
+                do { try await Task.sleep(for: .milliseconds(16)) } catch { return }
+            }
+        }
     }
 }
