@@ -1,0 +1,35 @@
+import SwiftUI
+
+enum IllustrationStroke: Equatable {
+    case outline, construction, detail, hatching, shadow
+    static func role(lessonID: String, step: Int) -> Self {
+        switch (lessonID, step) {
+        case ("portrait", 1), ("lake", 0), ("sphere-shading", 1): return .construction
+        case ("sphere-shading", 2), ("cylinder", 2): return .hatching
+        case ("sphere-shading", 3): return .shadow
+        case ("portrait", 2), ("portrait", 3), ("eye-study", 2), ("eye-study", 3), ("archway", 3), ("lake", 2), ("lake", 3): return .detail
+        default: return .outline
+        }
+    }
+    var width: CGFloat {
+        switch self {
+        case .outline: return 2.2
+        case .construction: return 0.9
+        case .detail: return 1.5
+        case .hatching: return 1.1
+        case .shadow: return 0.8
+        }
+    }
+    var opacity: Double {
+        switch self {
+        case .construction: return 0.38
+        case .hatching: return 0.65
+        case .shadow: return 0.45
+        default: return 1
+        }
+    }
+    var style: StrokeStyle {
+        StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round,
+                    dash: self == .construction ? [4, 3] : [])
+    }
+}
