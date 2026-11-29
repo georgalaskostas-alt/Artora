@@ -126,3 +126,6 @@
 
 ## Artora 2.0 — κύκλος 2
 - Semantic stroke styles για έξι advanced lessons, διαφορετικά πάχη/opacity, dashed guides, shadow fill και toggle βοηθητικών γραμμών. Static references αμετάβλητα. Δύο νέα tests authored, execution pending. Δεν πρόκειται ακόμη για ρεαλιστικό graphite rendering ή πλήρη ανασχεδίαση καταλόγου.
+
+## Artora 2.0 — κύκλος 3
+- GraphiteRenderer: τρία επίπεδα γραμμής, deterministic paper grain, persistent toggle, διατήρηση ενεργού πράσινου stroke και legacy reference masks. Δύο νέα tests authored. Εκκρεμεί build και device QA. Πρόκειται για προσομοίωση υφής, όχι φυσικό μοντέλο γραφίτη ή ρεαλιστικές νέες εικονογραφήσεις.
