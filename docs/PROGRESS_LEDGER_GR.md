@@ -120,3 +120,6 @@
 
 ## Device QA — 29/11/2026
 - Screenshots πραγματικού iPhone: onboarding, home, lesson steps 1/2, studio, review, gallery, progress εμφανίστηκαν. Μικτό dark/light λόγω σταθερής paper παλέτας και system appearance. Προσωρινό root preferredColorScheme(.light) για συνεπή εμφάνιση. Εκκρεμεί rebuild/device verification, πλήρες adaptive theme, redesign και εκπαιδευτική αναβάθμιση. Δεν επιβεβαιώθηκαν camera capture, persistence ή αγορές από screenshots.
+
+## Artora 2.0 — κύκλος 1
+- Progressive Path.trimmedPath reveal στο τρέχον βήμα, replay, cancellable task, Reduce Motion, λευκός καμβάς και λευκό κείμενο κύριου κουμπιού. Τα 50 μαθήματα παραμένουν ίδια. Εκκρεμεί Xcode build, έλεγχος animation στη συσκευή και παιδαγωγική αναβάθμιση. Δεν προστέθηκαν tests.
