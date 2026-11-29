@@ -42,3 +42,5 @@
 | Privacy overview and manifest | P7 | Draft, unverified | API audit, bundle inspection and privacy disclosures |
 
 | Brand identity and AppIcon | P7 | Draft, unverified | Asset compiler, device appearance and name clearance |
+
+| Animated stroke demonstration | P2 | Implemented, unverified | Replay, step navigation, reduced motion, device QA |
