@@ -30,3 +30,5 @@
 | Premium home and lesson player | P1 | Implemented, unverified | Search, layout, accessibility QA |
 | Premium studio, personal library, coach and progress | P1 | Implemented, unverified | Device layout and regression QA |
 | Personalized onboarding and learning academy | P1/P6 | Implemented, unverified | Preference persistence and navigation |
+
+| Curriculum chapters, favorites and achievements | P6 | Implemented, unverified | Chapter totals, persistence and navigation |
