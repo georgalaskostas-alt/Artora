@@ -7,6 +7,7 @@ struct LearningAcademyView: View {
     private var greek: Bool { progress.preferredLanguage == .greek }
     var body: some View {
         List {
+            NavigationLink { CurriculumView() } label: { Label(greek ? "Κεφάλαια και αγαπημένα" : "Chapters and favorites", systemImage: "books.vertical") }
             Section(greek ? "Η διαδρομή σου" : "Your path") {
                 LearnerPreferencesView()
                 ForEach(LearnerPlan.ordered(LessonCatalog.lessons, completed: progress.completedIDs, interest: LessonCategory(rawValue: interest), level: level)) { lesson in
