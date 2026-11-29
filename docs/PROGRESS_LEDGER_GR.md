@@ -123,3 +123,6 @@
 
 ## Artora 2.0 — κύκλος 1
 - Progressive Path.trimmedPath reveal στο τρέχον βήμα, replay, cancellable task, Reduce Motion, λευκός καμβάς και λευκό κείμενο κύριου κουμπιού. Τα 50 μαθήματα παραμένουν ίδια. Εκκρεμεί Xcode build, έλεγχος animation στη συσκευή και παιδαγωγική αναβάθμιση. Δεν προστέθηκαν tests.
+
+## Artora 2.0 — κύκλος 2
+- Semantic stroke styles για έξι advanced lessons, διαφορετικά πάχη/opacity, dashed guides, shadow fill και toggle βοηθητικών γραμμών. Static references αμετάβλητα. Δύο νέα tests authored, execution pending. Δεν πρόκειται ακόμη για ρεαλιστικό graphite rendering ή πλήρη ανασχεδίαση καταλόγου.
