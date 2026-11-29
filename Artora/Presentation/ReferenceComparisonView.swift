@@ -7,6 +7,8 @@ struct ReferenceComparisonView: View {
     @State private var lessonID = LessonCatalog.lessons[0].id
     @State private var result: SketchComparison?
     @State private var message = ""
+    @State private var correctRotation = false
+    @State private var localContrast = true
     private let side = 128
     private var lesson: Lesson { LessonCatalog.lessons.first { $0.id == lessonID } ?? LessonCatalog.lessons[0] }
 
@@ -18,6 +20,8 @@ struct ReferenceComparisonView: View {
             }
             SketchIllustration(lessonID:lessonID,step:lesson.steps.count-1).frame(height:150).background(.white,in:RoundedRectangle(cornerRadius:12))
             Text(greek ? "Χρησιμοποίησε καθαρή, κάθετη φωτογραφία με το σχέδιο με το χαρτί χωρίς σκιές και περιστροφή." : "Use a clear overhead photo with your sketch without shadows or rotation.").font(.caption)
+            Toggle(greek ? "Διόρθωση μικρής περιστροφής" : "Correct small rotation", isOn: $correctRotation)
+            Toggle(greek ? "Τοπική αντίθεση φωτογραφίας" : "Local photo contrast", isOn: $localContrast)
             Button(greek ? "Σύγκριση" : "Compare") { compare() }.buttonStyle(.borderedProminent)
             if let result {
                 Canvas { context,size in
@@ -36,9 +40,11 @@ struct ReferenceComparisonView: View {
                 Text((greek ? "Κάλυψη προτύπου: " : "Reference coverage: ") + result.referenceCoverage.formatted(.percent.precision(.fractionLength(0))))
             }
             Text(message).font(.caption)
-            Text(greek ? "Πειραματική σύγκριση pixels με κανονικοποίηση θέσης και κλίμακας, όχι περιστροφής. Δεν αποτελεί βαθμολογία ή AI αξιολόγηση." : "Experimental pixel comparison with position and scale normalization, not rotation. Not a grade or AI assessment.").font(.caption).foregroundStyle(.secondary)
+            Text(greek ? "Πειραματική σύγκριση pixels με κανονικοποίηση θέσης και κλίμακας, με προαιρετική μικρή περιστροφή. Δεν αποτελεί βαθμολογία ή AI αξιολόγηση." : "Experimental pixel comparison with position and scale normalization, with optional small rotation. Not a grade or AI assessment.").font(.caption).foregroundStyle(.secondary)
         }.padding().background(.thinMaterial,in:RoundedRectangle(cornerRadius:18))
         .onChange(of:lessonID) { _,_ in result = nil; message = "" }
+        .onChange(of:correctRotation) { _,_ in result = nil; message = "" }
+        .onChange(of:localContrast) { _,_ in result = nil; message = "" }
     }
 
     @MainActor private func compare() {
@@ -46,18 +52,17 @@ struct ReferenceComparisonView: View {
         let renderer = ImageRenderer(content:SketchIllustration(lessonID:lessonID,step:lesson.steps.count-1).frame(width:240,height:240).background(.white))
         renderer.scale = 1
         guard let reference = renderer.uiImage,
-              let a = mask(reference), let b = mask(image),
+              let a = mask(reference), let b = mask(image, adaptive: localContrast),
               b.count > 12, b.count < side*side/2,
-              let alignedA = SketchAlignment.normalize(a), let alignedB = SketchAlignment.normalize(b),
-              let comparison = SketchComparison.compare(reference:alignedA,drawing:alignedB) else {
+              let match = SketchRegistration.match(reference:a,drawing:b,correctRotation:correctRotation) else {
             message = greek ? "Δεν βρέθηκε κατάλληλο σχέδιο. Δοκίμασε καλύτερο φωτισμό." : "No suitable sketch detected. Try better lighting."
             return
         }
-        result = comparison
-        message = ""
+        result = match.comparison
+        message = (greek ? "Δοκιμαστική περιστροφή: " : "Trial rotation: ") + "\(match.degrees)°"
     }
 
-    private func mask(_ image:UIImage) -> SketchMask? {
+    private func mask(_ image:UIImage, adaptive: Bool = false) -> SketchMask? {
         guard image.size.width > 0,image.size.height > 0 else { return nil }
         let format = UIGraphicsImageRendererFormat(); format.scale = 1; format.opaque = true
         let s = CGFloat(side)
@@ -73,6 +78,7 @@ struct ReferenceComparisonView: View {
             guard let ctx = CGContext(data:buffer.baseAddress,width:side,height:side,bitsPerComponent:8,bytesPerRow:side,space:CGColorSpaceCreateDeviceGray(),bitmapInfo:CGImageAlphaInfo.none.rawValue) else { return false }
             ctx.draw(cg,in:CGRect(x:0,y:0,width:s,height:s)); return true
         }
-        return ok ? SketchMask(pixels:bytes,side:side) : nil
+        guard ok else { return nil }
+        return adaptive ? SketchLighting.mask(bytes,side:side) : SketchMask(pixels:bytes,side:side)
     }
 }
