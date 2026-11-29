@@ -38,3 +38,5 @@
 | Coach synthetic benchmark | P4 | Authored, execution pending | BENCH logs and held-out human evaluation |
 
 | Sketch quality screening and asynchronous registration | P4 | Prototype, unverified | Mask rejection, stale result and latency tests |
+
+| Privacy overview and manifest | P7 | Draft, unverified | API audit, bundle inspection and privacy disclosures |
