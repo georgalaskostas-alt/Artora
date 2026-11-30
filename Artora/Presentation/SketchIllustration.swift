@@ -18,6 +18,8 @@ struct SketchIllustration: View {
             if teachingStyle && graphite { GraphiteRenderer.paper(in: ctx) }
             let paths = Self.paths(for: lessonID)
             for (index, path) in paths.prefix(max(0, step + 1)).enumerated() {
+                // Construction guides are not part of the finished apple reference.
+                if lessonID == "apple" && index == 0 && step > 0 && (!teachingStyle || !showGuides) { continue }
                 let visible = index == step ? path.trimmedPath(from: 0, to: min(1, max(0, reveal))) : path
                 if teachingStyle {
                     let role = IllustrationStroke.role(lessonID: lessonID, step: index)
