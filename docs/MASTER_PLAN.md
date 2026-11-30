@@ -47,3 +47,5 @@ Shading prototype covers sphere, cylinder, cone and crosshatch; expand only afte
 Curriculum redesign pilot: apple six stages; 49 remaining lessons require review and redesign.
 
 Nature redesign batch 1: flower and mushroom upgraded; 3/50 curriculum pilots authored.
+
+Nature batch 2: leaf, tree, cactus and mountain upgraded; 7/50 authored.
