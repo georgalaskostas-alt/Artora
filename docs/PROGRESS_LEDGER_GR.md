@@ -135,3 +135,6 @@
 
 ## Artora 2.0 — κύκλος 5
 - ShadingRenderer: radial/linear gradients, cast shadow, hatch/crosshatch geometry, 2H/HB/2B/6B opacity presets, localized persistent controls. Εφαρμογή σε τέσσερα μαθήματα (sphere-shading, cylinder, cone, crosshatch). Τρία νέα tests authored. Εκκρεμεί build, visual QA και επέκταση καταλόγου. Δεν αποτελεί φυσική προσομοίωση γραφίτη ή γενικό 3D lighting engine.
+
+## Artora 2.0 — κύκλος 6A
+- Apple pilot: έξι δίγλωσσα βήματα, νέα διανυσματικά σχέδια, οδηγοί, λεπτομέρειες, γραμμοσκίαση και tonal/cast shadow. 50 μαθήματα, 160 βήματα, ένα νέο test authored. Η εικόνα αναφοράς του μήλου άλλαξε, απαιτείται coach regression. Εκκρεμούν 49 μαθήματα, build και οπτικός/παιδαγωγικός έλεγχος.
