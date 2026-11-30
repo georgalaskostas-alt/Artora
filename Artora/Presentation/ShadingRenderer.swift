@@ -14,7 +14,7 @@ enum PencilGrade: String, CaseIterable {
 
 enum ShadingRenderer {
     static func supports(_ id: String) -> Bool {
-        ["sphere-shading", "cylinder", "cone", "crosshatch"].contains(id)
+        ["sphere-shading", "cylinder", "cone", "crosshatch", "apple"].contains(id)
     }
 
     static func hatch(in rect: CGRect, spacing: CGFloat, crossed: Bool) -> Path {
@@ -41,6 +41,16 @@ enum ShadingRenderer {
         guard amount > 0 else { return }
         let ink = Color.black
         switch (lessonID, step) {
+        case ("apple", 4):
+            let body = FinalIllustrations.paths(for: "apple")[1]
+            context.fill(body, with: .radialGradient(
+                Gradient(colors: [.clear, .clear, ink.opacity(0.55 * amount), ink.opacity(0.35 * amount)]),
+                center: CGPoint(x: 83, y: 92), startRadius: 0, endRadius: 140))
+        case ("apple", 5):
+            let shadow = Path(ellipseIn: CGRect(x: 78, y: 198, width: 146, height: 24))
+            context.fill(shadow, with: .radialGradient(
+                Gradient(colors: [ink.opacity(0.45 * amount), .clear]),
+                center: CGPoint(x: 135, y: 207), startRadius: 0, endRadius: 78))
         case ("sphere-shading", 2):
             let sphere = Path(ellipseIn: CGRect(x: 40, y: 40, width: 160, height: 160))
             context.fill(sphere, with: .radialGradient(
