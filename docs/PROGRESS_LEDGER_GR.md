@@ -141,3 +141,6 @@
 
 ## Artora 2.0 — κύκλος 6Β (παρτίδα 1)
 - Flower και mushroom: έξι δίγλωσσα βήματα έκαστο, νέα paths, construction guides, λεπτομέρειες και γραμμοσκίαση. 3/50 αναβαθμισμένα, 166 βήματα, 65 tests authored. Δεν προστέθηκαν tonal gradients στα δύο νέα μαθήματα. Εκκρεμούν υπόλοιπα φύσης, build και visual/coach QA.
+
+## Artora 2.0 — κύκλος 6Β (παρτίδα 2)
+- Φύλλο, δέντρο, κάκτος, βουνό: έξι δίγλωσσα στάδια έκαστο, NatureIllustrations, guides και hatching. 7/50 αναβαθμισμένα, 177 βήματα, 66 tests authored. Εκκρεμεί build, visual/coach QA. Δεν προστέθηκαν gradients στα τέσσερα μαθήματα.
