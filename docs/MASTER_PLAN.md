@@ -39,3 +39,5 @@ P7 Content engine, subscriptions and release readiness.
 Prioritize coherent appearance, replayable stroke demonstrations and reviewed construction-to-shading curriculum. Existing catalog remains provisional.
 
 Graphite teaching renderer prototype: validate appearance and frame performance before curriculum-wide artistic refinement.
+
+Interactive lesson playback: pause/resume, seek, replay, speed preference and expanded canvas implemented pending device QA.
