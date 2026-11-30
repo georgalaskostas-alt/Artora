@@ -50,3 +50,5 @@
 | Graphite texture and persistent preference | P2 | Prototype, unverified | Determinism, frame performance, visual QA |
 
 | Interactive lesson player | P2 | Implemented, unverified | Pause/resume, seek, speed, expanded canvas, accessibility |
+
+| Tonal shading and pencil grades | P2 | Four-lesson prototype, unverified | Geometry tests, visual review, reference equivalence |
