@@ -98,3 +98,5 @@ Verify shading appears at intended steps, fades with playback, stays within shap
 Verify six apple stages, guide toggle, shading, final reference without guide and coaching regression. Re-review instruction fidelity and visual quality.
 
 Verify six stages and guide exclusion for flower and mushroom; review hatch placement and reference comparisons.
+
+Verify six stages and nonempty paths for leaf, tree, cactus and mountain, guide exclusion and coach regression.
