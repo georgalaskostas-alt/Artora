@@ -48,3 +48,5 @@
 | Semantic pencil styles and guide visibility | P2 | Prototype, unverified | Role tests and visual QA |
 
 | Graphite texture and persistent preference | P2 | Prototype, unverified | Determinism, frame performance, visual QA |
+
+| Interactive lesson player | P2 | Implemented, unverified | Pause/resume, seek, speed, expanded canvas, accessibility |
