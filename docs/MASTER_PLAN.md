@@ -45,3 +45,5 @@ Interactive lesson playback: pause/resume, seek, replay, speed preference and ex
 Shading prototype covers sphere, cylinder, cone and crosshatch; expand only after visual review.
 
 Curriculum redesign pilot: apple six stages; 49 remaining lessons require review and redesign.
+
+Nature redesign batch 1: flower and mushroom upgraded; 3/50 curriculum pilots authored.
