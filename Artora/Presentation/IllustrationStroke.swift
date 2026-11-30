@@ -4,10 +4,10 @@ enum IllustrationStroke: Equatable {
     case outline, construction, detail, hatching, shadow
     static func role(lessonID: String, step: Int) -> Self {
         switch (lessonID, step) {
-        case ("apple", 0), ("portrait", 1), ("lake", 0), ("sphere-shading", 1): return .construction
-        case ("apple", 4), ("apple", 5), ("sphere-shading", 2), ("cylinder", 2): return .hatching
+        case ("flower", 0), ("mushroom", 0), ("apple", 0), ("portrait", 1), ("lake", 0), ("sphere-shading", 1): return .construction
+        case ("flower", 5), ("mushroom", 4), ("mushroom", 5), ("apple", 4), ("apple", 5), ("sphere-shading", 2), ("cylinder", 2): return .hatching
         case ("sphere-shading", 3): return .shadow
-        case ("apple", 2), ("apple", 3), ("portrait", 2), ("portrait", 3), ("eye-study", 2), ("eye-study", 3), ("archway", 3), ("lake", 2), ("lake", 3): return .detail
+        case ("flower", 4), ("mushroom", 3), ("apple", 2), ("apple", 3), ("portrait", 2), ("portrait", 3), ("eye-study", 2), ("eye-study", 3), ("archway", 3), ("lake", 2), ("lake", 3): return .detail
         default: return .outline
         }
     }
