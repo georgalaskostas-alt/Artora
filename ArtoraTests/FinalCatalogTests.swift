@@ -10,5 +10,12 @@ final class FinalCatalogTests: XCTestCase {
     XCTAssertEqual(IllustrationStroke.role(lessonID: "apple", step: 0), .construction)
     XCTAssertTrue(ShadingRenderer.supports("apple"))
  }
+ @MainActor func testNatureSixStages() {
+    for id in ["flower", "mushroom"] {
+        XCTAssertEqual(FinalLessons.lessons.first { $0.id == id }?.steps.count, 6)
+        XCTAssertEqual(FinalIllustrations.paths(for: id).count, 6)
+        XCTAssertEqual(IllustrationStroke.role(lessonID: id, step: 0), .construction)
+    }
+ }
  @MainActor func testInvalidCommands() { XCTAssertTrue(FinalIllustrations.draw("M 10").isEmpty); XCTAssertTrue(FinalIllustrations.draw("X").isEmpty) }
 }
