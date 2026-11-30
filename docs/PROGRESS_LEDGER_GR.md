@@ -132,3 +132,6 @@
 
 ## Artora 2.0 — κύκλος 4
 - Interactive Lesson Player: play/pause, replay, scrubber, 4 ταχύτητες με αποθήκευση, μεγαλύτερος καμβάς, Reduce Motion. Τρία νέα unit tests authored. Εκκρεμεί Xcode build και device QA. Η επέκταση καμβά δεν είναι pinch-to-zoom. Ο playback task παραμένει ενεργός όσο εμφανίζεται το μάθημα, απαιτείται έλεγχος κατανάλωσης.
+
+## Artora 2.0 — κύκλος 5
+- ShadingRenderer: radial/linear gradients, cast shadow, hatch/crosshatch geometry, 2H/HB/2B/6B opacity presets, localized persistent controls. Εφαρμογή σε τέσσερα μαθήματα (sphere-shading, cylinder, cone, crosshatch). Τρία νέα tests authored. Εκκρεμεί build, visual QA και επέκταση καταλόγου. Δεν αποτελεί φυσική προσομοίωση γραφίτη ή γενικό 3D lighting engine.
