@@ -13,6 +13,8 @@ struct LessonView: View {
     @AppStorage("artora.playbackSpeed") private var speed = 1.0
     @State private var showGuides = true
     @AppStorage("artora.graphite") private var graphite = true
+    @AppStorage("artora.shading") private var shading = true
+    @AppStorage("artora.pencilGrade") private var pencilGrade = PencilGrade.hb
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @StateObject private var narrator = LessonNarrator()
 
@@ -31,7 +33,7 @@ struct LessonView: View {
                 .tint(ArtoraTheme.accent)
 
             Spacer()
-            SketchIllustration(lessonID: lesson.id, step: currentStep, reveal: reveal, teachingStyle: true, showGuides: showGuides, graphite: graphite)
+            SketchIllustration(lessonID: lesson.id, step: currentStep, reveal: reveal, teachingStyle: true, showGuides: showGuides, graphite: graphite, shading: shading && ShadingRenderer.supports(lesson.id), pencilGrade: pencilGrade)
                 .frame(maxWidth: .infinity)
                 .frame(height: expanded ? 440 : 280)
                 .background(.white, in: RoundedRectangle(cornerRadius: 24))
@@ -87,6 +89,20 @@ struct LessonView: View {
             Toggle(language == .greek ? "Υφή μολυβιού" : "Pencil texture", isOn: $graphite)
                 .font(.subheadline)
                 .tint(ArtoraTheme.accent)
+
+            if ShadingRenderer.supports(lesson.id) {
+                Toggle(language == .greek ? "Τονική σκίαση" : "Tonal shading", isOn: $shading)
+                    .tint(ArtoraTheme.accent)
+                if shading {
+                    Picker(language == .greek ? "Μολύβι σκίασης" : "Shading pencil", selection: $pencilGrade) {
+                        ForEach(PencilGrade.allCases, id: \.self) { grade in
+                            Text(grade.rawValue).tag(grade)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityLabel(language == .greek ? "Σκληρότητα μολυβιού" : "Pencil grade")
+                }
+            }
 
             if SketchIllustration.paths(for: lesson.id).indices.contains(where: {
                 IllustrationStroke.role(lessonID: lesson.id, step: $0) == .construction
