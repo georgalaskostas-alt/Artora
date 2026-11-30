@@ -77,13 +77,7 @@ enum LessonCatalog {
                 LessonStep(id: "shapes-2", instructionEN: "Add a square beside the circle.", instructionEL: "Πρόσθεσε ένα τετράγωνο δίπλα στον κύκλο."),
                 LessonStep(id: "shapes-3", instructionEN: "Draw a triangle and compare all three outlines.", instructionEL: "Σχεδίασε ένα τρίγωνο και σύγκρινε τα περιγράμματα.")
             ]),
-        Lesson(id: "simple-leaf", titleEN: "A leaf in four strokes", titleEL: "Ένα φύλλο σε τέσσερις κινήσεις", category: .nature, difficulty: 1, durationMinutes: 10, systemImage: "leaf",
-            steps: [
-                LessonStep(id: "leaf-1", instructionEN: "Draw a gently curved center line.", instructionEL: "Σχεδίασε μια ελαφρά καμπύλη κεντρική γραμμή."),
-                LessonStep(id: "leaf-2", instructionEN: "Connect the tip to the base with one curved side.", instructionEL: "Σύνδεσε την κορυφή με τη βάση με μια καμπύλη πλευρά."),
-                LessonStep(id: "leaf-3", instructionEN: "Repeat on the other side.", instructionEL: "Επανάλαβε στην άλλη πλευρά."),
-                LessonStep(id: "leaf-4", instructionEN: "Add delicate veins from the central line.", instructionEL: "Πρόσθεσε λεπτές νευρώσεις από την κεντρική γραμμή.")
-            ]),
+        Lesson(id: "simple-leaf", titleEN: "Leaf study", titleEL: "Μελέτη φύλλου", category: .nature, difficulty: 1, durationMinutes: 18, systemImage: "leaf", steps: [LessonStep(id: "leaf-1", instructionEN: "Mark the tip, base and width.", instructionEL: "Σημείωσε κορυφή, βάση και πλάτος."),LessonStep(id: "leaf-2", instructionEN: "Draw the curved midrib and stem.", instructionEL: "Σχεδίασε την κεντρική νεύρωση και τον μίσχο."),LessonStep(id: "leaf-3", instructionEN: "Shape both curved edges.", instructionEL: "Διαμόρφωσε τις δύο καμπύλες πλευρές."),LessonStep(id: "leaf-4", instructionEN: "Add branching veins.", instructionEL: "Πρόσθεσε διακλαδώσεις νευρώσεων."),LessonStep(id: "leaf-5", instructionEN: "Add fine secondary veins.", instructionEL: "Πρόσθεσε λεπτές δευτερεύουσες νευρώσεις."),LessonStep(id: "leaf-6", instructionEN: "Hatch the lower right surface.", instructionEL: "Σκίασε με γραμμές την κάτω δεξιά επιφάνεια.")]),
         Lesson(id: "little-cat", titleEN: "Sketch a curious cat", titleEL: "Σχεδίασε μια περίεργη γάτα", category: .animals, difficulty: 2, durationMinutes: 12, systemImage: "cat",
             steps: [
                 LessonStep(id: "cat-1", instructionEN: "Draw a circle for the head.", instructionEL: "Σχεδίασε έναν κύκλο για το κεφάλι."),
