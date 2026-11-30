@@ -52,3 +52,5 @@
 | Interactive lesson player | P2 | Implemented, unverified | Pause/resume, seek, speed, expanded canvas, accessibility |
 
 | Tonal shading and pencil grades | P2 | Four-lesson prototype, unverified | Geometry tests, visual review, reference equivalence |
+
+| Six-stage apple curriculum | P2 | Pilot implemented, unverified | Illustration and coaching regression QA |
