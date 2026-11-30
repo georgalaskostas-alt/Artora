@@ -21,3 +21,5 @@ Teaching renderer: semantic stroke roles are presentation-only; static reference
 GraphiteRenderer layers strokes and deterministic paper grain only in teaching mode; reference rendering is unaffected.
 
 LessonPlayback provides bounded elapsed-time progression; LessonView owns playback state and cancellable view task.
+
+ShadingRenderer adds teaching-only gradient and hatch layers; pencil grades are illustrative opacity presets, not physical graphite simulation.
