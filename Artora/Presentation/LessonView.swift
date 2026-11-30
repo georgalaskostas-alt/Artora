@@ -8,6 +8,9 @@ struct LessonView: View {
     @State private var currentStep = 0
     @State private var replayID = UUID()
     @State private var reveal: CGFloat = 0
+    @State private var playing = true
+    @State private var expanded = false
+    @AppStorage("artora.playbackSpeed") private var speed = 1.0
     @State private var showGuides = true
     @AppStorage("artora.graphite") private var graphite = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -30,15 +33,55 @@ struct LessonView: View {
             Spacer()
             SketchIllustration(lessonID: lesson.id, step: currentStep, reveal: reveal, teachingStyle: true, showGuides: showGuides, graphite: graphite)
                 .frame(maxWidth: .infinity)
-                .frame(height: 280)
+                .frame(height: expanded ? 440 : 280)
                 .background(.white, in: RoundedRectangle(cornerRadius: 24))
                 .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(ArtoraTheme.soft, lineWidth: 1) }
                 .accessibilityHidden(true)
 
-            Button { replayID = UUID() } label: {
-                Label(language == .greek ? "Επανάληψη επίδειξης" : "Replay demonstration", systemImage: "arrow.counterclockwise")
-                    .font(.subheadline.weight(.semibold))
+            VStack(spacing: 12) {
+                HStack(spacing: 20) {
+                    Button {
+                        reveal = reduceMotion ? 1 : 0
+                        playing = !reduceMotion
+                        replayID = UUID()
+                    } label: {
+                        Image(systemName: "arrow.counterclockwise").frame(minWidth: 44, minHeight: 44)
+                    }
+                    .accessibilityLabel(language == .greek ? "Επανάληψη" : "Replay")
+                    Button {
+                        if reveal >= 1 { reveal = 0; playing = true }
+                        else { playing.toggle() }
+                    } label: {
+                        Image(systemName: playing && reveal < 1 ? "pause.fill" : "play.fill")
+                            .frame(width: 52, height: 44)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .foregroundStyle(.white)
+                    .disabled(reduceMotion)
+                    .accessibilityLabel(playing && reveal < 1 ? (language == .greek ? "Παύση" : "Pause") : (language == .greek ? "Αναπαραγωγή" : "Play"))
+                    Button { expanded.toggle() } label: {
+                        Image(systemName: expanded ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .accessibilityLabel(language == .greek ? "Μέγεθος καμβά" : "Canvas size")
+                }
+                Slider(value: Binding(get: { Double(reveal) }, set: {
+                    playing = false
+                    reveal = CGFloat($0)
+                }), in: 0...1)
+                .accessibilityLabel(language == .greek ? "Πορεία επίδειξης" : "Demonstration progress")
+                .disabled(reduceMotion)
+                Picker(language == .greek ? "Ταχύτητα" : "Speed", selection: $speed) {
+                    Text("0.5×").tag(0.5)
+                    Text("1×").tag(1.0)
+                    Text("1.5×").tag(1.5)
+                    Text("2×").tag(2.0)
+                }
+                .pickerStyle(.segmented)
+                .disabled(reduceMotion)
             }
+            .padding(12)
+            .background(ArtoraTheme.soft, in: RoundedRectangle(cornerRadius: 18))
             .tint(ArtoraTheme.accent)
 
             Toggle(language == .greek ? "Υφή μολυβιού" : "Pencil texture", isOn: $graphite)
@@ -102,17 +145,29 @@ struct LessonView: View {
         .navigationTitle(lesson.title(for: language))
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { narrator.stop() }
-        .onChange(of: currentStep) { _, _ in narrator.stop(); replayID = UUID() }
+        .onChange(of: currentStep) { _, _ in
+            narrator.stop()
+            reveal = reduceMotion ? 1 : 0
+            playing = !reduceMotion
+            replayID = UUID()
+        }
+        .onChange(of: reduceMotion) { _, enabled in
+            if enabled { reveal = 1; playing = false }
+        }
         .task(id: replayID) {
-            if reduceMotion { reveal = 1; return }
-            reveal = 0
-            let start = ContinuousClock.now
+            if reduceMotion { reveal = 1; playing = false; return }
+            var last = ContinuousClock.now
             while !Task.isCancelled {
-                let elapsed = start.duration(to: .now).components
-                let seconds = Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18
-                reveal = CGFloat(min(1, seconds / 2.4))
-                if reveal >= 1 { break }
                 do { try await Task.sleep(for: .milliseconds(16)) } catch { return }
+                guard !Task.isCancelled else { return }
+                let now = ContinuousClock.now
+                let elapsed = last.duration(to: now).components
+                last = now
+                if playing && !reduceMotion {
+                    let seconds = Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18
+                    reveal = CGFloat(LessonPlayback.advance(Double(reveal), elapsed: min(0.1, seconds), speed: speed))
+                    if reveal >= 1 { playing = false }
+                }
             }
         }
     }
