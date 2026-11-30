@@ -43,3 +43,5 @@ Graphite teaching renderer prototype: validate appearance and frame performance 
 Interactive lesson playback: pause/resume, seek, replay, speed preference and expanded canvas implemented pending device QA.
 
 Shading prototype covers sphere, cylinder, cone and crosshatch; expand only after visual review.
+
+Curriculum redesign pilot: apple six stages; 49 remaining lessons require review and redesign.
