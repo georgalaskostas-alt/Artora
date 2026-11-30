@@ -19,3 +19,5 @@ Architecture decisions are provisional until a real Xcode build and device valid
 Teaching renderer: semantic stroke roles are presentation-only; static reference masks retain legacy rendering.
 
 GraphiteRenderer layers strokes and deterministic paper grain only in teaching mode; reference rendering is unaffected.
+
+LessonPlayback provides bounded elapsed-time progression; LessonView owns playback state and cancellable view task.
