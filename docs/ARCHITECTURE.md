@@ -25,3 +25,5 @@ LessonPlayback provides bounded elapsed-time progression; LessonView owns playba
 ShadingRenderer adds teaching-only gradient and hatch layers; pencil grades are illustrative opacity presets, not physical graphite simulation.
 
 Apple pilot excludes construction guides from finished static references; revised reference requires coach regression validation.
+
+Flower and mushroom use six vector stages and omit initial construction guides in finished static references.
