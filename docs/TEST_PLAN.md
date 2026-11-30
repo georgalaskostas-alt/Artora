@@ -92,3 +92,5 @@ Verify semantic roles, guide visibility (current guide remains visible), shadow 
 Verify graphite preference persistence, replay with texture, stable grain, static reference equivalence and animation frame performance on iPhone/iPad.
 
 Test playback speed 0.5/1/1.5/2, pause/resume, seek, replay, rapid step changes, expanded canvas and Reduce Motion. Check idle task energy and layout on small screens.
+
+Verify shading appears at intended steps, fades with playback, stays within shapes, grade preference persists and static reference output remains unchanged. Review cast shadow and hatch pedagogy on device.
