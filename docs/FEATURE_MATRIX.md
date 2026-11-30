@@ -56,3 +56,5 @@
 | Six-stage apple curriculum | P2 | Pilot implemented, unverified | Illustration and coaching regression QA |
 
 | Flower and mushroom six-stage curriculum | P2 | Authored, unverified | Visual and coach regression QA |
+
+| Nature batch 2 | P2 | Authored, unverified | Six-stage parity and visual QA |
