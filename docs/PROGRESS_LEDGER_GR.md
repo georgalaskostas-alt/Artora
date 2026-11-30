@@ -129,3 +129,6 @@
 
 ## Artora 2.0 — κύκλος 3
 - GraphiteRenderer: τρία επίπεδα γραμμής, deterministic paper grain, persistent toggle, διατήρηση ενεργού πράσινου stroke και legacy reference masks. Δύο νέα tests authored. Εκκρεμεί build και device QA. Πρόκειται για προσομοίωση υφής, όχι φυσικό μοντέλο γραφίτη ή ρεαλιστικές νέες εικονογραφήσεις.
+
+## Artora 2.0 — κύκλος 4
+- Interactive Lesson Player: play/pause, replay, scrubber, 4 ταχύτητες με αποθήκευση, μεγαλύτερος καμβάς, Reduce Motion. Τρία νέα unit tests authored. Εκκρεμεί Xcode build και device QA. Η επέκταση καμβά δεν είναι pinch-to-zoom. Ο playback task παραμένει ενεργός όσο εμφανίζεται το μάθημα, απαιτείται έλεγχος κατανάλωσης.
