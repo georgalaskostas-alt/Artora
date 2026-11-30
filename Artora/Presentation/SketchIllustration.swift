@@ -7,6 +7,8 @@ struct SketchIllustration: View {
     var teachingStyle = false
     var showGuides = true
     var graphite = false
+    var shading = false
+    var pencilGrade: PencilGrade = .hb
     var body: some View {
         Canvas { context, size in
             let scale = min(size.width, size.height) / 240
@@ -21,7 +23,10 @@ struct SketchIllustration: View {
                     let role = IllustrationStroke.role(lessonID: lessonID, step: index)
                     if role == .construction && !showGuides && index != step { continue }
                     let color = index == step ? ArtoraTheme.accent : ArtoraTheme.ink
-                    if role == .shadow && (index != step || reveal >= 1) {
+                    if shading {
+                        ShadingRenderer.draw(lessonID: lessonID, step: index, reveal: index == step ? reveal : 1, grade: pencilGrade, in: ctx)
+                    }
+                    if !shading && role == .shadow && (index != step || reveal >= 1) {
                         ctx.fill(path, with: .color(ArtoraTheme.ink.opacity(0.13)))
                     }
                     if graphite {
