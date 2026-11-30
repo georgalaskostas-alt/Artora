@@ -41,3 +41,5 @@ Prioritize coherent appearance, replayable stroke demonstrations and reviewed co
 Graphite teaching renderer prototype: validate appearance and frame performance before curriculum-wide artistic refinement.
 
 Interactive lesson playback: pause/resume, seek, replay, speed preference and expanded canvas implemented pending device QA.
+
+Shading prototype covers sphere, cylinder, cone and crosshatch; expand only after visual review.
