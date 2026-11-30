@@ -90,3 +90,5 @@ Verify prior strokes remain visible, current stroke reveals over 2.4 seconds, re
 Verify semantic roles, guide visibility (current guide remains visible), shadow fill after reveal, and unchanged static reference rendering.
 
 Verify graphite preference persistence, replay with texture, stable grain, static reference equivalence and animation frame performance on iPhone/iPad.
+
+Test playback speed 0.5/1/1.5/2, pause/resume, seek, replay, rapid step changes, expanded canvas and Reduce Motion. Check idle task energy and layout on small screens.
