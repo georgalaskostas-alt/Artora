@@ -51,3 +51,5 @@ Nature redesign batch 1: flower and mushroom upgraded; 3/50 curriculum pilots au
 Nature batch 2: leaf, tree, cactus and mountain upgraded; 7/50 authored.
 
 Animal Academy: seven six-stage lessons authored; 14/50 redesigned.
+
+Object Academy: eight six-stage lessons authored; 22/50 redesigned.
