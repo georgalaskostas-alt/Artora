@@ -212,3 +212,8 @@
 - User reports PASS for all seven checks: launch/new Home, five tabs, six-stage lesson playback, Studio drawing/save/reload, camera/photo import, gallery display/share, progress persistence after relaunch.
 - Evidence: user-reported checklist, not independently observed or instrumented. Exact installed commit/device OS not independently verified. Upgrade migration, visual quality, accessibility, iPad, performance, real-artwork coach validation and StoreKit release flows remain unverified.
 - Next: visual QA screenshots, release readiness audit, educational content review, TestFlight preparation. Do not equate smoke-test success with release approval.
+
+## Artora 2.0 — Visual QA (2026-12-01)
+- Reviewed six user-provided physical iPhone screenshots: lesson, home, studio, review, empty gallery, progress.
+- Visible defects: blank second Studio tool icon; excessive top whitespace in Review/Gallery/Progress; oversized lesson playback controls; inconsistent navigation headings; English min in Greek progress; low-contrast secondary text; simple vector apple illustration rather than convincing graphite artwork. Home hero occupies substantial vertical space. Native translucent tab bar overlays scrolling content; verify bottom content reachability rather than assume clipping.
+- Release priority: fix visible UI defects, improve lesson artwork and teaching quality, validate coach with real drawings. Empty gallery and zero progress screenshots do not independently establish persistence failure or success. No code changes in this audit.
