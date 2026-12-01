@@ -6,124 +6,159 @@ struct HomeView: View {
     @State private var search = ""
     @AppStorage("artora.interest") private var interest = ""
     @AppStorage("artora.level") private var level = 1
-
+    @AppStorage("artora.practiceMinutes") private var minutes = 15
+    var openStudio: () -> Void = {}
+    var openReview: () -> Void = {}
     private var language: LearningLanguage { progress.preferredLanguage }
+    private func tr(_ en: String, _ el: String) -> String { language == .greek ? el : en }
+    private var completed: Int { LessonCatalog.lessons.filter { progress.isComplete($0) }.count }
     private var shownLessons: [Lesson] {
         LessonCatalog.lessons.filter { (selectedCategory == nil || $0.category == selectedCategory) && (search.isEmpty || $0.title(for: language).localizedCaseInsensitiveContains(search)) }
+    }
+    private var next: Lesson? {
+        LearnerPlan.ordered(LessonCatalog.lessons, completed: progress.completedIDs, interest: LessonCategory(rawValue: interest), level: level).first
     }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: ArtoraTheme.Space.large) {
+                    header
+                    if let next { hero(next) } else {
+                        ArtoraSectionHeading(title: tr("Your next masterpiece", "Το επόμενο έργο σου"), subtitle: tr("Revisit a lesson or open your studio.", "Επανάλαβε ένα μάθημα ή άνοιξε το εργαστήριο.")).artoraCard(featured: true)
+                    }
+                    journey
+                    quickActions
+                    ArtoraSectionHeading(title: tr("Explore the academy", "Εξερεύνησε την ακαδημία"), subtitle: tr("Seven collections, one creative journey.", "Επτά συλλογές, μία δημιουργική διαδρομή."))
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 12)], spacing: 12) {
+                        ForEach(LessonCategory.allCases) { category in
+                            categoryTile(category)
+                        }
+                    }
                     HStack {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("ARTORA")
-                                .font(.system(size: 12, weight: .black, design: .rounded))
-                                .tracking(4)
-                                .foregroundStyle(ArtoraTheme.accent)
-                            Text(language == .greek ? "Η τέχνη αρχίζει εδώ." : "Art begins here.")
-                                .font(ArtoraTheme.display)
-                                .foregroundStyle(ArtoraTheme.ink)
-                        }
-                        Spacer()
-                        Image(systemName: "pencil.tip.crop.circle")
-                            .font(.system(size: 33))
-                            .foregroundStyle(ArtoraTheme.accent)
-                            .accessibilityHidden(true)
-                    }
-
-                    VStack(alignment: .leading, spacing: 15) {
-                        Label(language == .greek ? "Ο δικός σου καμβάς" : "Your drawing journey", systemImage: "sparkles")
-                            .font(.title3.bold())
-                        Text(language == .greek ? "Πάρε χαρτί και μολύβι. Μια γραμμή τη φορά." : "Grab paper and a pencil. One line at a time.")
-                            .foregroundStyle(.secondary)
-                        ProgressView(value: progress.completionRate(for: LessonCatalog.lessons))
-                            .tint(ArtoraTheme.accent)
-                        Text("\(progress.completedIDs.count) / \(LessonCatalog.lessons.count) " + (language == .greek ? "μαθήματα" : "lessons"))
-                            .font(.caption.weight(.semibold))
-                    }
-                    .padding(22)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .foregroundStyle(ArtoraTheme.ink)
-                    .background(ArtoraTheme.soft, in: RoundedRectangle(cornerRadius: 26))
-
-                    if let next = LearnerPlan.ordered(LessonCatalog.lessons, completed: progress.completedIDs, interest: selectedCategory ?? LessonCategory(rawValue: interest), level: level).first {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text(language == .greek ? "Επόμενο για εσένα" : "Next for you").font(.headline)
-                            NavigationLink(value: next) {
-                                VStack(alignment: .leading, spacing: 14) {
-                                    SketchIllustration(lessonID: next.id, step: next.steps.count - 1)
-                                        .frame(height: 180).frame(maxWidth: .infinity)
-                                        .background(ArtoraTheme.soft, in: RoundedRectangle(cornerRadius: 22))
-                                        .accessibilityHidden(true)
-                                    Text(next.title(for: language)).font(.title2.bold())
-                                    Label(language == .greek ? "Ξεκίνα το μάθημα" : "Start lesson", systemImage: "arrow.right.circle.fill")
-                                        .font(.headline).foregroundStyle(ArtoraTheme.accent)
-                                }.padding(16).frame(maxWidth: .infinity, alignment: .leading)
-                                    .foregroundStyle(ArtoraTheme.ink)
-                                    .background(.white, in: RoundedRectangle(cornerRadius: 28))
-                            }.buttonStyle(.plain)
+                        ArtoraSectionHeading(title: selectedCategory?.name(for: language) ?? tr("All lessons", "Όλα τα μαθήματα"))
+                        if selectedCategory != nil {
+                            Button(tr("All", "Όλα")) { selectedCategory = nil }
+                                .font(.subheadline.weight(.semibold))
                         }
                     }
-                    NavigationLink { LearningAcademyView() } label: {
-                        Label(language == .greek ? "Η εκπαιδευτική μου διαδρομή" : "My learning path", systemImage: "map").font(.headline).frame(maxWidth: .infinity, alignment: .leading).padding(16).background(ArtoraTheme.soft, in: RoundedRectangle(cornerRadius: 18)).foregroundStyle(ArtoraTheme.ink)
-                    }.buttonStyle(.plain)
                     HStack {
-                        ArtoraSectionHeading(title: language == .greek ? "Ανακάλυψε" : "Explore")
-                        Spacer()
-                        Picker("Language", selection: $progress.preferredLanguage) {
-                            ForEach(LearningLanguage.allCases) { option in
-                                Text(option.label).tag(option)
-                            }
+                        Image(systemName: "magnifyingglass").foregroundStyle(ArtoraTheme.muted)
+                        TextField(tr("Search lessons", "Αναζήτηση μαθημάτων"), text: $search)
+                        if !search.isEmpty {
+                            Button { search = "" } label: { Image(systemName: "xmark.circle.fill") }
+                                .accessibilityLabel(tr("Clear search", "Καθαρισμός αναζήτησης"))
                         }
-                        .labelsHidden()
-                        .accessibilityLabel(language == .greek ? "Γλώσσα" : "Language")
+                    }.artoraCard()
+                    if shownLessons.isEmpty {
+                        Text(tr("No lessons found", "Δεν βρέθηκαν μαθήματα")).artoraCard()
                     }
-
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 9) {
-                            categoryChip(nil, title: language == .greek ? "Όλα" : "All")
-                            ForEach(LessonCategory.allCases) { category in
-                                categoryChip(category, title: category.name(for: language))
-                            }
-                        }
-                    }
-
-                    TextField(language == .greek ? "Αναζήτηση μαθημάτων" : "Search lessons", text: $search)
-                        .padding(14).foregroundStyle(ArtoraTheme.ink).background(.white, in: RoundedRectangle(cornerRadius: 16))
-                    if shownLessons.isEmpty { Text(language == .greek ? "Δεν βρέθηκαν μαθήματα" : "No lessons found").foregroundStyle(ArtoraTheme.ink) }
                     LazyVStack(spacing: 12) {
                         ForEach(shownLessons) { lesson in
                             NavigationLink(value: lesson) {
                                 LessonCard(lesson: lesson, language: language, complete: progress.isComplete(lesson))
-                            }
-                            .buttonStyle(.plain)
+                            }.buttonStyle(.plain)
                         }
                     }
-                }
-                .padding(ArtoraTheme.Space.page)
+                }.padding(ArtoraTheme.Space.page).frame(maxWidth: 760)
+                    .frame(maxWidth: .infinity)
             }
             .background(ArtoraTheme.paper.ignoresSafeArea())
-            .navigationDestination(for: Lesson.self) { lesson in
-                LessonView(lesson: lesson)
+            .navigationDestination(for: Lesson.self) { LessonView(lesson: $0) }
+        }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("ARTORA").font(ArtoraTheme.eyebrow).tracking(5).foregroundStyle(ArtoraTheme.accent)
+                Spacer()
+                Picker(tr("Language", "Γλώσσα"), selection: $progress.preferredLanguage) {
+                    ForEach(LearningLanguage.allCases) { Text($0.label).tag($0) }
+                }.labelsHidden().accessibilityLabel(tr("Language", "Γλώσσα"))
+            }
+            Text(tr("Art begins here.", "Η τέχνη αρχίζει εδώ.")).font(ArtoraTheme.display)
+                .foregroundStyle(ArtoraTheme.ink).accessibilityAddTraits(.isHeader)
+            Text(tr("A little creativity, every day.", "Λίγη δημιουργικότητα, κάθε μέρα."))
+                .foregroundStyle(ArtoraTheme.muted)
+        }
+    }
+
+    private func hero(_ lesson: Lesson) -> some View {
+        NavigationLink(value: lesson) {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(tr("SELECTED FOR YOU", "ΕΠΙΛΕΓΜΕΝΟ ΓΙΑ ΕΣΕΝΑ")).font(ArtoraTheme.eyebrow).tracking(2)
+                    .foregroundStyle(ArtoraTheme.gold)
+                SketchIllustration(lessonID: lesson.id, step: lesson.steps.count - 1, teachingStyle: true, showGuides: false, graphite: true, shading: ShadingRenderer.supports(lesson.id))
+                    .frame(height: 220).frame(maxWidth: .infinity)
+                    .background(ArtoraTheme.paper, in: RoundedRectangle(cornerRadius: ArtoraTheme.Radius.card))
+                Text(lesson.title(for: language)).font(ArtoraTheme.heading)
+                Text("\(lesson.steps.count) " + tr("steps", "στάδια") + " · \(lesson.durationMinutes) " + tr("min", "λεπτά")).font(.subheadline)
+                HStack {
+                    Text(tr("Start lesson", "Ξεκίνα το μάθημα")).font(.headline)
+                    Spacer()
+                    Image(systemName: "arrow.right.circle.fill").font(.title2)
+                }
+            }.padding(20).frame(maxWidth: .infinity, alignment: .leading)
+                .foregroundStyle(.white)
+                .background(ArtoraTheme.forest, in: RoundedRectangle(cornerRadius: ArtoraTheme.Radius.hero))
+        }.buttonStyle(.plain)
+    }
+
+    private var journey: some View {
+        NavigationLink {
+            LearningAcademyView()
+        } label: {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text(tr("Your journey", "Η διαδρομή σου")).font(ArtoraTheme.heading)
+                    Spacer()
+                    Image(systemName: "arrow.up.right").foregroundStyle(ArtoraTheme.accent)
+                }
+                Text("\(completed)/\(LessonCatalog.lessons.count) " + tr("lessons completed", "ολοκληρωμένα μαθήματα")).font(.subheadline)
+                ProgressView(value: progress.completionRate(for: LessonCatalog.lessons)).tint(ArtoraTheme.accent)
+                Label("\(minutes) " + tr("min daily goal", "λεπτά ημερήσιος στόχος"), systemImage: "clock")
+                    .font(.caption).foregroundStyle(ArtoraTheme.muted)
+            }.artoraCard(featured: true)
+        }.buttonStyle(.plain)
+    }
+
+    private var quickActions: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ArtoraSectionHeading(title: tr("Create & improve", "Δημιούργησε και εξελίξου"))
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 12)], spacing: 12) {
+                quickAction(tr("Drawing studio", "Εργαστήριο"), subtitle: tr("Draw freely", "Ελεύθερη σχεδίαση"), icon: "pencil.tip", action: openStudio)
+                quickAction(tr("Drawing coach", "Drawing Coach"), subtitle: tr("Review a sketch", "Έλεγχος σχεδίου"), icon: "viewfinder", action: openReview)
             }
         }
     }
 
-    private func categoryChip(_ category: LessonCategory?, title: String) -> some View {
-        Button {
-            selectedCategory = category
+    private func quickAction(_ title: String, subtitle: String, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 8) {
+                Image(systemName: icon).font(.title2).foregroundStyle(ArtoraTheme.accent)
+                Text(title).font(.headline)
+                Text(subtitle).font(.caption).foregroundStyle(ArtoraTheme.muted)
+            }.artoraCard()
+        }.buttonStyle(.plain)
+    }
+
+    private func categoryTile(_ category: LessonCategory) -> some View {
+        let lessons = LessonCatalog.lessons.filter { $0.category == category }
+        return Button {
+            selectedCategory = selectedCategory == category ? nil : category
+            search = ""
         } label: {
-            Text(title)
-                .font(.subheadline.weight(.medium))
-                .padding(.horizontal, 15)
-                .padding(.vertical, 10)
-                .foregroundStyle(selectedCategory == category ? Color.white : ArtoraTheme.ink)
-                .background(selectedCategory == category ? ArtoraTheme.accent : Color.white,
-                            in: Capsule())
-                .accessibilityAddTraits(selectedCategory == category ? .isSelected : [])
-        }
+            VStack(alignment: .leading, spacing: 8) {
+                if let sample = lessons.first {
+                    SketchIllustration(lessonID: sample.id, step: sample.steps.count - 1)
+                        .frame(height: 85).frame(maxWidth: .infinity)
+                        .background(ArtoraTheme.paper, in: RoundedRectangle(cornerRadius: 12))
+                }
+                Text(category.name(for: language)).font(.headline)
+                Text("\(lessons.count) " + tr("lessons", "μαθήματα")).font(.caption).foregroundStyle(ArtoraTheme.muted)
+            }.artoraCard(featured: selectedCategory == category)
+        }.buttonStyle(.plain).accessibilityAddTraits(selectedCategory == category ? .isSelected : [])
     }
 }
 
