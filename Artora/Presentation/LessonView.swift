@@ -135,7 +135,7 @@ struct LessonView: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             Button { narrator.speak(lesson.steps[currentStep].instruction(for: language), language: language) } label: { Label(language == .greek ? "Άκουσε την οδηγία" : "Listen to instruction", systemImage: "speaker.wave.2") }
-            Button { reviewPresented = true } label: {
+            Button { playing = false; narrator.stop(); reviewPresented = true } label: {
                 Label(language == .greek ? "Έλεγξε το σχέδιό σου" : "Review your drawing", systemImage: "viewfinder")
             }.buttonStyle(.bordered)
 
@@ -172,7 +172,7 @@ struct LessonView: View {
         .toolbar(.hidden, for: .tabBar)
         .sheet(isPresented: $reviewPresented) {
             NavigationStack {
-                PhotoReviewView().toolbar {
+                PhotoReviewView(initialLessonID: lesson.id).toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button(language == .greek ? "Κλείσιμο" : "Close") { reviewPresented = false }
                     }
