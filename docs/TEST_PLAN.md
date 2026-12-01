@@ -104,3 +104,5 @@ Verify six stages and nonempty paths for leaf, tree, cactus and mountain, guide 
 Verify animal stage parity, nonempty paths, guide exclusion, anatomy and texture fidelity, and coach regression.
 
 Verify object stage parity, nonempty paths, guide exclusion, perspective and ellipse fidelity, and coach regression.
+
+Verify fundamental stage parity, guide exclusion, shading stage alignment, perspective accuracy and coach regression.
