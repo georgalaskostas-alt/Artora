@@ -93,6 +93,7 @@ struct ProgressDashboardView: View {
                     Button(tr("Show introduction", "Εισαγωγή"), action: showIntroduction)
                 }.artoraCard()
             }.padding(ArtoraTheme.Space.page).frame(maxWidth: 760).frame(maxWidth: .infinity)
-        }.background(ArtoraTheme.paper.ignoresSafeArea()).navigationTitle(tr("My journey", "Η πορεία μου"))
+        }.background(ArtoraTheme.paper.ignoresSafeArea()).artoraNavigationSurface()
+        .navigationTitle(tr("My journey", "Η πορεία μου"))
     }
 }
