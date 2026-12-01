@@ -63,7 +63,8 @@ struct LearningAcademyView: View {
                 }
             }.padding(ArtoraTheme.Space.page).frame(maxWidth: 760).frame(maxWidth: .infinity)
         }.background(ArtoraTheme.paper.ignoresSafeArea())
-            .navigationTitle(tr("Academy", "Ακαδημία"))
+            .artoraNavigationSurface()
+        .navigationTitle(tr("Academy", "Ακαδημία"))
     }
     private func collection(_ item: LessonCategory) -> some View {
         let lessons = LessonCatalog.lessons.filter { $0.category == item }
