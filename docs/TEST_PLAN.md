@@ -130,3 +130,5 @@ Verify full catalog 50 lessons × six stages, nonempty paths, guide exclusion, l
 8H: verify empty/corrupt states, title search, date order, thumbnail rendering, full-screen dismissal, share sheet and confirmed deletion. Test large galleries and memory. Build pending.
 
 8TH: verify zero/partial/full completion, milestone thresholds, goal persistence, recommendation and settings navigation. Build pending.
+
+8I: regression build and all unit tests; device QA for five tabs, quick actions, navigation back, lesson and studio focus, modal review, iPad layout, Dynamic Type and VoiceOver.
