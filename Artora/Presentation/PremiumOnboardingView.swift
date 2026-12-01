@@ -37,8 +37,7 @@ struct PremiumOnboardingView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     pageContent
                 }.frame(maxWidth: 560, alignment: .leading).padding(.vertical, 16)
-            }.defaultScrollAnchor(.top)
-                .id(page)
+            }.id(page)
             Button {
                 if page < 4 { page += 1 } else { finish() }
             } label: {
