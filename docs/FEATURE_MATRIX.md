@@ -72,3 +72,5 @@
 | Landscape Academy | P2 | Authored, unverified | Composition, stage parity, visual/coach QA |
 
 | Premium design system 8A | P1 | Implemented, unverified | Dynamic Type, contrast, disabled state, screen QA |
+
+| Premium onboarding 8B | P1 | Implemented, unverified | Navigation, preference persistence, accessibility, localization |
