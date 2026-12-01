@@ -33,3 +33,5 @@ NatureIllustrations overrides four legacy vector lessons by stable ID; guides ex
 AnimalIllustrations overrides seven legacy lessons by stable ID, with guide exclusion in finished references.
 
 ObjectIllustrations overrides eight legacy lessons by stable ID; initial guides excluded from finished references.
+
+FundamentalIllustrations overrides eight lessons. Guide roles include sphere shadow boundary; shading renderer stage indices remapped.
