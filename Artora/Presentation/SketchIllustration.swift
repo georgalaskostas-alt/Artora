@@ -19,7 +19,7 @@ struct SketchIllustration: View {
             let paths = Self.paths(for: lessonID)
             for (index, path) in paths.prefix(max(0, step + 1)).enumerated() {
                 // Construction guides are not part of the finished upgraded nature references.
-                if (["apple", "flower", "mushroom"].contains(lessonID) || NatureIllustrations.ids.contains(lessonID) || AnimalIllustrations.ids.contains(lessonID)) && index == 0 && step > 0 && (!teachingStyle || !showGuides) { continue }
+                if (["apple", "flower", "mushroom"].contains(lessonID) || NatureIllustrations.ids.contains(lessonID) || AnimalIllustrations.ids.contains(lessonID) || ObjectIllustrations.ids.contains(lessonID)) && index == 0 && step > 0 && (!teachingStyle || !showGuides) { continue }
                 let visible = index == step ? path.trimmedPath(from: 0, to: min(1, max(0, reveal))) : path
                 if teachingStyle {
                     let role = IllustrationStroke.role(lessonID: lessonID, step: index)
@@ -44,6 +44,7 @@ struct SketchIllustration: View {
         .accessibilityHidden(true)
     }
     static func paths(for id: String) -> [Path] {
+        if ObjectIllustrations.ids.contains(id) { return ObjectIllustrations.paths(for: id) }
         if AnimalIllustrations.ids.contains(id) { return AnimalIllustrations.paths(for: id) }
         if NatureIllustrations.ids.contains(id) { return NatureIllustrations.paths(for: id) }
         func line(_ points: [CGPoint], close: Bool = false) -> Path {
