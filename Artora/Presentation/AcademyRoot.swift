@@ -38,17 +38,7 @@ struct AcademyRoot: View {
         }
         .tint(ArtoraTheme.accent)
         .fullScreenCover(isPresented: Binding(get:{ !onboarded },set:{ onboarded = !$0 })) {
-            ScrollView {
-            VStack(spacing: 24) {
-                BrandMark().frame(width:128,height:128)
-                Text("ARTORA").font(.caption.bold()).tracking(6)
-                Text(greek ? "Κάθε γραμμή είναι μια αρχή." : "Every line is a beginning.").font(ArtoraTheme.display).multilineTextAlignment(.center)
-                Text(greek ? "Χαρτί, μολύβι και λίγα λεπτά κάθε μέρα." : "Paper, pencil, and a few minutes each day.").multilineTextAlignment(.center)
-                Picker("Language",selection:$progress.preferredLanguage) { ForEach(LearningLanguage.allCases) { Text($0.label).tag($0) } }.pickerStyle(.segmented)
-                LearnerPreferencesView()
-                Button { onboarded = true } label: { Text(greek ? "Ξεκινάμε" : "Begin").frame(maxWidth:.infinity).padding(10) }.buttonStyle(ArtoraPrimaryButtonStyle())
-            }.padding(30)
-            }.background(ArtoraTheme.paper.ignoresSafeArea()).foregroundStyle(ArtoraTheme.ink)
+            PremiumOnboardingView { onboarded = true }
         }
     }
 }
