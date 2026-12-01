@@ -23,7 +23,7 @@ struct HomeView: View {
                                 .tracking(4)
                                 .foregroundStyle(ArtoraTheme.accent)
                             Text(language == .greek ? "Η τέχνη αρχίζει εδώ." : "Art begins here.")
-                                .font(.system(size: 33, weight: .bold, design: .serif))
+                                .font(ArtoraTheme.display)
                                 .foregroundStyle(ArtoraTheme.ink)
                         }
                         Spacer()
@@ -70,8 +70,7 @@ struct HomeView: View {
                         Label(language == .greek ? "Η εκπαιδευτική μου διαδρομή" : "My learning path", systemImage: "map").font(.headline).frame(maxWidth: .infinity, alignment: .leading).padding(16).background(ArtoraTheme.soft, in: RoundedRectangle(cornerRadius: 18)).foregroundStyle(ArtoraTheme.ink)
                     }.buttonStyle(.plain)
                     HStack {
-                        Text(language == .greek ? "Ανακάλυψε" : "Explore")
-                            .font(.title2.bold())
+                        ArtoraSectionHeading(title: language == .greek ? "Ανακάλυψε" : "Explore")
                         Spacer()
                         Picker("Language", selection: $progress.preferredLanguage) {
                             ForEach(LearningLanguage.allCases) { option in
@@ -103,7 +102,7 @@ struct HomeView: View {
                         }
                     }
                 }
-                .padding(22)
+                .padding(ArtoraTheme.Space.page)
             }
             .background(ArtoraTheme.paper.ignoresSafeArea())
             .navigationDestination(for: Lesson.self) { lesson in
@@ -154,8 +153,7 @@ private struct LessonCard: View {
             Image(systemName: complete ? "checkmark.circle.fill" : "arrow.up.right")
                 .foregroundStyle(ArtoraTheme.accent)
         }
-        .padding(12)
-        .background(.white, in: RoundedRectangle(cornerRadius: 22))
+        .artoraCard()
         .accessibilityElement(children: .combine)
     }
 }
