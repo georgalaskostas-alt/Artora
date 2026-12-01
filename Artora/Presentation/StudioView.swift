@@ -8,26 +8,59 @@ struct StudioView: View {
     @State private var color: Color = .black
     @State private var width = 4.0
     @State private var eraser = false
+    @State private var ink: PKInkingTool.InkType = .pencil
+    @State private var focus = false
+    @State private var loaded = false
+    private let palette: [Color] = [.black, .gray, .brown, .red, .orange, .green, .blue, .purple]
     @State private var showClear = false
     @State private var status = ""
     private var greek: Bool { progress.preferredLanguage == .greek }
     private var file: URL { URL.documentsDirectory.appendingPathComponent("studio.pkdrawing") }
     var body: some View {
         VStack(spacing: 12) {
-            Text(greek ? "Ο δημιουργικός σου χώρος" : "Your creative space").font(.title2.bold()).frame(maxWidth: .infinity, alignment: .leading)
-            HStack {
-                ColorPicker(greek ? "Χρώμα" : "Color", selection: $color, supportsOpacity: false)
-                Button { eraser.toggle() } label: { Image(systemName: eraser ? "eraser.fill" : "eraser") }.accessibilityLabel(greek ? "Γόμα" : "Eraser").accessibilityAddTraits(eraser ? .isSelected : [])
-                Button { canvas.undoManager?.undo() } label: { Image(systemName:"arrow.uturn.backward") }.accessibilityLabel(greek ? "Αναίρεση" : "Undo")
-                Button { canvas.undoManager?.redo() } label: { Image(systemName:"arrow.uturn.forward") }.accessibilityLabel(greek ? "Επανάληψη" : "Redo")
-                Button { showClear = true } label: { Image(systemName:"trash") }.accessibilityLabel(greek ? "Καθαρισμός" : "Clear")
+            if !focus {
+                ArtoraSectionHeading(title: greek ? "Ο δημιουργικός σου χώρος" : "Your creative space", subtitle: greek ? "Δώσε μορφή στη φαντασία σου." : "Give shape to your imagination.")
             }
-            HStack { Text(greek ? "Πάχος γραμμής" : "Stroke width").font(.caption); Spacer(); Text(width.formatted(.number.precision(.fractionLength(1)))).font(.caption.monospacedDigit()) }
-            Slider(value: $width, in: 1...20).accessibilityLabel(greek ? "Πάχος" : "Stroke width")
-            StudioCanvas(canvas: canvas, color: color, width: width, eraser: eraser)
+            HStack(spacing: 8) {
+                tool("pencil.tip", greek ? "Μολύβι" : "Pencil", selected: !eraser && ink == .pencil) { ink = .pencil; eraser = false }
+                tool("pen.tip", greek ? "Στυλό" : "Pen", selected: !eraser && ink == .pen) { ink = .pen; eraser = false }
+                tool("highlighter", greek ? "Μαρκαδόρος" : "Marker", selected: !eraser && ink == .marker) { ink = .marker; eraser = false }
+                tool("eraser", greek ? "Γόμα" : "Eraser", selected: eraser) { eraser.toggle() }
+                Spacer(minLength: 0)
+                tool(focus ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right", greek ? "Συγκέντρωση" : "Focus", selected: focus) { focus.toggle() }
+            }
+            if !focus {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(palette.indices, id: \.self) { index in
+                            Button { color = palette[index]; eraser = false } label: {
+                                Circle().fill(palette[index]).frame(width: 28, height: 28)
+                                    .padding(8)
+                                    .overlay { Circle().strokeBorder(color == palette[index] ? ArtoraTheme.accent : Color.clear, lineWidth: 2) }
+                            }.buttonStyle(.plain)
+                                .accessibilityLabel((greek ? ["Μαύρο","Γκρι","Καφέ","Κόκκινο","Πορτοκαλί","Πράσινο","Μπλε","Μωβ"] : ["Black","Gray","Brown","Red","Orange","Green","Blue","Purple"])[index])
+                                .accessibilityAddTraits(color == palette[index] ? .isSelected : [])
+                        }
+                        ColorPicker(greek ? "Άλλο χρώμα" : "Custom color", selection: $color, supportsOpacity: false).labelsHidden()
+                    }
+                }
+                HStack {
+                    Text(greek ? "Πάχος" : "Width").font(.caption)
+                    Slider(value: $width, in: 1...20).accessibilityLabel(greek ? "Πάχος γραμμής" : "Stroke width")
+                    Text(width.formatted(.number.precision(.fractionLength(1)))).font(.caption.monospacedDigit())
+                }
+            }
+            HStack {
+                tool("arrow.uturn.backward", greek ? "Αναίρεση" : "Undo") { canvas.undoManager?.undo() }
+                tool("arrow.uturn.forward", greek ? "Επανάληψη" : "Redo") { canvas.undoManager?.redo() }
+                Spacer()
+                tool("trash", greek ? "Καθαρισμός" : "Clear") { showClear = true }
+            }
+            StudioCanvas(canvas: canvas, color: color, width: width, eraser: eraser, ink: ink)
                 .clipShape(RoundedRectangle(cornerRadius: 18))
                 .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(ArtoraTheme.accent.opacity(0.25)).allowsHitTesting(false) }
-            Button(greek ? "Αποθήκευση" : "Save drawing") { save() }.buttonStyle(.borderedProminent)
+            Button(greek ? "Αποθήκευση" : "Save drawing") { save() }.buttonStyle(ArtoraPrimaryButtonStyle())
+            if !focus {
             Button(greek ? "Προσθήκη στη συλλογή" : "Add to gallery") {
                 guard !canvas.drawing.strokes.isEmpty else { return }
                 let bounds = canvas.drawing.bounds.insetBy(dx: -12, dy: -12)
@@ -44,16 +77,34 @@ struct StudioView: View {
                     status = greek ? "Αποθηκεύτηκε στη συλλογή" : "Saved to gallery"
                 } catch { status = greek ? "Αποτυχία αποθήκευσης" : "Save failed" }
             }.buttonStyle(.bordered)
-            Text(status).font(.caption)
+            }
+            if !status.isEmpty { Text(status).font(.caption) }
         }
-        .padding()
+        .padding(focus ? 8 : ArtoraTheme.Space.medium)
         .foregroundStyle(ArtoraTheme.ink)
         .background(ArtoraTheme.paper.ignoresSafeArea())
         .navigationTitle(greek ? "Εργαστήριο" : "Studio")
-        .onAppear { if let data = try? Data(contentsOf: file), let drawing = try? PKDrawing(data: data) { canvas.drawing = drawing } }
+        .toolbar(focus ? .hidden : .visible, for: .tabBar)
+        .onAppear {
+            guard !loaded else { return }
+            loaded = true
+            if FileManager.default.fileExists(atPath: file.path) {
+                do { canvas.drawing = try PKDrawing(data: Data(contentsOf: file)) }
+                catch { status = greek ? "Αδυναμία φόρτωσης σχεδίου" : "Could not load drawing" }
+            }
+        }
         .confirmationDialog(greek ? "Διαγραφή σχεδίου;" : "Clear drawing?", isPresented: $showClear) {
             Button(greek ? "Διαγραφή" : "Clear", role: .destructive) { canvas.drawing = PKDrawing(); save() }
         }
+    }
+    private func tool(_ icon: String, _ label: String, selected: Bool = false, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: icon).font(.title3)
+                .frame(minWidth: 44, minHeight: 44)
+                .foregroundStyle(selected ? Color.white : ArtoraTheme.ink)
+                .background(selected ? ArtoraTheme.forest : ArtoraTheme.surface, in: RoundedRectangle(cornerRadius: 12))
+        }.buttonStyle(.plain).accessibilityLabel(label)
+            .accessibilityAddTraits(selected ? .isSelected : [])
     }
     private func save() {
         do { try canvas.drawing.dataRepresentation().write(to: file, options: .atomic); status = greek ? "Αποθηκεύτηκε" : "Saved" }
@@ -65,6 +116,7 @@ private struct StudioCanvas: UIViewRepresentable {
     let color: Color
     let width: Double
     let eraser: Bool
+    let ink: PKInkingTool.InkType
     func makeUIView(context: Context) -> PKCanvasView {
         canvas.backgroundColor = .white
         canvas.isOpaque = true
@@ -73,6 +125,6 @@ private struct StudioCanvas: UIViewRepresentable {
     }
     func updateUIView(_ view: PKCanvasView, context: Context) {
         if eraser { view.tool = PKEraserTool(.vector) }
-        else { view.tool = PKInkingTool(.pen, color: UIColor(color), width: CGFloat(width)) }
+        else { view.tool = PKInkingTool(ink, color: UIColor(color), width: CGFloat(width)) }
     }
 }
