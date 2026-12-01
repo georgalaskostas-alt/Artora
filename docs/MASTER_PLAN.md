@@ -67,3 +67,5 @@ Landscape Academy: six six-stage studies authored; all 50 catalog lessons now re
 8B: five-page personalized onboarding, existing learner preference integration and daily practice intention.
 
 8C: premium Home dashboard with featured lesson, journey, quick actions and category artwork.
+
+8D: Academy Explorer with seven collection cards, completion, recommended first three and searchable filtered library.
