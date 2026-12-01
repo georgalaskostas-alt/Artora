@@ -68,3 +68,5 @@
 | Portrait Academy | P2 | Authored, unverified | Anatomy, visual and coach QA |
 
 | Architecture Academy | P2 | Authored, unverified | Perspective, stage parity, visual/coach QA |
+
+| Landscape Academy | P2 | Authored, unverified | Composition, stage parity, visual/coach QA |
