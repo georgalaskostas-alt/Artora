@@ -122,3 +122,5 @@ Verify full catalog 50 lessons × six stages, nonempty paths, guide exclusion, l
 8D: verify combined filters, empty results, favorite persistence, collection counts, recommendation fallback and chapter navigation. Build and regression tests pending.
 
 8E: verify stage jumps, replay while playing/paused, Reduce Motion, speed, voice, tools, review dismissal and completion. Check idle playback task termination and tab restoration. Build/regression pending.
+
+8ST: verify lesson preselection after import/correction, standalone review fallback, manual reference changes, invalid photo handling, pause on review, and comparison regression. Real drawing validation remains required.
