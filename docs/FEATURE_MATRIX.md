@@ -80,3 +80,5 @@
 | Academy Explorer 8D | P1 | Implemented, unverified | Combined filters, favorites, progress, accessibility |
 
 | Immersive lesson player 8E | P1 | Implemented, unverified | Playback, stage navigation, review sheet, accessibility |
+
+| Contextual Drawing Coach 8ST | P1 | Implemented, unverified | Lesson preselection, image import, review and advice |
