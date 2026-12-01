@@ -23,7 +23,7 @@ struct StudioView: View {
             }
             HStack(spacing: 8) {
                 tool("pencil.tip", greek ? "Μολύβι" : "Pencil", selected: !eraser && ink == .pencil) { ink = .pencil; eraser = false }
-                tool("pen.tip", greek ? "Στυλό" : "Pen", selected: !eraser && ink == .pen) { ink = .pen; eraser = false }
+                tool("pencil", greek ? "Στυλό" : "Pen", selected: !eraser && ink == .pen) { ink = .pen; eraser = false }
                 tool("highlighter", greek ? "Μαρκαδόρος" : "Marker", selected: !eraser && ink == .marker) { ink = .marker; eraser = false }
                 tool("eraser", greek ? "Γόμα" : "Eraser", selected: eraser) { eraser.toggle() }
                 Spacer(minLength: 0)
@@ -85,6 +85,8 @@ struct StudioView: View {
         .background(ArtoraTheme.paper.ignoresSafeArea())
         .artoraNavigationSurface()
         .navigationTitle(greek ? "Εργαστήριο" : "Studio")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(focus ? .hidden : .visible, for: .navigationBar)
         .toolbar(focus ? .hidden : .visible, for: .tabBar)
         .onAppear {
             guard !loaded else { return }
