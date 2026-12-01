@@ -73,3 +73,5 @@ Landscape Academy: six six-stage studies authored; all 50 catalog lessons now re
 8E: immersive lesson player, numbered stage navigation, collapsible tools, hidden tab bar and review sheet.
 
 8ST: contextual drawing review with preselected lesson and premium review cards; experimental comparison retained.
+
+8Z: premium studio with native pencil, pen, marker, palette and focus mode.
