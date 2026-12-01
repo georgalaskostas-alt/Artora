@@ -86,3 +86,5 @@
 | Creative Studio 8Z | P1 | Implemented, unverified | PencilKit tools, palette, focus mode |
 
 | Personal Gallery 8H | P1 | Implemented, unverified | Search, sorting, thumbnails, full screen, sharing |
+
+| Progress Dashboard 8TH | P1 | Implemented, unverified | Completion, milestones, goals, settings |
