@@ -174,3 +174,6 @@
 
 ## Artora 2.0 — 8Α
 - Premium design tokens, reusable card/button/section heading, initial Home and onboarding integration. Existing palette compatibility and forced light mode retained. No new tests; 73/73 applies to previous baseline only. New build and visual QA pending.
+
+## Artora 2.0 — 8Β
+- Five-page onboarding with language, level, interest, daily practice intention and recommended lesson. Existing onboarding key preserved; existing users can reopen from settings. No notifications, no duration-based ranking. New build/device QA pending; 73 baseline tests unchanged.
