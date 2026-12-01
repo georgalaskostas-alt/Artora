@@ -19,7 +19,7 @@ struct SketchIllustration: View {
             let paths = Self.paths(for: lessonID)
             for (index, path) in paths.prefix(max(0, step + 1)).enumerated() {
                 // Construction guides are not part of the finished upgraded nature references.
-                if (["apple", "flower", "mushroom"].contains(lessonID) || NatureIllustrations.ids.contains(lessonID) || AnimalIllustrations.ids.contains(lessonID) || ObjectIllustrations.ids.contains(lessonID) || PortraitIllustrations.ids.contains(lessonID) || ArchitectureIllustrations.ids.contains(lessonID)) && index == 0 && step > 0 && (!teachingStyle || !showGuides) { continue }
+                if (["apple", "flower", "mushroom"].contains(lessonID) || NatureIllustrations.ids.contains(lessonID) || AnimalIllustrations.ids.contains(lessonID) || ObjectIllustrations.ids.contains(lessonID) || PortraitIllustrations.ids.contains(lessonID) || ArchitectureIllustrations.ids.contains(lessonID) || LandscapeIllustrations.ids.contains(lessonID)) && index == 0 && step > 0 && (!teachingStyle || !showGuides) { continue }
                 if FundamentalIllustrations.isGuide(lessonID, index) && index != step && (!teachingStyle || !showGuides) { continue }
                 let visible = index == step ? path.trimmedPath(from: 0, to: min(1, max(0, reveal))) : path
                 if teachingStyle {
@@ -45,6 +45,7 @@ struct SketchIllustration: View {
         .accessibilityHidden(true)
     }
     static func paths(for id: String) -> [Path] {
+        if LandscapeIllustrations.ids.contains(id) { return LandscapeIllustrations.paths(for: id) }
         if ArchitectureIllustrations.ids.contains(id) { return ArchitectureIllustrations.paths(for: id) }
         if PortraitIllustrations.ids.contains(id) { return PortraitIllustrations.paths(for: id) }
         if FundamentalIllustrations.ids.contains(id) { return FundamentalIllustrations.paths(for: id) }
