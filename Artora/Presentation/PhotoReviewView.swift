@@ -60,6 +60,7 @@ struct PhotoReviewView: View {
         }
         .foregroundStyle(ArtoraTheme.ink)
         .background(ArtoraTheme.paper.ignoresSafeArea())
+        .artoraNavigationSurface()
         .navigationTitle(greek ? "Έλεγχος σχεδίου" : "Drawing review")
         .task(id: item) {
             guard let selected = item else { return }
