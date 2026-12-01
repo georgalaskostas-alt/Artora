@@ -108,3 +108,5 @@ Verify object stage parity, nonempty paths, guide exclusion, perspective and ell
 Verify fundamental stage parity, guide exclusion, shading stage alignment, perspective accuracy and coach regression.
 
 Verify portrait stage parity, nonempty paths, anatomical proportions, guide exclusion and coach regression.
+
+Verify architecture stage parity, nonempty paths, guide exclusion, perspective and coach regression.
