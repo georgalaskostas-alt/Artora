@@ -183,3 +183,6 @@
 
 ## Artora 2.0 — 8Δ
 - Premium Academy Explorer: seven illustrated collections with actual completion, first three recommended lessons, combined category/difficulty/favorites/search filters, independent favorite controls and retained chapter navigation. No new tests; baseline 73/73 predates GUI changes. Build and visual QA pending.
+
+## Artora 2.0 — 8Ε
+- Numbered interactive stages, consolidated progress, collapsible drawing tools, hidden tab bar, review sheet, semantic typography and primary CTA. Playback loop exits when paused/complete. Review reference still manually selected; no new tests or build verification.
