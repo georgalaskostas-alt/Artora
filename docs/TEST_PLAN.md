@@ -106,3 +106,5 @@ Verify animal stage parity, nonempty paths, guide exclusion, anatomy and texture
 Verify object stage parity, nonempty paths, guide exclusion, perspective and ellipse fidelity, and coach regression.
 
 Verify fundamental stage parity, guide exclusion, shading stage alignment, perspective accuracy and coach regression.
+
+Verify portrait stage parity, nonempty paths, anatomical proportions, guide exclusion and coach regression.
