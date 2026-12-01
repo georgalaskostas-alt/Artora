@@ -88,3 +88,5 @@
 | Personal Gallery 8H | P1 | Implemented, unverified | Search, sorting, thumbnails, full screen, sharing |
 
 | Progress Dashboard 8TH | P1 | Implemented, unverified | Completion, milestones, goals, settings |
+
+| Premium Navigation 8I | P1 | Implemented, unverified | Typed tabs, shared navigation surface |
