@@ -39,3 +39,5 @@ FundamentalIllustrations overrides eight lessons. Guide roles include sphere sha
 PortraitIllustrations overrides eight stable IDs; initial construction guides excluded from final references.
 
 ArchitectureIllustrations overrides six stable lesson IDs with construction guide exclusion.
+
+LandscapeIllustrations overrides six stable lesson IDs with construction guide exclusion.
