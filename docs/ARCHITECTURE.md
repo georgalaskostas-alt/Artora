@@ -37,3 +37,5 @@ ObjectIllustrations overrides eight legacy lessons by stable ID; initial guides 
 FundamentalIllustrations overrides eight lessons. Guide roles include sphere shadow boundary; shading renderer stage indices remapped.
 
 PortraitIllustrations overrides eight stable IDs; initial construction guides excluded from final references.
+
+ArchitectureIllustrations overrides six stable lesson IDs with construction guide exclusion.
