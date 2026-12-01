@@ -162,3 +162,6 @@
 
 ## Artora 2.0 — κύκλος 6Η
 - Λίμνη, ακτή, καταρράκτης, κοιλάδα, έρημος, δάσος: έξι δίγλωσσα στάδια, 36 vector paths. Source audit: 50 lessons, 300 steps, 0 exceptions. 73 tests authored. Εκκρεμεί build, visual QA και coach regression.
+
+## Artora 2.0 — 7Α
+- Static audit found stale expectations in five test files. Updated stage counts, stroke roles and production renderer routing; retained nonempty-path assertions. No tests removed. CI execution pending; not a verified build.
