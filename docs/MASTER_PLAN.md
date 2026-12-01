@@ -53,3 +53,5 @@ Nature batch 2: leaf, tree, cactus and mountain upgraded; 7/50 authored.
 Animal Academy: seven six-stage lessons authored; 14/50 redesigned.
 
 Object Academy: eight six-stage lessons authored; 22/50 redesigned.
+
+Drawing Fundamentals: eight six-stage lessons authored; 30/50 redesigned.
