@@ -198,3 +198,6 @@
 
 ## Artora 2.0 — 8Θ
 - Premium progress dashboard, actual completion ring, seven collection progress bars, five achievement thresholds, editable daily intention, recommended lesson and retained settings/personal lessons. No historical tracking or new tests. Build/device QA pending.
+
+## Artora 2.0 — 8Ι
+- Typed native tab selection, shorter Greek studio label, shared paper navigation surface and home navigation visibility. All ten GUI cycles implemented in source; no new tests or verified build. Forced light appearance retained. Next: integrated build and regression/device QA.
