@@ -220,3 +220,6 @@
 
 ## Artora 3.0 — 3.1 UI refinement
 - Replaced missing pen.tip symbol with pencil; inline navigation titles for Studio, Review, Gallery and Progress; hide Studio navigation in focus mode; smaller home hero, localized coach and progress units; compact lesson playback, instruction before tools, stronger helper text contrast; gallery empty-state actions route to Studio/Review. Added bottom padding on Home and Progress. No storage changes. Simulator build and physical visual verification pending; no claim that whitespace or symbol issues are resolved until checked.
+
+## Artora 3.0 — 3.2 Advanced Drawing Engine foundation
+- Added Codable DrawingSample/DrawingStroke with bounded coordinates, pressure, width, opacity and duration; interpolated partial samples and duration-weighted sequential timeline. Added PressureStrokeRenderer with pressure-dependent segment width and opacity. Four new unit tests authored (77 total expected). Existing lesson renderer unchanged; new engine not yet connected to lesson content. No physical graphite simulation or real-time stylus capture claimed. Build and tests pending. Next: graphite rendering and pilot lesson integration.
