@@ -30,7 +30,7 @@ struct ProgressDashboardView: View {
                 ArtoraSectionHeading(title: tr("Your practice goal", "Ο στόχος εξάσκησής σου"))
                 VStack(alignment: .leading, spacing: 12) {
                     Picker(tr("Minutes per day", "Λεπτά την ημέρα"), selection: $practiceMinutes) {
-                        ForEach([5,15,30], id: \.self) { Text("\($0) min").tag($0) }
+                        ForEach([5,15,30], id: \.self) { Text("\($0) " + tr("min", "λεπτά")).tag($0) }
                     }.pickerStyle(.segmented)
                     Text(tr("A personal intention, not tracked practice time.", "Προσωπικός στόχος, όχι καταγεγραμμένος χρόνος εξάσκησης.")).font(.caption).foregroundStyle(ArtoraTheme.muted)
                 }.artoraCard()
@@ -92,8 +92,9 @@ struct ProgressDashboardView: View {
                     NavigationLink { PremiumView(greek: greek) } label: { Label("Artora Premium", systemImage: "sparkles") }
                     Button(tr("Show introduction", "Εισαγωγή"), action: showIntroduction)
                 }.artoraCard()
-            }.padding(ArtoraTheme.Space.page).frame(maxWidth: 760).frame(maxWidth: .infinity)
+            }.padding(ArtoraTheme.Space.page).padding(.bottom, 24).frame(maxWidth: 760).frame(maxWidth: .infinity)
         }.background(ArtoraTheme.paper.ignoresSafeArea()).artoraNavigationSurface()
         .navigationTitle(tr("My journey", "Η πορεία μου"))
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
