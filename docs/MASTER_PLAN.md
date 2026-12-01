@@ -57,3 +57,5 @@ Object Academy: eight six-stage lessons authored; 22/50 redesigned.
 Drawing Fundamentals: eight six-stage lessons authored; 30/50 redesigned.
 
 Portrait Academy: eight six-stage studies authored; 38/50 redesigned.
+
+Architecture Academy: six six-stage studies authored; 44/50 redesigned.
