@@ -55,3 +55,5 @@ LessonView reuses playback and rendering; playback task keyed by playing and exi
 PhotoReviewView passes optional initialLessonID into ReferenceComparisonView state initializer. Final-stage reference remains explicit; no stage-specific assessment. Lesson playback and narration pause when opening review.
 
 Studio retains one editable PKDrawing and existing JPEG gallery export. Focus mode hides secondary controls and tab bar. Load once per view instance.
+
+Gallery uses existing local JPEG records unchanged. ImageIO creates 480px thumbnails off the main actor; original JPEG remains in memory in GalleryStore. ShareLink is user initiated.
