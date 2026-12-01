@@ -83,6 +83,7 @@ struct StudioView: View {
         .padding(focus ? 8 : ArtoraTheme.Space.medium)
         .foregroundStyle(ArtoraTheme.ink)
         .background(ArtoraTheme.paper.ignoresSafeArea())
+        .artoraNavigationSurface()
         .navigationTitle(greek ? "Εργαστήριο" : "Studio")
         .toolbar(focus ? .hidden : .visible, for: .tabBar)
         .onAppear {
