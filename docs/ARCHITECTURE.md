@@ -51,3 +51,5 @@ HomeView uses existing LearnerPlan and progress store; AcademyRoot owns selected
 Academy Explorer reuses ProgressStore favorites and completion, LearnerPlan and CurriculumView. Category, difficulty, favorite and title filters compose locally.
 
 LessonView reuses playback and rendering; playback task keyed by playing and exits when paused or complete. Review sheet uses existing PhotoReviewView; reference selection remains manual.
+
+PhotoReviewView passes optional initialLessonID into ReferenceComparisonView state initializer. Final-stage reference remains explicit; no stage-specific assessment. Lesson playback and narration pause when opening review.
