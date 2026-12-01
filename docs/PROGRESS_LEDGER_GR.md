@@ -144,3 +144,6 @@
 
 ## Artora 2.0 — κύκλος 6Β (παρτίδα 2)
 - Φύλλο, δέντρο, κάκτος, βουνό: έξι δίγλωσσα στάδια έκαστο, NatureIllustrations, guides και hatching. 7/50 αναβαθμισμένα, 177 βήματα, 66 tests authored. Εκκρεμεί build, visual/coach QA. Δεν προστέθηκαν gradients στα τέσσερα μαθήματα.
+
+## Artora 2.0 — κύκλος 6Γ
+- Γάτα, ψάρι, πεταλούδα, κουκουβάγια, κουνέλι, χελώνα, πουλί: έξι δίγλωσσα στάδια έκαστο, 42 νέα vector paths, guides και hatching. 14/50 αναβαθμισμένα, 197 βήματα, 67 tests authored. Εκκρεμεί build, visual/coach QA και ανατομική αξιολόγηση. Δεν προστέθηκαν tonal gradients.
