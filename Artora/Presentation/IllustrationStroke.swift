@@ -3,7 +3,7 @@ import SwiftUI
 enum IllustrationStroke: Equatable {
     case outline, construction, detail, hatching, shadow
     static func role(lessonID: String, step: Int) -> Self {
-        if NatureIllustrations.ids.contains(lessonID) {
+        if NatureIllustrations.ids.contains(lessonID) || AnimalIllustrations.ids.contains(lessonID) {
             switch step { case 0: return .construction; case 4: return .detail; case 5: return .hatching; default: return .outline }
         }
         switch (lessonID, step) {
