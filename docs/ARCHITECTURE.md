@@ -47,3 +47,5 @@ ArtoraTheme centralizes light palette, semantic typography, spacing and radii; A
 PremiumOnboardingView uses existing language/level/interest persistence and artora.practiceMinutes (5/15/30). Recommendations reuse LearnerPlan; no reminder or duration-based ranking implemented.
 
 HomeView uses existing LearnerPlan and progress store; AcademyRoot owns selectedTab and routes quick actions to existing Studio and Review tabs without duplicate stacks.
+
+Academy Explorer reuses ProgressStore favorites and completion, LearnerPlan and CurriculumView. Category, difficulty, favorite and title filters compose locally.
