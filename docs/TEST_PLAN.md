@@ -120,3 +120,5 @@ Verify full catalog 50 lessons × six stages, nonempty paths, guide exclusion, l
 8C: verify featured recommendation, all-complete fallback, category toggling, search, language, daily goal display, Studio/Review tab routing and accessibility sizes. Rebuild and rerun baseline tests.
 
 8D: verify combined filters, empty results, favorite persistence, collection counts, recommendation fallback and chapter navigation. Build and regression tests pending.
+
+8E: verify stage jumps, replay while playing/paused, Reduce Motion, speed, voice, tools, review dismissal and completion. Check idle playback task termination and tab restoration. Build/regression pending.
