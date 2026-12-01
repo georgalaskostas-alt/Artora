@@ -201,3 +201,9 @@
 
 ## Artora 2.0 — 8Ι
 - Typed native tab selection, shorter Greek studio label, shared paper navigation surface and home navigation visibility. All ten GUI cycles implemented in source; no new tests or verified build. Forced light appearance retained. Next: integrated build and regression/device QA.
+
+## Artora 2.0 — Regression verification (2026-12-01)
+- User-provided Mac run: `git pull --ff-only origin feature/ios-foundation` fast-forwarded `0a90377` to `8e86fac`; `xcodegen generate` succeeded; `xcodebuild test` on an available iPhone Simulator returned `TEST SUCCEEDED`, 73 tests, 0 failures, 0 unexpected, total tests ~1.945 seconds.
+- GitHub Actions run 46733974468 for head `8e86fac91cd5cf9b79c7b6a701d78bb7cb5198e8`: completed/success; https://github.com/georgalaskostas-alt/Artora/actions/runs/46733974468.
+- Verified: simulator build and automated regression tests. Not verified: physical iPhone launch, camera permissions/capture, PencilKit gestures, artwork persistence/recovery, layout/accessibility, memory under large galleries, real artwork evaluation, release flows.
+- Next: open current Xcode project and run on paired iPhone; preserve app storage (do not delete installed app) until persistence is validated; perform device QA checklist; document defects with screenshots/logs.
