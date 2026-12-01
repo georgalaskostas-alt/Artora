@@ -167,6 +167,7 @@ struct LessonView: View {
         }
         .foregroundStyle(ArtoraTheme.ink)
         .background(ArtoraTheme.paper.ignoresSafeArea())
+        .artoraNavigationSurface()
         .navigationTitle(lesson.title(for: language))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .tabBar)
