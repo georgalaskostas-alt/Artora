@@ -159,3 +159,6 @@
 
 ## Artora 2.0 — κύκλος 6Ζ
 - Καμάρα, πύργος, γέφυρα, δωμάτιο, φάρος, σκάλα: έξι δίγλωσσα στάδια, 36 vector paths. 44/50 αναβαθμισμένα, 283 βήματα, 71 tests authored. Εκκρεμεί build, γεωμετρική/οπτική αξιολόγηση και coach regression.
+
+## Artora 2.0 — κύκλος 6Η
+- Λίμνη, ακτή, καταρράκτης, κοιλάδα, έρημος, δάσος: έξι δίγλωσσα στάδια, 36 vector paths. Source audit: 50 lessons, 300 steps, 0 exceptions. 73 tests authored. Εκκρεμεί build, visual QA και coach regression.
