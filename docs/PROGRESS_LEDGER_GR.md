@@ -207,3 +207,8 @@
 - GitHub Actions run 46733974468 for head `8e86fac91cd5cf9b79c7b6a701d78bb7cb5198e8`: completed/success; https://github.com/georgalaskostas-alt/Artora/actions/runs/46733974468.
 - Verified: simulator build and automated regression tests. Not verified: physical iPhone launch, camera permissions/capture, PencilKit gestures, artwork persistence/recovery, layout/accessibility, memory under large galleries, real artwork evaluation, release flows.
 - Next: open current Xcode project and run on paired iPhone; preserve app storage (do not delete installed app) until persistence is validated; perform device QA checklist; document defects with screenshots/logs.
+
+## Artora 2.0 — Physical iPhone smoke test (2026-12-01)
+- User reports PASS for all seven checks: launch/new Home, five tabs, six-stage lesson playback, Studio drawing/save/reload, camera/photo import, gallery display/share, progress persistence after relaunch.
+- Evidence: user-reported checklist, not independently observed or instrumented. Exact installed commit/device OS not independently verified. Upgrade migration, visual quality, accessibility, iPad, performance, real-artwork coach validation and StoreKit release flows remain unverified.
+- Next: visual QA screenshots, release readiness audit, educational content review, TestFlight preparation. Do not equate smoke-test success with release approval.
