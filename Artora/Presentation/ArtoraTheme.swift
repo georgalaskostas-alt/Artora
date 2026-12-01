@@ -80,3 +80,11 @@ struct ArtoraSectionHeading: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
+
+extension View {
+    func artoraNavigationSurface() -> some View {
+        self.toolbarBackground(ArtoraTheme.paper, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarColorScheme(.light, for: .navigationBar)
+    }
+}
