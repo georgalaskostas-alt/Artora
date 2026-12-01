@@ -78,3 +78,5 @@
 | Premium Home 8C | P1 | Implemented, unverified | Search, category filters, tab routing, responsive layout |
 
 | Academy Explorer 8D | P1 | Implemented, unverified | Combined filters, favorites, progress, accessibility |
+
+| Immersive lesson player 8E | P1 | Implemented, unverified | Playback, stage navigation, review sheet, accessibility |
