@@ -43,3 +43,5 @@ ArchitectureIllustrations overrides six stable lesson IDs with construction guid
 LandscapeIllustrations overrides six stable lesson IDs with construction guide exclusion.
 
 ArtoraTheme centralizes light palette, semantic typography, spacing and radii; ArtoraCardModifier, ArtoraPrimaryButtonStyle and ArtoraSectionHeading are reusable SwiftUI primitives. Existing forced light appearance retained until full adaptive palette migration.
+
+PremiumOnboardingView uses existing language/level/interest persistence and artora.practiceMinutes (5/15/30). Recommendations reuse LearnerPlan; no reminder or duration-based ranking implemented.
