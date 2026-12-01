@@ -20,7 +20,7 @@ struct AcademyRoot: View {
             NavigationStack { PhotoReviewView() }
                 .tag(AcademyTab.review)
                 .tabItem { Label(greek ? "Έλεγχος" : "Review", systemImage: "viewfinder") }
-            NavigationStack { GalleryView() }
+            NavigationStack { GalleryView(openStudio: { selectedTab = .studio }, openReview: { selectedTab = .review }) }
                 .tag(AcademyTab.gallery)
                 .tabItem { Label(greek ? "Συλλογή" : "Gallery", systemImage: "photo.on.rectangle") }
             NavigationStack {
