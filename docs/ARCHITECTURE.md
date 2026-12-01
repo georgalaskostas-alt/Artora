@@ -35,3 +35,5 @@ AnimalIllustrations overrides seven legacy lessons by stable ID, with guide excl
 ObjectIllustrations overrides eight legacy lessons by stable ID; initial guides excluded from finished references.
 
 FundamentalIllustrations overrides eight lessons. Guide roles include sphere shadow boundary; shading renderer stage indices remapped.
+
+PortraitIllustrations overrides eight stable IDs; initial construction guides excluded from final references.
