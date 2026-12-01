@@ -31,3 +31,5 @@ Flower and mushroom use six vector stages and omit initial construction guides i
 NatureIllustrations overrides four legacy vector lessons by stable ID; guides excluded from finished static references.
 
 AnimalIllustrations overrides seven legacy lessons by stable ID, with guide exclusion in finished references.
+
+ObjectIllustrations overrides eight legacy lessons by stable ID; initial guides excluded from finished references.
