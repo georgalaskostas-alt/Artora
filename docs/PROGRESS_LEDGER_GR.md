@@ -177,3 +177,6 @@
 
 ## Artora 2.0 — 8Β
 - Five-page onboarding with language, level, interest, daily practice intention and recommended lesson. Existing onboarding key preserved; existing users can reopen from settings. No notifications, no duration-based ranking. New build/device QA pending; 73 baseline tests unchanged.
+
+## Artora 2.0 — 8Γ
+- Redesigned Home: forest hero, graphite preview, real completion count, saved daily goal, seven category tiles, searchable catalog and direct Studio/Review tab routing. Goal remains informational. Existing lesson assets reused; no new artwork or tests. Build and visual QA pending.
