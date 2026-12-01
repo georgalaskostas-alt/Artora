@@ -110,3 +110,5 @@ Verify fundamental stage parity, guide exclusion, shading stage alignment, persp
 Verify portrait stage parity, nonempty paths, anatomical proportions, guide exclusion and coach regression.
 
 Verify architecture stage parity, nonempty paths, guide exclusion, perspective and coach regression.
+
+Verify full catalog 50 lessons × six stages, nonempty paths, guide exclusion, legacy test compatibility and coach regression.
