@@ -23,7 +23,7 @@ struct LessonView: View {
 
     var body: some View {
         ScrollView {
-        VStack(spacing: 20) {
+        VStack(spacing: 12) {
             HStack {
                 Text(lesson.category.name(for: language).uppercased()).font(ArtoraTheme.eyebrow).tracking(2)
                 Spacer()
@@ -49,8 +49,8 @@ struct LessonView: View {
                 .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(ArtoraTheme.soft, lineWidth: 1) }
                 .accessibilityHidden(true)
 
-            VStack(spacing: 12) {
-                HStack(spacing: 20) {
+            VStack(spacing: 6) {
+                HStack(spacing: 12) {
                     Button {
                         reveal = reduceMotion ? 1 : 0
                         playing = !reduceMotion
@@ -63,10 +63,11 @@ struct LessonView: View {
                         else { playing.toggle() }
                     } label: {
                         Image(systemName: playing && reveal < 1 ? "pause.fill" : "play.fill")
-                            .frame(width: 52, height: 44)
+                            .frame(width: 44, height: 44)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.plain)
                     .foregroundStyle(.white)
+                    .background(ArtoraTheme.forest, in: RoundedRectangle(cornerRadius: 12))
                     .disabled(reduceMotion)
                     .accessibilityLabel(playing && reveal < 1 ? (language == .greek ? "Παύση" : "Pause") : (language == .greek ? "Αναπαραγωγή" : "Play"))
                     Button { expanded.toggle() } label: {
@@ -94,6 +95,16 @@ struct LessonView: View {
             .background(ArtoraTheme.soft, in: RoundedRectangle(cornerRadius: 18))
             .tint(ArtoraTheme.accent)
 
+            Text(lesson.steps[currentStep].instruction(for: language))
+                .font(.headline)
+                .multilineTextAlignment(.leading)
+                .foregroundStyle(ArtoraTheme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Text(language == .greek ? "Σχεδίασε στο χαρτί σου και προχώρα όταν είσαι έτοιμος." : "Draw on paper and continue when you're ready.")
+                .font(.subheadline)
+                .foregroundStyle(ArtoraTheme.muted)
+                .multilineTextAlignment(.center)
             DisclosureGroup(language == .greek ? "Εργαλεία σχεδίασης" : "Drawing tools", isExpanded: $toolsExpanded) {
                 VStack(alignment: .leading, spacing: 12) {
             Toggle(language == .greek ? "Υφή μολυβιού" : "Pencil texture", isOn: $graphite)
@@ -124,16 +135,6 @@ struct LessonView: View {
 
                 }.padding(.top, 12)
             }.artoraCard()
-            Text(lesson.steps[currentStep].instruction(for: language))
-                .font(ArtoraTheme.heading)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(ArtoraTheme.ink)
-                .fixedSize(horizontal: false, vertical: true)
-
-            Text(language == .greek ? "Σχεδίασε στο χαρτί σου και προχώρα όταν είσαι έτοιμος." : "Draw on paper and continue when you're ready.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
             Button { narrator.speak(lesson.steps[currentStep].instruction(for: language), language: language) } label: { Label(language == .greek ? "Άκουσε την οδηγία" : "Listen to instruction", systemImage: "speaker.wave.2") }
             Button { playing = false; narrator.stop(); reviewPresented = true } label: {
                 Label(language == .greek ? "Έλεγξε το σχέδιό σου" : "Review your drawing", systemImage: "viewfinder")
@@ -156,7 +157,7 @@ struct LessonView: View {
                     Text(currentStep == lesson.steps.count - 1
                          ? (language == .greek ? "Ολοκλήρωση" : "Finish lesson")
                          : (language == .greek ? "Επόμενο βήμα" : "Next step"))
-                        .frame(maxWidth: .infinity).padding(.vertical, 9)
+                        .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(ArtoraPrimaryButtonStyle())
             }
