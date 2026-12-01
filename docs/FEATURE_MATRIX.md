@@ -82,3 +82,5 @@
 | Immersive lesson player 8E | P1 | Implemented, unverified | Playback, stage navigation, review sheet, accessibility |
 
 | Contextual Drawing Coach 8ST | P1 | Implemented, unverified | Lesson preselection, image import, review and advice |
+
+| Creative Studio 8Z | P1 | Implemented, unverified | PencilKit tools, palette, focus mode |
