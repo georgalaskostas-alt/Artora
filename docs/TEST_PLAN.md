@@ -128,3 +128,5 @@ Verify full catalog 50 lessons × six stages, nonempty paths, guide exclusion, l
 8Z: verify tool switching, palette, width, eraser, undo/redo, focus exit, save/reload and gallery export on iPhone/iPad. Check compact screens and tab restoration.
 
 8H: verify empty/corrupt states, title search, date order, thumbnail rendering, full-screen dismissal, share sheet and confirmed deletion. Test large galleries and memory. Build pending.
+
+8TH: verify zero/partial/full completion, milestone thresholds, goal persistence, recommendation and settings navigation. Build pending.
