@@ -195,3 +195,6 @@
 
 ## Artora 2.0 — 8Η
 - Premium gallery cards, title search, date sort, 480px ImageIO thumbnails, full-screen detail and native ShareLink. Existing storage schema unchanged; all JPEG records still loaded in memory. No new tests; build/device QA pending.
+
+## Artora 2.0 — 8Θ
+- Premium progress dashboard, actual completion ring, seven collection progress bars, five achievement thresholds, editable daily intention, recommended lesson and retained settings/personal lessons. No historical tracking or new tests. Build/device QA pending.
