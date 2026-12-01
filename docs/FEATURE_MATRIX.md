@@ -70,3 +70,5 @@
 | Architecture Academy | P2 | Authored, unverified | Perspective, stage parity, visual/coach QA |
 
 | Landscape Academy | P2 | Authored, unverified | Composition, stage parity, visual/coach QA |
+
+| Premium design system 8A | P1 | Implemented, unverified | Dynamic Type, contrast, disabled state, screen QA |
