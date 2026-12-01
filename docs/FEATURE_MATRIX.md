@@ -58,3 +58,5 @@
 | Flower and mushroom six-stage curriculum | P2 | Authored, unverified | Visual and coach regression QA |
 
 | Nature batch 2 | P2 | Authored, unverified | Six-stage parity and visual QA |
+
+| Animal Academy six-stage curriculum | P2 | Authored, unverified | Anatomy, stage parity, coach regression |
