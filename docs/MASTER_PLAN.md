@@ -61,3 +61,5 @@ Portrait Academy: eight six-stage studies authored; 38/50 redesigned.
 Architecture Academy: six six-stage studies authored; 44/50 redesigned.
 
 Landscape Academy: six six-stage studies authored; all 50 catalog lessons now redesigned, pending validation.
+
+8A: premium design system foundation and first Home/onboarding adoption. Full screen redesign remains pending.
