@@ -4,7 +4,12 @@ import UIKit
 struct ReferenceComparisonView: View {
     let image: UIImage
     let greek: Bool
-    @State private var lessonID = LessonCatalog.lessons[0].id
+    @State private var lessonID: String
+    init(image: UIImage, greek: Bool, initialLessonID: String? = nil) {
+        self.image = image
+        self.greek = greek
+        _lessonID = State(initialValue: LessonCatalog.lessons.first { $0.id == initialLessonID }?.id ?? LessonCatalog.lessons[0].id)
+    }
     @State private var result: SketchComparison?
     @State private var message = ""
     @State private var correctRotation = false
@@ -16,7 +21,7 @@ struct ReferenceComparisonView: View {
 
     var body: some View {
         VStack(alignment:.leading,spacing:12) {
-            Text(greek ? "Σύγκριση με πρότυπο" : "Compare with reference").font(.headline)
+            ArtoraSectionHeading(title: greek ? "Σύγκριση με πρότυπο" : "Compare with reference")
             Picker(greek ? "Μάθημα" : "Lesson",selection:$lessonID) {
                 ForEach(LessonCatalog.lessons) { item in Text(item.title(for:greek ? .greek : .english)).tag(item.id) }
             }
@@ -24,7 +29,7 @@ struct ReferenceComparisonView: View {
             Text(greek ? "Χρησιμοποίησε καθαρή, κάθετη φωτογραφία με το σχέδιο με το χαρτί χωρίς σκιές και περιστροφή." : "Use a clear overhead photo with your sketch without shadows or rotation.").font(.caption)
             Toggle(greek ? "Διόρθωση μικρής περιστροφής" : "Correct small rotation", isOn: $correctRotation)
             Toggle(greek ? "Τοπική αντίθεση φωτογραφίας" : "Local photo contrast", isOn: $localContrast)
-            Button(greek ? "Σύγκριση" : "Compare") { compare() }.buttonStyle(.borderedProminent).disabled(busy)
+            Button(greek ? "Σύγκριση" : "Compare") { compare() }.buttonStyle(ArtoraPrimaryButtonStyle()).disabled(busy)
             if busy { ProgressView(greek ? "Επεξεργασία…" : "Analyzing…") }
             if let result {
                 Canvas { context,size in
@@ -44,7 +49,7 @@ struct ReferenceComparisonView: View {
             }
             Text(message).font(.caption)
             Text(greek ? "Πειραματική σύγκριση pixels με κανονικοποίηση θέσης και κλίμακας, με προαιρετική μικρή περιστροφή. Δεν αποτελεί βαθμολογία ή AI αξιολόγηση." : "Experimental pixel comparison with position and scale normalization, with optional small rotation. Not a grade or AI assessment.").font(.caption).foregroundStyle(.secondary)
-        }.padding().background(.thinMaterial,in:RoundedRectangle(cornerRadius:18))
+        }.artoraCard()
         .onChange(of:lessonID) { _,_ in invalidate() }
         .onChange(of:correctRotation) { _,_ in invalidate() }
         .onChange(of:localContrast) { _,_ in invalidate() }
@@ -55,6 +60,7 @@ struct ReferenceComparisonView: View {
 
     @MainActor private func compare() {
         result = nil
+        message = ""
         let renderer = ImageRenderer(content:SketchIllustration(lessonID:lessonID,step:lesson.steps.count-1).frame(width:240,height:240).background(.white))
         renderer.scale = 1
         guard let reference = renderer.uiImage,
