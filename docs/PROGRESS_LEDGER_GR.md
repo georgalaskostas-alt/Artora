@@ -192,3 +192,6 @@
 
 ## Artora 2.0 — 8Ζ
 - Premium Studio: native PencilKit pencil/pen/marker, eight colors and custom picker, accessible tool buttons, focus mode, existing editable save and gallery export. Load once per view instance with explicit failure message. No new tests; build/device QA pending.
+
+## Artora 2.0 — 8Η
+- Premium gallery cards, title search, date sort, 480px ImageIO thumbnails, full-screen detail and native ShareLink. Existing storage schema unchanged; all JPEG records still loaded in memory. No new tests; build/device QA pending.
