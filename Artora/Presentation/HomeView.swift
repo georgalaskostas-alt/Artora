@@ -64,7 +64,8 @@ struct HomeView: View {
                     .frame(maxWidth: .infinity)
             }
             .background(ArtoraTheme.paper.ignoresSafeArea())
-            .navigationDestination(for: Lesson.self) { LessonView(lesson: $0) }
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(for: Lesson.self) { LessonView(lesson: $0).toolbar(.visible, for: .navigationBar) }
         }
     }
 
@@ -107,7 +108,7 @@ struct HomeView: View {
 
     private var journey: some View {
         NavigationLink {
-            LearningAcademyView()
+            LearningAcademyView().toolbar(.visible, for: .navigationBar)
         } label: {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
