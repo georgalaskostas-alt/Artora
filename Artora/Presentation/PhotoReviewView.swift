@@ -7,6 +7,7 @@ import AVFoundation
 import ImageIO
 
 struct PhotoReviewView: View {
+    var initialLessonID: String? = nil
     @EnvironmentObject private var progress: ProgressStore
     @EnvironmentObject private var gallery: GalleryStore
     @State private var item: PhotosPickerItem?
@@ -18,18 +19,25 @@ struct PhotoReviewView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                Text(greek ? "Φωτογράφισε το σχέδιό σου" : "Review your paper drawing").font(.title2.bold())
+                ArtoraSectionHeading(title: greek ? "Το σχέδιό σου" : "Your drawing", subtitle: greek ? "Φωτογράφισε, σύγκρινε και εξασκήσου." : "Capture, compare and practice.")
+                if let lesson = LessonCatalog.lessons.first(where: { $0.id == initialLessonID }) {
+                    Label(lesson.title(for: progress.preferredLanguage), systemImage: "book.open").artoraCard(featured: true)
+                    Text(greek ? "Η σύγκριση αφορά το τελικό σχέδιο του μαθήματος." : "Comparison uses the final drawing of the lesson.").font(.caption)
+                }
                 if let image = corrected ?? photo {
                     Image(uiImage: image).resizable().scaledToFit().clipShape(RoundedRectangle(cornerRadius: 16))
                 } else {
-                    Image(systemName:"doc.viewfinder").font(.system(size: 80)).foregroundStyle(.secondary)
+                    VStack(spacing: 12) {
+                        Image(systemName: "doc.viewfinder").font(.system(size: 64)).foregroundStyle(ArtoraTheme.accent)
+                        Text(greek ? "Καθαρή φωτογραφία από πάνω, χωρίς σκιές." : "Take a clear overhead photo without shadows.").font(.subheadline)
+                    }.frame(maxWidth: .infinity).padding(.vertical, 30).artoraCard()
                 }
                 PhotosPicker(selection: $item, matching: .images) { Label(greek ? "Επιλογή φωτογραφίας" : "Choose photo", systemImage:"photo") }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(ArtoraPrimaryButtonStyle())
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
                     Button { requestCamera() } label: { Label(greek ? "Κάμερα" : "Camera", systemImage:"camera") }.buttonStyle(.bordered)
                 }
-                if let image = corrected ?? photo { VStack { SketchFeedbackView(image: image, greek: greek); ReferenceComparisonView(image: image, greek: greek) }.id(ObjectIdentifier(image)) }
+                if let image = corrected ?? photo { VStack { SketchFeedbackView(image: image, greek: greek); ReferenceComparisonView(image: image, greek: greek, initialLessonID: initialLessonID) }.id(ObjectIdentifier(image)) }
                 if let image = corrected ?? photo {
                     Button(greek ? "Αποθήκευση στη συλλογή" : "Save to gallery") {
                         do {
@@ -46,17 +54,22 @@ struct PhotoReviewView: View {
                     Button(greek ? "Εντοπισμός χαρτιού" : "Detect paper") { detectPaper() }.buttonStyle(.bordered)
                     Button(greek ? "Αφαίρεση φωτογραφίας" : "Remove photo", role: .destructive) { photo = nil; corrected = nil; item = nil; message = "" }
                 }
-                Text(message).font(.subheadline)
+                if !message.isEmpty { Text(message).font(.subheadline).artoraCard() }
                 Text(greek ? "Η εικόνα παραμένει στη συσκευή. Η ανίχνευση χαρτιού δεν αξιολογεί την καλλιτεχνική ποιότητα." : "Your image stays on this device. Paper detection does not grade artistic quality.").font(.footnote).foregroundStyle(.secondary)
-            }.padding()
+            }.padding(ArtoraTheme.Space.page).frame(maxWidth: 760).frame(maxWidth: .infinity)
         }
+        .foregroundStyle(ArtoraTheme.ink)
+        .background(ArtoraTheme.paper.ignoresSafeArea())
         .navigationTitle(greek ? "Έλεγχος σχεδίου" : "Drawing review")
         .task(id: item) {
             guard let selected = item else { return }
             do {
-                if let data = try await selected.loadTransferable(type: Data.self), let image = Self.downsample(data), !Task.isCancelled {
-                    photo = image; corrected = nil; message = ""
+                guard let data = try await selected.loadTransferable(type: Data.self), let image = Self.downsample(data) else {
+                    if !Task.isCancelled { message = greek ? "Μη υποστηριζόμενη εικόνα." : "Unsupported image." }
+                    return
                 }
+                guard !Task.isCancelled else { return }
+                photo = image; corrected = nil; message = ""
             } catch { if !Task.isCancelled { message = greek ? "Αποτυχία εισαγωγής" : "Import failed" } }
         }
         .sheet(isPresented: $camera) { CameraCapture { image in photo = Self.downsample(image.jpegData(compressionQuality:0.9) ?? Data()) ?? image; corrected = nil; message = "" } }
