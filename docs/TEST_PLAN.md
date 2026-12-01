@@ -124,3 +124,5 @@ Verify full catalog 50 lessons × six stages, nonempty paths, guide exclusion, l
 8E: verify stage jumps, replay while playing/paused, Reduce Motion, speed, voice, tools, review dismissal and completion. Check idle playback task termination and tab restoration. Build/regression pending.
 
 8ST: verify lesson preselection after import/correction, standalone review fallback, manual reference changes, invalid photo handling, pause on review, and comparison regression. Real drawing validation remains required.
+
+8Z: verify tool switching, palette, width, eraser, undo/redo, focus exit, save/reload and gallery export on iPhone/iPad. Check compact screens and tab restoration.
