@@ -76,3 +76,5 @@
 | Premium onboarding 8B | P1 | Implemented, unverified | Navigation, preference persistence, accessibility, localization |
 
 | Premium Home 8C | P1 | Implemented, unverified | Search, category filters, tab routing, responsive layout |
+
+| Academy Explorer 8D | P1 | Implemented, unverified | Combined filters, favorites, progress, accessibility |
