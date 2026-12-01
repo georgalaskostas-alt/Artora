@@ -55,13 +55,14 @@ struct PhotoReviewView: View {
                     Button(greek ? "Αφαίρεση φωτογραφίας" : "Remove photo", role: .destructive) { photo = nil; corrected = nil; item = nil; message = "" }
                 }
                 if !message.isEmpty { Text(message).font(.subheadline).artoraCard() }
-                Text(greek ? "Η εικόνα παραμένει στη συσκευή. Η ανίχνευση χαρτιού δεν αξιολογεί την καλλιτεχνική ποιότητα." : "Your image stays on this device. Paper detection does not grade artistic quality.").font(.footnote).foregroundStyle(.secondary)
+                Text(greek ? "Η εικόνα παραμένει στη συσκευή. Η ανίχνευση χαρτιού δεν αξιολογεί την καλλιτεχνική ποιότητα." : "Your image stays on this device. Paper detection does not grade artistic quality.").font(.footnote).foregroundStyle(ArtoraTheme.muted)
             }.padding(ArtoraTheme.Space.page).frame(maxWidth: 760).frame(maxWidth: .infinity)
         }
         .foregroundStyle(ArtoraTheme.ink)
         .background(ArtoraTheme.paper.ignoresSafeArea())
         .artoraNavigationSurface()
         .navigationTitle(greek ? "Έλεγχος σχεδίου" : "Drawing review")
+        .navigationBarTitleDisplayMode(.inline)
         .task(id: item) {
             guard let selected = item else { return }
             do {
