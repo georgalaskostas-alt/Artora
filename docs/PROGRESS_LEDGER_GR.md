@@ -165,3 +165,6 @@
 
 ## Artora 2.0 — 7Α
 - Static audit found stale expectations in five test files. Updated stage counts, stroke roles and production renderer routing; retained nonempty-path assertions. No tests removed. CI execution pending; not a verified build.
+
+## Artora 2.0 — 7Β local build validation (2026-12-01)
+- User-provided Mac build log confirms BUILD SUCCEEDED for commit 0a90377, Debug iOS Simulator SDK 27.2, arm64/x86_64, deployment target 17.0. AppIntents metadata warning nonblocking. Unit tests, runtime and physical-device validation remain pending.
