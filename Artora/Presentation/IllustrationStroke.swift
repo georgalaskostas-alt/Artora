@@ -3,6 +3,13 @@ import SwiftUI
 enum IllustrationStroke: Equatable {
     case outline, construction, detail, hatching, shadow
     static func role(lessonID: String, step: Int) -> Self {
+        if FundamentalIllustrations.ids.contains(lessonID) {
+            if FundamentalIllustrations.isGuide(lessonID, step) { return .construction }
+            if lessonID == "crosshatch" && step >= 2 { return .hatching }
+            if ["sphere-shading", "cylinder", "cone", "cube"].contains(lessonID) && step >= 4 { return .hatching }
+            if lessonID == "sphere-shading" && step == 3 { return .hatching }
+            return step == 5 ? .hatching : .outline
+        }
         if NatureIllustrations.ids.contains(lessonID) || AnimalIllustrations.ids.contains(lessonID) || ObjectIllustrations.ids.contains(lessonID) {
             switch step { case 0: return .construction; case 4: return .detail; case 5: return .hatching; default: return .outline }
         }
