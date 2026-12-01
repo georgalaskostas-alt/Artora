@@ -74,3 +74,5 @@
 | Premium design system 8A | P1 | Implemented, unverified | Dynamic Type, contrast, disabled state, screen QA |
 
 | Premium onboarding 8B | P1 | Implemented, unverified | Navigation, preference persistence, accessibility, localization |
+
+| Premium Home 8C | P1 | Implemented, unverified | Search, category filters, tab routing, responsive layout |
