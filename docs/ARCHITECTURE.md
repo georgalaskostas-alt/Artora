@@ -59,3 +59,5 @@ Studio retains one editable PKDrawing and existing JPEG gallery export. Focus mo
 Gallery uses existing local JPEG records unchanged. ImageIO creates 480px thumbnails off the main actor; original JPEG remains in memory in GalleryStore. ShareLink is user initiated.
 
 ProgressDashboardView derives counts from existing catalog and ProgressStore. Daily goal is AppStorage preference only; no time tracking or historical data fabricated.
+
+AcademyRoot uses typed tab selection; native TabView/NavigationStack retained. Light appearance remains intentional until adaptive palette validated.
