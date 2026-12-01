@@ -189,3 +189,6 @@
 
 ## Artora 2.0 — 8ΣΤ
 - Contextual review preselects current lesson, explicitly compares final-stage reference, pauses narration/playback, adds premium review and advice cards and unsupported-image message. Existing geometric comparison and rule-based advice retained; no trained AI or new tests. Build/device QA pending.
+
+## Artora 2.0 — 8Ζ
+- Premium Studio: native PencilKit pencil/pen/marker, eight colors and custom picker, accessible tool buttons, focus mode, existing editable save and gallery export. Load once per view instance with explicit failure message. No new tests; build/device QA pending.
