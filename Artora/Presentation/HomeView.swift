@@ -60,7 +60,7 @@ struct HomeView: View {
                             }.buttonStyle(.plain)
                         }
                     }
-                }.padding(ArtoraTheme.Space.page).frame(maxWidth: 760)
+                }.padding(ArtoraTheme.Space.page).padding(.bottom, 24).frame(maxWidth: 760)
                     .frame(maxWidth: .infinity)
             }
             .background(ArtoraTheme.paper.ignoresSafeArea())
@@ -91,7 +91,7 @@ struct HomeView: View {
                 Text(tr("SELECTED FOR YOU", "ΕΠΙΛΕΓΜΕΝΟ ΓΙΑ ΕΣΕΝΑ")).font(ArtoraTheme.eyebrow).tracking(2)
                     .foregroundStyle(ArtoraTheme.gold)
                 SketchIllustration(lessonID: lesson.id, step: lesson.steps.count - 1, teachingStyle: true, showGuides: false, graphite: true, shading: ShadingRenderer.supports(lesson.id))
-                    .frame(height: 220).frame(maxWidth: .infinity)
+                    .frame(height: 170).frame(maxWidth: .infinity)
                     .background(ArtoraTheme.paper, in: RoundedRectangle(cornerRadius: ArtoraTheme.Radius.card))
                 Text(lesson.title(for: language)).font(ArtoraTheme.heading)
                 Text("\(lesson.steps.count) " + tr("steps", "στάδια") + " · \(lesson.durationMinutes) " + tr("min", "λεπτά")).font(.subheadline)
@@ -129,7 +129,7 @@ struct HomeView: View {
             ArtoraSectionHeading(title: tr("Create & improve", "Δημιούργησε και εξελίξου"))
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 12)], spacing: 12) {
                 quickAction(tr("Drawing studio", "Εργαστήριο"), subtitle: tr("Draw freely", "Ελεύθερη σχεδίαση"), icon: "pencil.tip", action: openStudio)
-                quickAction(tr("Drawing coach", "Drawing Coach"), subtitle: tr("Review a sketch", "Έλεγχος σχεδίου"), icon: "viewfinder", action: openReview)
+                quickAction(tr("Drawing coach", "Βοηθός σχεδίασης"), subtitle: tr("Review a sketch", "Έλεγχος σχεδίου"), icon: "viewfinder", action: openReview)
             }
         }
     }
