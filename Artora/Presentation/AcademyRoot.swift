@@ -12,29 +12,7 @@ struct AcademyRoot: View {
             NavigationStack { PhotoReviewView() }.tag(2).tabItem { Label(greek ? "Έλεγχος" : "Review", systemImage:"viewfinder") }
             NavigationStack { GalleryView() }.tag(3).tabItem { Label(greek ? "Συλλογή" : "Gallery", systemImage: "photo.on.rectangle") }
             NavigationStack {
-                List {
-                    Section(greek ? "Πρόοδος" : "Progress") {
-                        NavigationLink { PersonalAcademyView(greek: greek) } label: { Label(greek ? "Τα μαθήματά μου" : "My lessons", systemImage: "books.vertical") }
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text(greek ? "Η εξέλιξή σου" : "Your progress").font(.headline)
-                            Text("\(LessonCatalog.lessons.filter { progress.isComplete($0) }.count) / \(LessonCatalog.lessons.count)").font(.largeTitle.bold().monospacedDigit())
-                            ProgressView(value:progress.completionRate(for:LessonCatalog.lessons)).tint(ArtoraTheme.accent)
-                            Text(greek ? "Ολοκληρωμένα μαθήματα" : "Completed lessons").font(.caption)
-                        }.padding(16).frame(maxWidth: .infinity, alignment: .leading).foregroundStyle(ArtoraTheme.ink).background(ArtoraTheme.soft, in: RoundedRectangle(cornerRadius: 20))
-                        ForEach(LessonCatalog.lessons.filter { progress.isComplete($0) }) { lesson in
-                            Label(lesson.title(for:progress.preferredLanguage),systemImage:"checkmark.circle")
-                        }
-                    }
-                    Section(greek ? "Ρυθμίσεις" : "Settings") {
-                        Picker(greek ? "Γλώσσα" : "Language",selection:$progress.preferredLanguage) {
-                            ForEach(LearningLanguage.allCases) { Text($0.label).tag($0) }
-                        }
-                        NavigationLink { PrivacyOverviewView(greek: greek) } label: { Label(greek ? "Απόρρητο" : "Privacy", systemImage: "hand.raised") }
-                        NavigationLink { PremiumView(greek: greek) } label: { Label("Artora Premium", systemImage: "sparkles") }
-                        LearnerPreferencesView()
-                        Button(greek ? "Εισαγωγή" : "Show introduction") { onboarded = false }
-                    }
-                }.scrollContentBackground(.hidden).background(ArtoraTheme.paper).navigationTitle(greek ? "Η πορεία μου" : "My journey")
+                ProgressDashboardView(showIntroduction: { onboarded = false })
             }.tag(4).tabItem { Label(greek ? "Πρόοδος" : "Progress",systemImage:"chart.bar") }
         }
         .tint(ArtoraTheme.accent)
