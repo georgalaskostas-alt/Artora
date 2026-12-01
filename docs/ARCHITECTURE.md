@@ -29,3 +29,5 @@ Apple pilot excludes construction guides from finished static references; revise
 Flower and mushroom use six vector stages and omit initial construction guides in finished static references.
 
 NatureIllustrations overrides four legacy vector lessons by stable ID; guides excluded from finished static references.
+
+AnimalIllustrations overrides seven legacy lessons by stable ID, with guide exclusion in finished references.
