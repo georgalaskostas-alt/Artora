@@ -51,7 +51,7 @@ enum ShadingRenderer {
             context.fill(shadow, with: .radialGradient(
                 Gradient(colors: [ink.opacity(0.45 * amount), .clear]),
                 center: CGPoint(x: 135, y: 207), startRadius: 0, endRadius: 78))
-        case ("sphere-shading", 2):
+        case ("sphere-shading", 4):
             let sphere = Path(ellipseIn: CGRect(x: 40, y: 40, width: 160, height: 160))
             context.fill(sphere, with: .radialGradient(
                 Gradient(stops: [.init(color: .clear, location: 0),
@@ -60,12 +60,12 @@ enum ShadingRenderer {
                                  .init(color: ink.opacity(0.65 * amount), location: 0.88),
                                  .init(color: ink.opacity(0.42 * amount), location: 1)]),
                 center: CGPoint(x: 87, y: 80), startRadius: 0, endRadius: 142))
-        case ("sphere-shading", 3):
+        case ("sphere-shading", 5):
             let shadow = Path(ellipseIn: CGRect(x: 115, y: 204, width: 105, height: 15))
             context.fill(shadow, with: .radialGradient(
                 Gradient(colors: [ink.opacity(0.6 * amount), .clear]),
                 center: CGPoint(x: 145, y: 211), startRadius: 0, endRadius: 75))
-        case ("cylinder", 2):
+        case ("cylinder", 4):
             let body = Path { p in
                 p.move(to: CGPoint(x: 60, y: 57))
                 p.addQuadCurve(to: CGPoint(x: 180, y: 57), control: CGPoint(x: 120, y: 102))
@@ -74,17 +74,17 @@ enum ShadingRenderer {
                 p.closeSubpath()
             }
             context.fill(body, with: .linearGradient(Gradient(colors: [.clear, .clear, ink.opacity(0.6 * amount), ink.opacity(0.25 * amount)]), startPoint: CGPoint(x: 60, y: 120), endPoint: CGPoint(x: 180, y: 120)))
-        case ("cone", 2):
+        case ("cone", 4):
             let body = Path { p in
                 p.addLines([CGPoint(x: 120, y: 25), CGPoint(x: 195, y: 190)])
                 p.addQuadCurve(to: CGPoint(x: 45, y: 190), control: CGPoint(x: 120, y: 230))
                 p.closeSubpath()
             }
             context.fill(body, with: .linearGradient(Gradient(colors: [.clear, .clear, ink.opacity(0.6 * amount)]), startPoint: CGPoint(x: 45, y: 120), endPoint: CGPoint(x: 195, y: 120)))
-        case ("crosshatch", 1), ("crosshatch", 2):
-            for i in 0..<3 where step == 1 || i > 0 {
+        case ("crosshatch", 2), ("crosshatch", 4):
+            for i in 0..<3 where step == 2 || i > 0 {
                 let rect = CGRect(x: 20 + i * 75, y: 95, width: 50, height: 50)
-                let path = hatch(in: rect, spacing: CGFloat(12 - i * 3), crossed: step == 2)
+                let path = hatch(in: rect, spacing: CGFloat(12 - i * 3), crossed: step == 4)
                 context.stroke(path, with: .color(ink.opacity(0.22 * amount)), lineWidth: 0.8)
             }
         default: break
