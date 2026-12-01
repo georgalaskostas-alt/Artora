@@ -171,3 +171,6 @@
 
 ## Artora 2.0 — 7Β regression validation complete (2026-12-01)
 - User-provided local Xcode output: TEST SUCCEEDED, 73 tests, 0 failures, 0 unexpected, 1.823 s execution. Tested code baseline 0a90377; subsequent ledger-only commit 773281a. Simulator build and unit regression gate passed. Physical device, visual/pedagogical QA and release gates remain open. Next: Premium GUI 2.0.
+
+## Artora 2.0 — 8Α
+- Premium design tokens, reusable card/button/section heading, initial Home and onboarding integration. Existing palette compatibility and forced light mode retained. No new tests; 73/73 applies to previous baseline only. New build and visual QA pending.
