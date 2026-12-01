@@ -84,3 +84,5 @@
 | Contextual Drawing Coach 8ST | P1 | Implemented, unverified | Lesson preselection, image import, review and advice |
 
 | Creative Studio 8Z | P1 | Implemented, unverified | PencilKit tools, palette, focus mode |
+
+| Personal Gallery 8H | P1 | Implemented, unverified | Search, sorting, thumbnails, full screen, sharing |
