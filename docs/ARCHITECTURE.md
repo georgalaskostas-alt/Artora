@@ -53,3 +53,5 @@ Academy Explorer reuses ProgressStore favorites and completion, LearnerPlan and 
 LessonView reuses playback and rendering; playback task keyed by playing and exits when paused or complete. Review sheet uses existing PhotoReviewView; reference selection remains manual.
 
 PhotoReviewView passes optional initialLessonID into ReferenceComparisonView state initializer. Final-stage reference remains explicit; no stage-specific assessment. Lesson playback and narration pause when opening review.
+
+Studio retains one editable PKDrawing and existing JPEG gallery export. Focus mode hides secondary controls and tab bar. Load once per view instance.
