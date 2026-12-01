@@ -62,3 +62,5 @@
 | Animal Academy six-stage curriculum | P2 | Authored, unverified | Anatomy, stage parity, coach regression |
 
 | Object Academy six-stage curriculum | P2 | Authored, unverified | Geometry, stage parity, visual/coach QA |
+
+| Drawing Fundamentals six-stage curriculum | P2 | Authored, unverified | Geometry, shading alignment, stage parity |
