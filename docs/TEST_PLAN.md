@@ -102,3 +102,5 @@ Verify six stages and guide exclusion for flower and mushroom; review hatch plac
 Verify six stages and nonempty paths for leaf, tree, cactus and mountain, guide exclusion and coach regression.
 
 Verify animal stage parity, nonempty paths, guide exclusion, anatomy and texture fidelity, and coach regression.
+
+Verify object stage parity, nonempty paths, guide exclusion, perspective and ellipse fidelity, and coach regression.
