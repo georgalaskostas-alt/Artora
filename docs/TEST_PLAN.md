@@ -118,3 +118,5 @@ Verify full catalog 50 lessons × six stages, nonempty paths, guide exclusion, l
 8B: verify all five pages, back navigation, language switching, existing preference restoration, completion/reopen, empty recommendation, Dynamic Type and iOS 17 compatibility. Practice goal is informational only.
 
 8C: verify featured recommendation, all-complete fallback, category toggling, search, language, daily goal display, Studio/Review tab routing and accessibility sizes. Rebuild and rerun baseline tests.
+
+8D: verify combined filters, empty results, favorite persistence, collection counts, recommendation fallback and chapter navigation. Build and regression tests pending.
