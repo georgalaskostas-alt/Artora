@@ -114,3 +114,5 @@ Verify architecture stage parity, nonempty paths, guide exclusion, perspective a
 Verify full catalog 50 lessons × six stages, nonempty paths, guide exclusion, legacy test compatibility and coach regression.
 
 8A: rebuild and rerun 73 baseline tests; visually verify Home cards, onboarding button, large accessibility text and light appearance on iPhone/iPad. No new unit tests for visual primitives.
+
+8B: verify all five pages, back navigation, language switching, existing preference restoration, completion/reopen, empty recommendation, Dynamic Type and iOS 17 compatibility. Practice goal is informational only.
