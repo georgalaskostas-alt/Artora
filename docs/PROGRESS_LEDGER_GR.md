@@ -180,3 +180,6 @@
 
 ## Artora 2.0 — 8Γ
 - Redesigned Home: forest hero, graphite preview, real completion count, saved daily goal, seven category tiles, searchable catalog and direct Studio/Review tab routing. Goal remains informational. Existing lesson assets reused; no new artwork or tests. Build and visual QA pending.
+
+## Artora 2.0 — 8Δ
+- Premium Academy Explorer: seven illustrated collections with actual completion, first three recommended lessons, combined category/difficulty/favorites/search filters, independent favorite controls and retained chapter navigation. No new tests; baseline 73/73 predates GUI changes. Build and visual QA pending.
