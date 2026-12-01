@@ -57,6 +57,7 @@ struct GalleryView: View {
                 }
             }.padding(ArtoraTheme.Space.page).frame(maxWidth: 900).frame(maxWidth: .infinity)
         }.background(ArtoraTheme.paper.ignoresSafeArea())
+        .artoraNavigationSurface()
         .navigationTitle(tr("Gallery", "Συλλογή"))
         .confirmationDialog(tr("Delete artwork?", "Διαγραφή έργου;"), isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }), titleVisibility: .visible) {
             Button(tr("Delete", "Διαγραφή"), role: .destructive) {
