@@ -60,3 +60,5 @@
 | Nature batch 2 | P2 | Authored, unverified | Six-stage parity and visual QA |
 
 | Animal Academy six-stage curriculum | P2 | Authored, unverified | Anatomy, stage parity, coach regression |
+
+| Object Academy six-stage curriculum | P2 | Authored, unverified | Geometry, stage parity, visual/coach QA |
