@@ -168,3 +168,6 @@
 
 ## Artora 2.0 — 7Β local build validation (2026-12-01)
 - User-provided Mac build log confirms BUILD SUCCEEDED for commit 0a90377, Debug iOS Simulator SDK 27.2, arm64/x86_64, deployment target 17.0. AppIntents metadata warning nonblocking. Unit tests, runtime and physical-device validation remain pending.
+
+## Artora 2.0 — 7Β regression validation complete (2026-12-01)
+- User-provided local Xcode output: TEST SUCCEEDED, 73 tests, 0 failures, 0 unexpected, 1.823 s execution. Tested code baseline 0a90377; subsequent ledger-only commit 773281a. Simulator build and unit regression gate passed. Physical device, visual/pedagogical QA and release gates remain open. Next: Premium GUI 2.0.
