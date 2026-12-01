@@ -57,3 +57,5 @@ PhotoReviewView passes optional initialLessonID into ReferenceComparisonView sta
 Studio retains one editable PKDrawing and existing JPEG gallery export. Focus mode hides secondary controls and tab bar. Load once per view instance.
 
 Gallery uses existing local JPEG records unchanged. ImageIO creates 480px thumbnails off the main actor; original JPEG remains in memory in GalleryStore. ShareLink is user initiated.
+
+ProgressDashboardView derives counts from existing catalog and ProgressStore. Daily goal is AppStorage preference only; no time tracking or historical data fabricated.
