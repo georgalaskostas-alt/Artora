@@ -186,3 +186,6 @@
 
 ## Artora 2.0 — 8Ε
 - Numbered interactive stages, consolidated progress, collapsible drawing tools, hidden tab bar, review sheet, semantic typography and primary CTA. Playback loop exits when paused/complete. Review reference still manually selected; no new tests or build verification.
+
+## Artora 2.0 — 8ΣΤ
+- Contextual review preselects current lesson, explicitly compares final-stage reference, pauses narration/playback, adds premium review and advice cards and unsupported-image message. Existing geometric comparison and rule-based advice retained; no trained AI or new tests. Build/device QA pending.
