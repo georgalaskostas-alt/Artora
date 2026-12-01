@@ -5,6 +5,8 @@ import ImageIO
 struct GalleryView: View {
     @EnvironmentObject private var gallery: GalleryStore
     @EnvironmentObject private var progress: ProgressStore
+    var openStudio: () -> Void = {}
+    var openReview: () -> Void = {}
     @State private var pending: GalleryArtwork?
     @State private var failed = false
     @State private var search = ""
@@ -25,6 +27,8 @@ struct GalleryView: View {
                 }
                 if gallery.artworks.isEmpty {
                     ContentUnavailableView(tr("Your collection", "Η συλλογή σου"), systemImage: "photo.on.rectangle", description: Text(tr("Save a drawing from Review or Studio.", "Αποθήκευσε ένα σχέδιο από τον έλεγχο ή το εργαστήριο.")))
+                    Button(action: openStudio) { Label(tr("Create a drawing", "Δημιούργησε ένα σχέδιο"), systemImage: "pencil") }.buttonStyle(ArtoraPrimaryButtonStyle())
+                    Button(action: openReview) { Label(tr("Import a drawing", "Εισαγωγή σχεδίου"), systemImage: "photo") }.buttonStyle(.bordered)
                 } else {
                     VStack(alignment: .leading, spacing: 12) {
                         TextField(tr("Search artworks", "Αναζήτηση έργων"), text: $search).textFieldStyle(.roundedBorder)
@@ -59,6 +63,7 @@ struct GalleryView: View {
         }.background(ArtoraTheme.paper.ignoresSafeArea())
         .artoraNavigationSurface()
         .navigationTitle(tr("Gallery", "Συλλογή"))
+        .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog(tr("Delete artwork?", "Διαγραφή έργου;"), isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }), titleVisibility: .visible) {
             Button(tr("Delete", "Διαγραφή"), role: .destructive) {
                 if let item = pending { do { try gallery.remove(item) } catch { failed = true } }
