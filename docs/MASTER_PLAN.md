@@ -49,3 +49,5 @@ Curriculum redesign pilot: apple six stages; 49 remaining lessons require review
 Nature redesign batch 1: flower and mushroom upgraded; 3/50 curriculum pilots authored.
 
 Nature batch 2: leaf, tree, cactus and mountain upgraded; 7/50 authored.
+
+Animal Academy: seven six-stage lessons authored; 14/50 redesigned.
