@@ -223,3 +223,6 @@
 
 ## Artora 3.0 — 3.2 Advanced Drawing Engine foundation
 - Added Codable DrawingSample/DrawingStroke with bounded coordinates, pressure, width, opacity and duration; interpolated partial samples and duration-weighted sequential timeline. Added PressureStrokeRenderer with pressure-dependent segment width and opacity. Four new unit tests authored (77 total expected). Existing lesson renderer unchanged; new engine not yet connected to lesson content. No physical graphite simulation or real-time stylus capture claimed. Build and tests pending. Next: graphite rendering and pilot lesson integration.
+
+## Artora 3.0 — 3.3 Graphite pilot
+- Added deterministic tonal field and grain, clipped curved hatching and progressive cast shadow for apple stages 5–6 when teaching graphite and shading enabled. Existing outlines and geometric comparison reference unchanged. Three new tests authored (80 total expected). Up to 5760 hatch segments per frame; performance and visual quality unverified. Pressure timeline not yet integrated. Next: sequential authored strokes and performance measurement. Build/tests pending.
