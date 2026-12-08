@@ -27,6 +27,10 @@ struct SketchIllustration: View {
                     if role == .construction && !showGuides && index != step { continue }
                     let color = index == step ? ArtoraTheme.accent : ArtoraTheme.ink
                     if shading {
+                        if lessonID == "apple" && graphite && index >= 4 {
+                            AppleGraphiteRenderer.draw(step: index, reveal: index == step ? reveal : 1, grade: pencilGrade, in: ctx)
+                            continue
+                        }
                         ShadingRenderer.draw(lessonID: lessonID, step: index, reveal: index == step ? reveal : 1, grade: pencilGrade, in: ctx)
                     }
                     if !shading && role == .shadow && (index != step || reveal >= 1) {
