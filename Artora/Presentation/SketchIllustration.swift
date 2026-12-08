@@ -36,7 +36,9 @@ struct SketchIllustration: View {
                     if !shading && role == .shadow && (index != step || reveal >= 1) {
                         ctx.fill(path, with: .color(ArtoraTheme.ink.opacity(0.13)))
                     }
-                    if graphite {
+                    if graphite && lessonID == "apple" && (1...3).contains(index) {
+                        PressureStrokeRenderer.draw(AppleStrokeLesson.strokes(step: index), progress: Double(index == step ? reveal : 1), in: ctx)
+                    } else if graphite {
                         GraphiteRenderer.stroke(visible, role: role, active: index == step, in: ctx)
                     } else {
                         ctx.stroke(visible, with: .color(color.opacity(role.opacity)), style: role.style)
