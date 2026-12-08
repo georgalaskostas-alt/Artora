@@ -226,3 +226,6 @@
 
 ## Artora 3.0 — 3.3 Graphite pilot
 - Added deterministic tonal field and grain, clipped curved hatching and progressive cast shadow for apple stages 5–6 when teaching graphite and shading enabled. Existing outlines and geometric comparison reference unchanged. Three new tests authored (80 total expected). Up to 5760 hatch segments per frame; performance and visual quality unverified. Pressure timeline not yet integrated. Next: sequential authored strokes and performance measurement. Build/tests pending.
+
+## Artora 3.0 — 3.4 Sequential stroke pilot
+- Authored 15 pressure-aware cubic strokes for apple stages 2–4 (6 outline, 4 stem/detail, 5 leaf). 33 samples per stroke; duration-weighted sequential playback integrated in graphite teaching mode. Existing guide, shading, cast shadow and comparison reference retained. Three tests authored (83 total expected). Stage playback remains normalized to existing player duration; no live pen capture, direction arrow, or per-stroke controls yet. Build, visual quality and performance unverified. Next: verify pilot before catalog migration.
