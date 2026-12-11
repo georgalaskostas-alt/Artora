@@ -229,3 +229,6 @@
 
 ## Artora 3.0 — 3.4 Sequential stroke pilot
 - Authored 15 pressure-aware cubic strokes for apple stages 2–4 (6 outline, 4 stem/detail, 5 leaf). 33 samples per stroke; duration-weighted sequential playback integrated in graphite teaching mode. Existing guide, shading, cast shadow and comparison reference retained. Three tests authored (83 total expected). Stage playback remains normalized to existing player duration; no live pen capture, direction arrow, or per-stroke controls yet. Build, visual quality and performance unverified. Next: verify pilot before catalog migration.
+
+## Artora 3.0 — 3.5A reusable stroke migration
+- GitHub Actions 48140553147 completed successfully for e38adbab (3.4 baseline). Added PathStrokeAdapter converting existing line/quadratic/cubic/close elements to pressure samples, preserving separate subpaths. Integrated simple-leaf stages 2–6 in graphite mode; apple authored strokes retained. Three tests authored (86 expected). Adapter skips invalid strokes; broader migration requires geometry validation and performance checks. This is playback conversion, not new artist-reviewed artwork. New build and device QA pending.
