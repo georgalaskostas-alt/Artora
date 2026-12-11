@@ -238,3 +238,6 @@
 
 ## Artora 3.0 — 3.5C Animal Academy
 - Enabled pressure playback for all seven animal lessons (14/50 migrated). Construction guides and original-path fallback retained. Adapter timing now uses sampled curve length instead of endpoint chord, including closed curves. Two tests authored for 35 animal stages and curve duration (90 expected). Previous Nature CI 48878114497 pending at inspection; current build, tests and device QA pending. Existing animal artwork and hatch geometry unchanged; no new tonal rendering claimed.
+
+## Artora 3.0 — 3.5D Object Academy
+- Enabled pressure playback for eight object lessons (22/50 migrated). Existing guide and fallback behavior retained. Added two tests covering 40 non-guide stages and ellipse closure/timing (92 expected). Animal CI 48878389218 pending at inspection; Nature CI cancelled by newer runs. Current CI and physical visual/performance QA pending. No new artwork or tonal shading. Next: Drawing Fundamentals.
