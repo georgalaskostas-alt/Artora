@@ -235,3 +235,6 @@
 
 ## Artora 3.0 — 3.5B Nature Academy
 - CI 48815697589 success for 2beb73a. Extended pressure playback to flower, mushroom, tree, cactus and mountain, retaining leaf and authored apple pilot (7/50 lessons). Adapter now rejects entire stage on invalid geometry and renderer falls back to original path. Added two tests covering 30 converted stages and invalid geometry (88 tests expected). No new artwork or tonal shading for these five lessons; existing hatch geometry retained. New CI and device performance/visual QA pending.
+
+## Artora 3.0 — 3.5C Animal Academy
+- Enabled pressure playback for all seven animal lessons (14/50 migrated). Construction guides and original-path fallback retained. Adapter timing now uses sampled curve length instead of endpoint chord, including closed curves. Two tests authored for 35 animal stages and curve duration (90 expected). Previous Nature CI 48878114497 pending at inspection; current build, tests and device QA pending. Existing animal artwork and hatch geometry unchanged; no new tonal rendering claimed.
