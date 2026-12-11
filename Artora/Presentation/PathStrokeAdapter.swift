@@ -12,7 +12,10 @@ enum PathStrokeAdapter {
                 let p = sample(t)
                 return DrawingSample(x: Double(p.x), y: Double(p.y), pressure: 0.35 + 0.5*sin(.pi*t))
             }
-            let stroke = DrawingStroke(samples: points, width: width, opacity: 0.85, duration: max(0.15, hypot(Double(end.x-current.x), Double(end.y-current.y))/80))
+            let length = zip(points, points.dropFirst()).reduce(0.0) { total, pair in
+                total + hypot(pair.1.x - pair.0.x, pair.1.y - pair.0.y)
+            }
+            let stroke = DrawingStroke(samples: points, width: width, opacity: 0.85, duration: max(0.15, length/80))
             if stroke.isValid { result.append(stroke) } else { invalid = true }
             current = end
         }
