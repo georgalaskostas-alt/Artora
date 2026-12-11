@@ -232,3 +232,6 @@
 
 ## Artora 3.0 — 3.5A reusable stroke migration
 - GitHub Actions 48140553147 completed successfully for e38adbab (3.4 baseline). Added PathStrokeAdapter converting existing line/quadratic/cubic/close elements to pressure samples, preserving separate subpaths. Integrated simple-leaf stages 2–6 in graphite mode; apple authored strokes retained. Three tests authored (86 expected). Adapter skips invalid strokes; broader migration requires geometry validation and performance checks. This is playback conversion, not new artist-reviewed artwork. New build and device QA pending.
+
+## Artora 3.0 — 3.5B Nature Academy
+- CI 48815697589 success for 2beb73a. Extended pressure playback to flower, mushroom, tree, cactus and mountain, retaining leaf and authored apple pilot (7/50 lessons). Adapter now rejects entire stage on invalid geometry and renderer falls back to original path. Added two tests covering 30 converted stages and invalid geometry (88 tests expected). No new artwork or tonal shading for these five lessons; existing hatch geometry retained. New CI and device performance/visual QA pending.
