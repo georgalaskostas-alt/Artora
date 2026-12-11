@@ -3,6 +3,7 @@ import SwiftUI
 enum PathStrokeAdapter {
     static func strokes(from path: Path, width: Double = 1.8) -> [DrawingStroke] {
         var result: [DrawingStroke] = []
+        var invalid = false
         var current = CGPoint.zero
         var start = CGPoint.zero
         func append(_ end: CGPoint, _ sample: (Double) -> CGPoint) {
@@ -12,7 +13,7 @@ enum PathStrokeAdapter {
                 return DrawingSample(x: Double(p.x), y: Double(p.y), pressure: 0.35 + 0.5*sin(.pi*t))
             }
             let stroke = DrawingStroke(samples: points, width: width, opacity: 0.85, duration: max(0.15, hypot(Double(end.x-current.x), Double(end.y-current.y))/80))
-            if stroke.isValid { result.append(stroke) }
+            if stroke.isValid { result.append(stroke) } else { invalid = true }
             current = end
         }
         func mix(_ a: CGPoint, _ b: CGPoint, _ t: Double) -> CGPoint {
@@ -30,6 +31,6 @@ enum PathStrokeAdapter {
             case .closeSubpath: if current != start { let p = start; append(p) { mix(a,p,$0) } }
             }
         }
-        return result
+        return invalid ? [] : result
     }
 }
