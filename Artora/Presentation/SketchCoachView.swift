@@ -31,8 +31,17 @@ struct SketchCoachView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(.white, in: RoundedRectangle(cornerRadius: 12))
             }
+            let exercises = CorrectionPlan.exercises(result: result, tips: proportionTips)
+            Text(greek ? "Πλάνο εξάσκησης" : "Practice plan").font(.headline)
+            ForEach(Array(exercises.enumerated()), id: \.element.rawValue) { index, exercise in
+                HStack(alignment: .top, spacing: 10) {
+                    Text("\(index + 1)").font(.headline).foregroundStyle(ArtoraTheme.accent)
+                    Text(exercise.text(greek: greek)).font(.subheadline)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }.padding(12).background(.white, in: RoundedRectangle(cornerRadius: 12))
+            }
             Button {
-                narrator.speak((SketchCoach.advice(for: result).map { $0.text(greek: greek) } + proportionTips.map { $0.text(greek: greek) }).joined(separator: " "), language: greek ? .greek : .english)
+                narrator.speak((SketchCoach.advice(for: result).map { $0.text(greek: greek) } + proportionTips.map { $0.text(greek: greek) } + exercises.map { $0.text(greek: greek) }).joined(separator: " "), language: greek ? .greek : .english)
             } label: { Label(greek ? "Άκουσε τις συμβουλές" : "Listen to tips", systemImage: "speaker.wave.2") }.buttonStyle(.bordered)
             Text(greek ? "Πειραματικές συμβουλές βάσει αντιστοίχισης γραμμών. Δεν αξιολογούν το ταλέντο ή την ποιότητα του έργου." : "Experimental tips based on line correspondence, not artistic talent or quality.").font(.caption).foregroundStyle(.secondary)
         }.artoraCard(featured: true)
