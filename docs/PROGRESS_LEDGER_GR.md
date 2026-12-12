@@ -244,3 +244,6 @@
 
 ## Artora 3.0 — 3.5E Drawing Fundamentals
 - CI 48878632144 success for 9d04ffe. Enabled pressure playback for eight fundamentals lessons (30/50 migrated), excluding construction guides including sphere stage 3. Existing shading renderer retained. Adapter now accepts semantic opacity; hatching remains lighter across migrated lessons. Two tests authored for 39 non-guide stages, nine guide roles and opacity validation (94 expected). New CI and device QA pending; no new artwork or physical shading model.
+
+## Artora 3.0 — 3.5ST Portrait Academy
+- CI 48962661921 success for 0d84541. Enabled pressure playback for eight portrait/anatomy lessons (38/50 migrated). Refined semantic line roles for portrait facial features, nose, ear and iris while retaining eyelid outlines, guides and hatching. Two tests authored for 40 non-guide stages and semantic roles (96 expected). Existing geometry retained; no anatomical or artistic validation claimed. Current CI and device QA pending.
