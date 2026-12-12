@@ -268,3 +268,6 @@
 
 ## Artora 3.0 — 3.6D Exterior contour
 - Added four-connected exterior background flood fill, enclosed-area gate and exterior ink comparison on aligned masks. Integrated optional contour metric and exercise prioritization; open shapes fall back to existing coverage. Three tests authored (115 expected). Disconnected exterior marks and gaps can affect extraction; no semantic contour or real-world accuracy claim. Build and device validation pending.
+
+## Artora 3.0 — 3.6E Coach consistency validation
+- Fixed disagreement between contour-aware practice plan and generic displayed/spoken advice by using one contour-aware decision function. Invalid contour falls back to overall coverage; invalid overall metrics abstain. Four tests authored (119 expected), including 512 decision combinations. Prior CI 49009630710 pending at inspection; no current test execution, device timing or human validation confirmed. Next: verify CI and camera guidance prototype.
