@@ -44,6 +44,14 @@ struct LiveDrawingView: View {
                     Text(statusText).foregroundStyle(.white).padding()
                 }
             }.clipShape(RoundedRectangle(cornerRadius: 16))
+            if camera.status == .running {
+                Label(camera.paperDetected
+                      ? (greek ? "Εντοπίστηκε πιθανό χαρτί" : "Possible paper detected")
+                      : (greek ? "Αναζήτηση χαρτιού…" : "Looking for paper…"),
+                      systemImage: camera.paperDetected ? "checkmark.viewfinder" : "viewfinder")
+                    .font(.subheadline)
+                    .foregroundStyle(camera.paperDetected ? ArtoraTheme.accent : ArtoraTheme.muted)
+            }
             Text(greek ? "Διαφάνεια προτύπου" : "Reference opacity")
             Slider(value: $opacity, in: 0...1)
             Text(greek ? "Χειροκίνητη υπέρθεση. Δεν έχει ακόμη ευθυγραμμιστεί με το χαρτί." : "Manual overlay. Not yet registered to the paper.")
