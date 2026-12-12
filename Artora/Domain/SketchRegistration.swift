@@ -4,6 +4,7 @@ enum SketchRegistration {
     struct Match {
         let comparison: SketchComparison
         let degrees: Int
+        var contour: SketchComparison? = nil
     }
     static func rotate(_ mask: SketchMask, degrees: Int) -> SketchMask? {
         let n = mask.side
@@ -23,13 +24,13 @@ enum SketchRegistration {
     static func match(reference: SketchMask, drawing: SketchMask, correctRotation: Bool) -> Match? {
         guard reference.side == drawing.side, let a = SketchAlignment.normalize(reference), let b = SketchAlignment.normalize(drawing),
               let initial = SketchComparison.compare(reference:a,drawing:b) else { return nil }
-        var best = Match(comparison:initial,degrees:0)
+        var best = Match(comparison:initial,degrees:0,contour:SketchContour.compare(reference:a,drawing:b))
         func score(_ r: SketchComparison) -> Double { min(r.referenceCoverage,r.drawingCoverage) }
         if correctRotation {
             for angle in [-5,5,-10,10,-15,15] {
                 guard let rotated = rotate(b,degrees:angle), let normalized = SketchAlignment.normalize(rotated),
                       let candidate = SketchComparison.compare(reference:a,drawing:normalized) else { continue }
-                if score(candidate) > score(best.comparison)+0.02 { best = Match(comparison:candidate,degrees:angle) }
+                if score(candidate) > score(best.comparison)+0.02 { best = Match(comparison:candidate,degrees:angle,contour:SketchContour.compare(reference:a,drawing:normalized)) }
             }
         }
         return best
