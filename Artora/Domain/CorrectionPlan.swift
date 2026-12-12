@@ -16,13 +16,11 @@ enum CorrectionPlan {
         }
     }
     static func exercises(result: SketchComparison, tips: [SketchProportions.Tip], contour: SketchComparison? = nil) -> [Exercise] {
-        let advice = SketchCoach.advice(for: result)
+        let advice = SketchCoach.advice(for: result, contour: contour)
         if advice == [.retake] { return [.retake] }
         var plan: [Exercise] = []
         if tips.contains(.wider) || tips.contains(.narrower) { plan.append(.proportions) }
-        if let contour {
-            if min(contour.referenceCoverage, contour.drawingCoverage) < 0.75 { plan.append(.outline) }
-        } else if advice.contains(.outline) { plan.append(.outline) }
+        if advice.contains(.outline) { plan.append(.outline) }
         if advice.contains(.simplify) { plan.append(.cleanup) }
         if tips.contains(.balance) { plan.append(.balance) }
         if advice.contains(.compareDetails) { plan.append(.details) }
