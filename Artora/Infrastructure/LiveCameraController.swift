@@ -2,12 +2,15 @@ import AVFoundation
 import Foundation
 import Combine
 import Vision
+import CoreImage
 
 final class LiveCameraController: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     enum Status { case idle, requesting, running, denied, unavailable }
     @Published private(set) var status: Status = .idle
     @Published private(set) var paperDetected = false
     @Published private(set) var corners: PaperCorners?
+    @Published private(set) var rectifiedPaper: CGImage?
+    private let imageContext = CIContext()
     private var previousCorners: PaperCorners?
     private let output = AVCaptureVideoDataOutput()
     private var lastAnalysis = -Double.infinity
@@ -68,7 +71,7 @@ final class LiveCameraController: NSObject, ObservableObject, AVCaptureVideoData
             if self.session.isRunning { self.session.stopRunning() }
             self.lastAnalysis = -Double.infinity
             self.previousCorners = nil
-            DispatchQueue.main.async { self.paperDetected = false; self.corners = nil }
+            DispatchQueue.main.async { self.paperDetected = false; self.corners = nil; self.rectifiedPaper = nil }
             self.publish(.idle)
         }
     }
@@ -92,7 +95,8 @@ final class LiveCameraController: NSObject, ObservableObject, AVCaptureVideoData
         } catch { candidate = nil }
         let tracked = candidate?.smoothed(from: previousCorners)
         previousCorners = tracked
-        DispatchQueue.main.async { self.corners = tracked; self.paperDetected = tracked != nil }
+        let rectified = candidate.flatMap { PaperRectifier.rectify(CIImage(cvPixelBuffer: buffer), corners: $0, context: imageContext) }
+        DispatchQueue.main.async { self.corners = tracked; self.paperDetected = tracked != nil; self.rectifiedPaper = rectified }
     }
 
     private func publish(_ value: Status) {
