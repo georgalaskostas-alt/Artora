@@ -7,6 +7,8 @@ final class LiveCameraController: NSObject, ObservableObject, AVCaptureVideoData
     enum Status { case idle, requesting, running, denied, unavailable }
     @Published private(set) var status: Status = .idle
     @Published private(set) var paperDetected = false
+    @Published private(set) var corners: PaperCorners?
+    private var previousCorners: PaperCorners?
     private let output = AVCaptureVideoDataOutput()
     private var lastAnalysis = -Double.infinity
     let session = AVCaptureSession()
@@ -65,7 +67,8 @@ final class LiveCameraController: NSObject, ObservableObject, AVCaptureVideoData
             self.generation += 1
             if self.session.isRunning { self.session.stopRunning() }
             self.lastAnalysis = -Double.infinity
-            DispatchQueue.main.async { self.paperDetected = false }
+            self.previousCorners = nil
+            DispatchQueue.main.async { self.paperDetected = false; self.corners = nil }
             self.publish(.idle)
         }
     }
@@ -80,12 +83,16 @@ final class LiveCameraController: NSObject, ObservableObject, AVCaptureVideoData
         request.minimumConfidence = 0.7
         request.minimumSize = 0.3
         request.minimumAspectRatio = 0.4
-        let detected: Bool
+        var candidate: PaperCorners?
         do {
             try VNImageRequestHandler(cvPixelBuffer: buffer, orientation: .up).perform([request])
-            detected = request.results?.first != nil
-        } catch { detected = false }
-        DispatchQueue.main.async { self.paperDetected = detected }
+            if let rect = request.results?.first {
+                candidate = PaperCorners([rect.topLeft,rect.topRight,rect.bottomRight,rect.bottomLeft].map { CGPoint(x:$0.x,y:1-$0.y) })
+            }
+        } catch { candidate = nil }
+        let tracked = candidate?.smoothed(from: previousCorners)
+        previousCorners = tracked
+        DispatchQueue.main.async { self.corners = tracked; self.paperDetected = tracked != nil }
     }
 
     private func publish(_ value: Status) {
