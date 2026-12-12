@@ -277,3 +277,6 @@
 
 ## Artora 3.0 — 3.7B Paper candidate detection
 - Added AVCaptureVideoDataOutput with late-frame discard and Vision rectangle detection at most 2 Hz on serial camera queue. Added bilingual candidate status; explicit Combine import and NSObject delegate conformance. Rectangle observations contain corners but only detection status is published; no coordinate mapping, tracking, paper identity verification or perspective correction yet. Raw buffer orientation used. No new tests, build or device verification. Next: corner geometry and preview mapping.
+
+## Artora 3.0 — 3.7C Corner tracking
+- Added validated convex normalized quadrilateral, exponential smoothing (40% new sample), reset on large movement or missed detection. Published corners and mapped raw Vision coordinates through preview layer conversion; green outline prototype. Three tests authored (122 expected). Preview orientation mapping and actual device accuracy unverified; no perspective correction yet. Next: rectified paper frame.
