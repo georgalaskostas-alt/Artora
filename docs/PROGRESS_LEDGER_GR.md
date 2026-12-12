@@ -283,3 +283,11 @@
 
 ## Artora 3.0 — 3.7D/E Rectified paper prototype
 - Added Core Image perspective correction using unsmoothed corners from the same frame, bounded output to 768px, reusable CIContext and optional rectified preview with reference overlay. Rectified preview updates at sampled frame rate, not full video rate. Overlay remains approximate, not calibrated to pencil placement. No new tests or device verification. Next: physical device geometry and performance validation before automated live advice.
+
+
+## Artora 3.0 — macOS signing readiness (12 Dec 2026)
+- On Mac mini (`Georgalass-Mac-Mini`), Apple Distribution certificate for Team ID `5N7C7P29DB` was issued and imported into the login Keychain alongside the matching private key. Modulus SHA-256 matched; PKCS#12 integrity was verified, and Keychain import reported `1 identity imported`.
+- Installed Apple's WWDR G3 intermediate certificate in the login Keychain, resolving the prior `0 valid identities found` status. Final command `security find-identity -v -p codesigning` returned exactly `1 valid identities found` for `Apple Distribution: KONSTANTINOS GEORGALAS (5N7C7P29DB)`.
+- Prior Mac mini simulator test run passed 122/122 tests; physical live-camera geometry remains unvalidated. No signed archive, provisioning profile, App Store Connect record, or TestFlight build has been verified yet.
+- Next: register or verify explicit App ID `com.artora.academy`, create App Store Connect provisioning profile using the verified distribution certificate, install profile on build host, then configure signing/versioning and archive.
+- Never commit `.key`, `.p12`, provisioning profiles or account credentials to the repository.
