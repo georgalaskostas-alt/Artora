@@ -256,3 +256,6 @@
 
 ## Artora 3.0 — 3.5TH Engine Stabilization
 - CI 48969149557 success for 442aeb1 (full migration). Added immutable prepared catalog for 50 lessons, caching paths, roles and sampled strokes once per process; unknown IDs are not cached. Renderer reuses prepared data, preserving apple special shading, construction guides and fallback. Two parity tests authored (102 expected). Initial catalog construction and retained memory cost not measured; no FPS or latency improvement claimed. Current CI and device profiling pending. Next: Intelligent Drawing Coach.
+
+## Artora 3.0 — 3.6A Regional Drawing Coach
+- Verified repository already contains 3.4–3.5 migration and prepared catalog. Added 3x3 regional mismatch localization, one dominant region per missing/extra mask, minimum count and abstention on retake or malformed masks. Bilingual regional tips integrated in coach UI. Three tests authored (105 expected). Heuristic only; no semantic anatomy, calibrated confidence or artist validation. New CI and device QA pending.
