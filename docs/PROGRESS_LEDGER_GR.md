@@ -271,3 +271,6 @@
 
 ## Artora 3.0 — 3.6E Coach consistency validation
 - Fixed disagreement between contour-aware practice plan and generic displayed/spoken advice by using one contour-aware decision function. Invalid contour falls back to overall coverage; invalid overall metrics abstain. Four tests authored (119 expected), including 512 decision combinations. Prior CI 49009630710 pending at inspection; no current test execution, device timing or human validation confirmed. Next: verify CI and camera guidance prototype.
+
+## Artora 3.0 — 3.7A Live camera foundation
+- Added rear AVFoundation session on serial queue, permission handling, generation guard for permission callbacks, stop on disappearance/inactive scene, live preview, lesson picker and manual opacity overlay. Review screen navigation added. No frame output, paper registration, automatic orientation handling, interruption recovery or live assessment yet. No audio capture or upload. 119 existing tests expected; no new tests or verified build/device camera test. Next: frame pipeline and paper detection.
