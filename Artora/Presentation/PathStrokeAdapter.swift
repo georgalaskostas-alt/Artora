@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum PathStrokeAdapter {
-    static func strokes(from path: Path, width: Double = 1.8) -> [DrawingStroke] {
+    static func strokes(from path: Path, width: Double = 1.8, opacity: Double = 0.85) -> [DrawingStroke] {
         var result: [DrawingStroke] = []
         var invalid = false
         var current = CGPoint.zero
@@ -15,7 +15,7 @@ enum PathStrokeAdapter {
             let length = zip(points, points.dropFirst()).reduce(0.0) { total, pair in
                 total + hypot(pair.1.x - pair.0.x, pair.1.y - pair.0.y)
             }
-            let stroke = DrawingStroke(samples: points, width: width, opacity: 0.85, duration: max(0.15, length/80))
+            let stroke = DrawingStroke(samples: points, width: width, opacity: opacity, duration: max(0.15, length/80))
             if stroke.isValid { result.append(stroke) } else { invalid = true }
             current = end
         }
