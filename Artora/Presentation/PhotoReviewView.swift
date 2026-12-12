@@ -34,6 +34,7 @@ struct PhotoReviewView: View {
                 }
                 PhotosPicker(selection: $item, matching: .images) { Label(greek ? "Επιλογή φωτογραφίας" : "Choose photo", systemImage:"photo") }
                     .buttonStyle(ArtoraPrimaryButtonStyle())
+                NavigationLink { LiveDrawingView(greek: greek, initialLessonID: initialLessonID) } label: { Label(greek ? "Ζωντανή καθοδήγηση" : "Live guidance", systemImage: "viewfinder") }.buttonStyle(.bordered)
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
                     Button { requestCamera() } label: { Label(greek ? "Κάμερα" : "Camera", systemImage:"camera") }.buttonStyle(.bordered)
                 }
