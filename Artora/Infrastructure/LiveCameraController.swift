@@ -1,9 +1,14 @@
 import AVFoundation
 import Foundation
+import Combine
+import Vision
 
-final class LiveCameraController: ObservableObject {
+final class LiveCameraController: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     enum Status { case idle, requesting, running, denied, unavailable }
     @Published private(set) var status: Status = .idle
+    @Published private(set) var paperDetected = false
+    private let output = AVCaptureVideoDataOutput()
+    private var lastAnalysis = -Double.infinity
     let session = AVCaptureSession()
     private let queue = DispatchQueue(label: "artora.live.camera")
     private var configured = false
@@ -41,6 +46,12 @@ final class LiveCameraController: ObservableObject {
                 session.commitConfiguration(); publish(.unavailable); return
             }
             session.addInput(input)
+            guard session.canAddOutput(output) else {
+                session.removeInput(input); session.commitConfiguration(); publish(.unavailable); return
+            }
+            output.alwaysDiscardsLateVideoFrames = true
+            output.setSampleBufferDelegate(self, queue: queue)
+            session.addOutput(output)
             session.commitConfiguration()
             configured = true
         }
@@ -53,8 +64,28 @@ final class LiveCameraController: ObservableObject {
             self.wanted = false
             self.generation += 1
             if self.session.isRunning { self.session.stopRunning() }
+            self.lastAnalysis = -Double.infinity
+            DispatchQueue.main.async { self.paperDetected = false }
             self.publish(.idle)
         }
+    }
+
+    func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
+        guard wanted, let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        guard now - lastAnalysis >= 0.5 else { return }
+        lastAnalysis = now
+        let request = VNDetectRectanglesRequest()
+        request.maximumObservations = 1
+        request.minimumConfidence = 0.7
+        request.minimumSize = 0.3
+        request.minimumAspectRatio = 0.4
+        let detected: Bool
+        do {
+            try VNImageRequestHandler(cvPixelBuffer: buffer, orientation: .up).perform([request])
+            detected = request.results?.first != nil
+        } catch { detected = false }
+        DispatchQueue.main.async { self.paperDetected = detected }
     }
 
     private func publish(_ value: Status) {
