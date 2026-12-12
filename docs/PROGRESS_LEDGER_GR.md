@@ -241,3 +241,6 @@
 
 ## Artora 3.0 — 3.5D Object Academy
 - Enabled pressure playback for eight object lessons (22/50 migrated). Existing guide and fallback behavior retained. Added two tests covering 40 non-guide stages and ellipse closure/timing (92 expected). Animal CI 48878389218 pending at inspection; Nature CI cancelled by newer runs. Current CI and physical visual/performance QA pending. No new artwork or tonal shading. Next: Drawing Fundamentals.
+
+## Artora 3.0 — 3.5E Drawing Fundamentals
+- CI 48878632144 success for 9d04ffe. Enabled pressure playback for eight fundamentals lessons (30/50 migrated), excluding construction guides including sphere stage 3. Existing shading renderer retained. Adapter now accepts semantic opacity; hatching remains lighter across migrated lessons. Two tests authored for 39 non-guide stages, nine guide roles and opacity validation (94 expected). New CI and device QA pending; no new artwork or physical shading model.
