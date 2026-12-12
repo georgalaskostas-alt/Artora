@@ -262,3 +262,6 @@
 
 ## Artora 3.0 — 3.6B Proportion diagnostics
 - Added bounding-box aspect ratio and reference-relative horizontal ink balance tips, suppressing advice on low correspondence or insufficient geometry. Integrated bilingual cards and narration. Three tests authored (108 expected). Thresholds heuristic; ink balance is not anatomical symmetry; rotation of original mask may clip edges. No new build/device validation. Next: contour and exercise prioritization.
+
+## Artora 3.0 — 3.6C Adaptive correction plan
+- Added deterministic prioritized practice plan (retake override, proportions, outline practice, cleanup, balance, details, recall), maximum three exercises, bilingual numbered UI and narration. Four tests authored (112 expected). Outline advice uses existing line coverage, not independent contour segmentation. Suggested durations are instructional estimates, not measured practice. Build/tests and device QA pending. Next: contour-specific analysis and validation.
