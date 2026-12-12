@@ -259,3 +259,6 @@
 
 ## Artora 3.0 — 3.6A Regional Drawing Coach
 - Verified repository already contains 3.4–3.5 migration and prepared catalog. Added 3x3 regional mismatch localization, one dominant region per missing/extra mask, minimum count and abstention on retake or malformed masks. Bilingual regional tips integrated in coach UI. Three tests authored (105 expected). Heuristic only; no semantic anatomy, calibrated confidence or artist validation. New CI and device QA pending.
+
+## Artora 3.0 — 3.6B Proportion diagnostics
+- Added bounding-box aspect ratio and reference-relative horizontal ink balance tips, suppressing advice on low correspondence or insufficient geometry. Integrated bilingual cards and narration. Three tests authored (108 expected). Thresholds heuristic; ink balance is not anatomical symmetry; rotation of original mask may clip edges. No new build/device validation. Next: contour and exercise prioritization.
