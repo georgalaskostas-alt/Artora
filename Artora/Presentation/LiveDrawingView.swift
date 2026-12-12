@@ -46,6 +46,7 @@ struct LiveDrawingView: View {
     @StateObject private var camera = LiveCameraController()
     @Environment(\.scenePhase) private var scenePhase
     @State private var visible = false
+    @State private var showRectified = false
     @State private var opacity = 0.45
     @State private var lessonID = ""
     private var lesson: Lesson { LessonCatalog.lessons.first { $0.id == lessonID } ?? LessonCatalog.lessons[0] }
@@ -59,9 +60,19 @@ struct LiveDrawingView: View {
             ZStack {
                 Color.black
                 if camera.status == .running {
-                    LiveCameraPreview(session: camera.session, corners: camera.corners)
-                    SketchIllustration(lessonID: lesson.id, step: lesson.steps.count-1)
-                        .padding(24).opacity(opacity).allowsHitTesting(false)
+                    if showRectified {
+                        if let paper = camera.rectifiedPaper {
+                            Image(decorative: paper, scale: 1).resizable().scaledToFit()
+                                .overlay {
+                                    SketchIllustration(lessonID: lesson.id, step: lesson.steps.count-1)
+                                        .padding(24).opacity(opacity).allowsHitTesting(false)
+                                }
+                        } else { Text(greek ? "Αναζήτηση χαρτιού…" : "Looking for paper…").foregroundStyle(.white) }
+                    } else {
+                        LiveCameraPreview(session: camera.session, corners: camera.corners)
+                        SketchIllustration(lessonID: lesson.id, step: lesson.steps.count-1)
+                            .padding(24).opacity(opacity).allowsHitTesting(false)
+                    }
                 } else {
                     Text(statusText).foregroundStyle(.white).padding()
                 }
@@ -74,6 +85,7 @@ struct LiveDrawingView: View {
                     .font(.subheadline)
                     .foregroundStyle(camera.paperDetected ? ArtoraTheme.accent : ArtoraTheme.muted)
             }
+            Toggle(greek ? "Διορθωμένη προοπτική" : "Rectified paper", isOn: $showRectified)
             Text(greek ? "Διαφάνεια προτύπου" : "Reference opacity")
             Slider(value: $opacity, in: 0...1)
             Text(greek ? "Χειροκίνητη υπέρθεση. Δεν έχει ακόμη ευθυγραμμιστεί με το χαρτί." : "Manual overlay. Not yet registered to the paper.")
