@@ -247,3 +247,6 @@
 
 ## Artora 3.0 — 3.5ST Portrait Academy
 - CI 48962661921 success for 0d84541. Enabled pressure playback for eight portrait/anatomy lessons (38/50 migrated). Refined semantic line roles for portrait facial features, nose, ear and iris while retaining eyelid outlines, guides and hatching. Two tests authored for 40 non-guide stages and semantic roles (96 expected). Existing geometry retained; no anatomical or artistic validation claimed. Current CI and device QA pending.
+
+## Artora 3.0 — 3.5Z Architecture Academy
+- CI 48964137701 success for 2f30fd1. Enabled pressure playback for six architecture lessons (44/50 migrated), retaining construction guides, semantic opacity and original-path fallback. Two tests authored for 30 non-guide stages, six guide roles and inclusive canvas boundary endpoints (98 expected). Existing architectural geometry unchanged; no new artwork or perspective accuracy certification. Current CI and physical device QA pending. Next: Landscape Academy.
