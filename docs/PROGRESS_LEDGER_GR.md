@@ -253,3 +253,6 @@
 
 ## Artora 3.0 — 3.5H Landscape Academy
 - Enabled pressure playback for six landscape lessons; all 50 lesson IDs now integrated into the new playback pipeline, with guide and specialized shading exceptions. Two tests authored for 30 non-guide landscape stages and catalog uniqueness/300 stage count (100 expected). Architecture CI 48968474969 in progress at inspection. Current CI and physical visual/performance QA pending. Existing artwork retained. Next: verify full migration and address renderer performance before Intelligent Drawing Coach.
+
+## Artora 3.0 — 3.5TH Engine Stabilization
+- CI 48969149557 success for 442aeb1 (full migration). Added immutable prepared catalog for 50 lessons, caching paths, roles and sampled strokes once per process; unknown IDs are not cached. Renderer reuses prepared data, preserving apple special shading, construction guides and fallback. Two parity tests authored (102 expected). Initial catalog construction and retained memory cost not measured; no FPS or latency improvement claimed. Current CI and device profiling pending. Next: Intelligent Drawing Coach.
