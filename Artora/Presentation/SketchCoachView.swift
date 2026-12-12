@@ -3,6 +3,7 @@ import SwiftUI
 struct SketchCoachView: View {
     let result: SketchComparison
     let greek: Bool
+    var proportionTips: [SketchProportions.Tip] = []
     @StateObject private var narrator = LessonNarrator()
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -24,8 +25,14 @@ struct SketchCoachView: View {
                 }.frame(maxWidth: .infinity, alignment: .leading)
                     .padding(12).background(.white, in: RoundedRectangle(cornerRadius: 12))
             }
+            ForEach(proportionTips, id: \.rawValue) { tip in
+                Label(tip.text(greek: greek), systemImage: "ruler")
+                    .font(.subheadline).padding(12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(.white, in: RoundedRectangle(cornerRadius: 12))
+            }
             Button {
-                narrator.speak(SketchCoach.advice(for: result).map { $0.text(greek: greek) }.joined(separator: " "), language: greek ? .greek : .english)
+                narrator.speak((SketchCoach.advice(for: result).map { $0.text(greek: greek) } + proportionTips.map { $0.text(greek: greek) }).joined(separator: " "), language: greek ? .greek : .english)
             } label: { Label(greek ? "Άκουσε τις συμβουλές" : "Listen to tips", systemImage: "speaker.wave.2") }.buttonStyle(.bordered)
             Text(greek ? "Πειραματικές συμβουλές βάσει αντιστοίχισης γραμμών. Δεν αξιολογούν το ταλέντο ή την ποιότητα του έργου." : "Experimental tips based on line correspondence, not artistic talent or quality.").font(.caption).foregroundStyle(.secondary)
         }.artoraCard(featured: true)
