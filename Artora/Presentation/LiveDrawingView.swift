@@ -5,17 +5,39 @@ import UIKit
 private final class CameraPreviewSurface: UIView {
     override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
     var preview: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
+    var corners: PaperCorners?
+    private let outline = CAShapeLayer()
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        if outline.superlayer == nil { layer.addSublayer(outline) }
+        outline.frame = bounds
+        outline.fillColor = UIColor.clear.cgColor
+        outline.strokeColor = UIColor.systemGreen.cgColor
+        outline.lineWidth = 2
+        guard let corners else { outline.path = nil; return }
+        let points = corners.points.map { preview.layerPointConverted(fromCaptureDevicePoint: $0) }
+        let path = UIBezierPath()
+        path.move(to: points[0])
+        for p in points.dropFirst() { path.addLine(to: p) }
+        path.close()
+        outline.path = path.cgPath
+    }
 }
 
 private struct LiveCameraPreview: UIViewRepresentable {
     let session: AVCaptureSession
+    let corners: PaperCorners?
     func makeUIView(context: Context) -> UIView {
         let view = CameraPreviewSurface()
         view.preview.session = session
         view.preview.videoGravity = .resizeAspectFill
         return view
     }
-    func updateUIView(_ uiView: UIView, context: Context) {}
+    func updateUIView(_ uiView: UIView, context: Context) {
+        guard let view = uiView as? CameraPreviewSurface else { return }
+        view.corners = corners
+        view.setNeedsLayout()
+    }
 }
 
 struct LiveDrawingView: View {
@@ -37,7 +59,7 @@ struct LiveDrawingView: View {
             ZStack {
                 Color.black
                 if camera.status == .running {
-                    LiveCameraPreview(session: camera.session)
+                    LiveCameraPreview(session: camera.session, corners: camera.corners)
                     SketchIllustration(lessonID: lesson.id, step: lesson.steps.count-1)
                         .padding(24).opacity(opacity).allowsHitTesting(false)
                 } else {
