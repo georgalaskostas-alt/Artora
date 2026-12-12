@@ -265,3 +265,6 @@
 
 ## Artora 3.0 — 3.6C Adaptive correction plan
 - Added deterministic prioritized practice plan (retake override, proportions, outline practice, cleanup, balance, details, recall), maximum three exercises, bilingual numbered UI and narration. Four tests authored (112 expected). Outline advice uses existing line coverage, not independent contour segmentation. Suggested durations are instructional estimates, not measured practice. Build/tests and device QA pending. Next: contour-specific analysis and validation.
+
+## Artora 3.0 — 3.6D Exterior contour
+- Added four-connected exterior background flood fill, enclosed-area gate and exterior ink comparison on aligned masks. Integrated optional contour metric and exercise prioritization; open shapes fall back to existing coverage. Three tests authored (115 expected). Disconnected exterior marks and gaps can affect extraction; no semantic contour or real-world accuracy claim. Build and device validation pending.
