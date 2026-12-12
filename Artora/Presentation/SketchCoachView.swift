@@ -4,6 +4,7 @@ struct SketchCoachView: View {
     let result: SketchComparison
     let greek: Bool
     var proportionTips: [SketchProportions.Tip] = []
+    var contour: SketchComparison? = nil
     @StateObject private var narrator = LessonNarrator()
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -31,7 +32,12 @@ struct SketchCoachView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(.white, in: RoundedRectangle(cornerRadius: 12))
             }
-            let exercises = CorrectionPlan.exercises(result: result, tips: proportionTips)
+            if let contour, SketchCoach.advice(for: result) != [.retake] {
+                Text(greek ? "Αντιστοίχιση εξωτερικού περιγράμματος" : "Exterior contour correspondence").font(.headline)
+                ProgressView(value: min(contour.referenceCoverage, contour.drawingCoverage))
+                Text(greek ? "Πειραματική μέτρηση κλειστών σχημάτων, όχι βαθμός." : "Experimental closed-shape metric, not a grade.").font(.caption)
+            }
+            let exercises = CorrectionPlan.exercises(result: result, tips: proportionTips, contour: contour)
             Text(greek ? "Πλάνο εξάσκησης" : "Practice plan").font(.headline)
             ForEach(Array(exercises.enumerated()), id: \.element.rawValue) { index, exercise in
                 HStack(alignment: .top, spacing: 10) {
