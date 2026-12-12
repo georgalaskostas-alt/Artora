@@ -280,3 +280,6 @@
 
 ## Artora 3.0 — 3.7C Corner tracking
 - Added validated convex normalized quadrilateral, exponential smoothing (40% new sample), reset on large movement or missed detection. Published corners and mapped raw Vision coordinates through preview layer conversion; green outline prototype. Three tests authored (122 expected). Preview orientation mapping and actual device accuracy unverified; no perspective correction yet. Next: rectified paper frame.
+
+## Artora 3.0 — 3.7D/E Rectified paper prototype
+- Added Core Image perspective correction using unsmoothed corners from the same frame, bounded output to 768px, reusable CIContext and optional rectified preview with reference overlay. Rectified preview updates at sampled frame rate, not full video rate. Overlay remains approximate, not calibrated to pencil placement. No new tests or device verification. Next: physical device geometry and performance validation before automated live advice.
