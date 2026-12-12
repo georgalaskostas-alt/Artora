@@ -14,6 +14,16 @@ struct SketchCoachView: View {
                     Text(advice.text(greek: greek)).frame(maxWidth: .infinity, alignment: .leading)
                 }.font(.subheadline).padding(12).background(.white, in: RoundedRectangle(cornerRadius: 12))
             }
+            ForEach(RegionalSketchCoach.focus(result), id: \.missing) { region in
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(region.label(greek: greek)).font(.headline)
+                    Text(region.missing
+                         ? (greek ? "Έλεγξε τις γραμμές του προτύπου σε αυτή την περιοχή." : "Check the reference lines in this area.")
+                         : (greek ? "Σύγκρινε τις πρόσθετες γραμμές σε αυτή την περιοχή." : "Compare the additional lines in this area."))
+                        .font(.subheadline)
+                }.frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12).background(.white, in: RoundedRectangle(cornerRadius: 12))
+            }
             Button {
                 narrator.speak(SketchCoach.advice(for: result).map { $0.text(greek: greek) }.joined(separator: " "), language: greek ? .greek : .english)
             } label: { Label(greek ? "Άκουσε τις συμβουλές" : "Listen to tips", systemImage: "speaker.wave.2") }.buttonStyle(.bordered)
