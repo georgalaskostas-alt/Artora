@@ -39,7 +39,7 @@ struct SketchIllustration: View {
                     if graphite && lessonID == "apple" && (1...3).contains(index) {
                         PressureStrokeRenderer.draw(AppleStrokeLesson.strokes(step: index), progress: Double(index == step ? reveal : 1), in: ctx)
                      } else if graphite && (NatureIllustrations.ids.contains(lessonID) || AnimalIllustrations.ids.contains(lessonID) || ObjectIllustrations.ids.contains(lessonID) || FundamentalIllustrations.ids.contains(lessonID) || ["flower", "mushroom"].contains(lessonID)) && role != .construction {
-                        let strokes = PathStrokeAdapter.strokes(from: path, width: Double(role.width))
+                        let strokes = PathStrokeAdapter.strokes(from: path, width: Double(role.width), opacity: 0.85 * role.opacity)
                         if strokes.isEmpty {
                             GraphiteRenderer.stroke(visible, role: role, active: index == step, in: ctx)
                         } else {
