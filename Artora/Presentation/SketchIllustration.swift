@@ -16,14 +16,15 @@ struct SketchIllustration: View {
             ctx.translateBy(x: (size.width - 240 * scale)/2, y: (size.height - 240 * scale)/2)
             ctx.scaleBy(x: scale, y: scale)
             if teachingStyle && graphite { GraphiteRenderer.paper(in: ctx) }
-            let paths = Self.paths(for: lessonID)
-            for (index, path) in paths.prefix(max(0, step + 1)).enumerated() {
+            let stages = PreparedDrawingCatalog.stages(for: lessonID)
+            for (index, stage) in stages.prefix(max(0, step + 1)).enumerated() {
+                let path = stage.path
                 // Construction guides are not part of the finished upgraded nature references.
                 if (["apple", "flower", "mushroom"].contains(lessonID) || NatureIllustrations.ids.contains(lessonID) || AnimalIllustrations.ids.contains(lessonID) || ObjectIllustrations.ids.contains(lessonID) || PortraitIllustrations.ids.contains(lessonID) || ArchitectureIllustrations.ids.contains(lessonID) || LandscapeIllustrations.ids.contains(lessonID)) && index == 0 && step > 0 && (!teachingStyle || !showGuides) { continue }
                 if FundamentalIllustrations.isGuide(lessonID, index) && index != step && (!teachingStyle || !showGuides) { continue }
                 let visible = index == step ? path.trimmedPath(from: 0, to: min(1, max(0, reveal))) : path
                 if teachingStyle {
-                    let role = IllustrationStroke.role(lessonID: lessonID, step: index)
+                    let role = stage.role
                     if role == .construction && !showGuides && index != step { continue }
                     let color = index == step ? ArtoraTheme.accent : ArtoraTheme.ink
                     if shading {
@@ -36,15 +37,8 @@ struct SketchIllustration: View {
                     if !shading && role == .shadow && (index != step || reveal >= 1) {
                         ctx.fill(path, with: .color(ArtoraTheme.ink.opacity(0.13)))
                     }
-                    if graphite && lessonID == "apple" && (1...3).contains(index) {
-                        PressureStrokeRenderer.draw(AppleStrokeLesson.strokes(step: index), progress: Double(index == step ? reveal : 1), in: ctx)
-                     } else if graphite && (NatureIllustrations.ids.contains(lessonID) || AnimalIllustrations.ids.contains(lessonID) || ObjectIllustrations.ids.contains(lessonID) || FundamentalIllustrations.ids.contains(lessonID) || PortraitIllustrations.ids.contains(lessonID) || ArchitectureIllustrations.ids.contains(lessonID) || LandscapeIllustrations.ids.contains(lessonID) || ["flower", "mushroom"].contains(lessonID)) && role != .construction {
-                        let strokes = PathStrokeAdapter.strokes(from: path, width: Double(role.width), opacity: 0.85 * role.opacity)
-                        if strokes.isEmpty {
-                            GraphiteRenderer.stroke(visible, role: role, active: index == step, in: ctx)
-                        } else {
-                            PressureStrokeRenderer.draw(strokes, progress: Double(index == step ? reveal : 1), in: ctx)
-                        }
+                    if graphite && !stage.strokes.isEmpty {
+                        PressureStrokeRenderer.draw(stage.strokes, progress: Double(index == step ? reveal : 1), in: ctx)
                     } else if graphite {
                         GraphiteRenderer.stroke(visible, role: role, active: index == step, in: ctx)
                     } else {
