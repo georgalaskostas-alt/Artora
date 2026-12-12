@@ -11,6 +11,7 @@ struct ReferenceComparisonView: View {
         _lessonID = State(initialValue: LessonCatalog.lessons.first { $0.id == initialLessonID }?.id ?? LessonCatalog.lessons[0].id)
     }
     @State private var result: SketchComparison?
+    @State private var contour: SketchComparison?
     @State private var proportionTips: [SketchProportions.Tip] = []
     @State private var message = ""
     @State private var correctRotation = false
@@ -45,7 +46,7 @@ struct ReferenceComparisonView: View {
                 }.frame(height:210).background(.white,in:RoundedRectangle(cornerRadius:12))
                 Label(greek ? "Πορτοκαλί: γραμμές προτύπου χωρίς κοντινή αντιστοίχιση" : "Orange: unmatched reference lines",systemImage:"circle.fill").foregroundStyle(.orange)
                 Label(greek ? "Μπλε: γραμμές φωτογραφίας χωρίς κοντινή αντιστοίχιση" : "Blue: unmatched photo lines",systemImage:"circle.fill").foregroundStyle(.blue)
-                SketchCoachView(result: result, greek: greek, proportionTips: proportionTips)
+                SketchCoachView(result: result, greek: greek, proportionTips: proportionTips, contour: contour)
                 Text((greek ? "Κάλυψη προτύπου: " : "Reference coverage: ") + result.referenceCoverage.formatted(.percent.precision(.fractionLength(0))))
             }
             Text(message).font(.caption)
@@ -78,6 +79,7 @@ struct ReferenceComparisonView: View {
             busy = false
             guard let match else { message = greek ? "Η σύγκριση δεν ήταν δυνατή." : "Comparison unavailable."; return }
             proportionTips = SketchProportions.tips(reference: a, drawing: SketchRegistration.rotate(b, degrees: match.degrees) ?? b, comparison: match.comparison)
+            contour = match.contour
             result = match.comparison
             message = (greek ? "Δοκιμαστική περιστροφή: " : "Trial rotation: ") + "\(match.degrees)°"
         }
