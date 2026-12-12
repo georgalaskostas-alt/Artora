@@ -13,13 +13,18 @@ enum CoachingAdvice: String, Equatable {
     }
 }
 enum SketchCoach {
-    static func advice(for result: SketchComparison) -> [CoachingAdvice] {
+    static func advice(for result: SketchComparison, contour: SketchComparison? = nil) -> [CoachingAdvice] {
         let r = result.referenceCoverage, d = result.drawingCoverage
         guard r.isFinite, d.isFinite, (0...1).contains(r), (0...1).contains(d), min(r,d) >= 0.25 else { return [.retake] }
         var advice: [CoachingAdvice] = []
-        if r < 0.75 { advice.append(.outline) }
+        let validContour = contour.flatMap { c -> Double? in
+            guard c.referenceCoverage.isFinite, c.drawingCoverage.isFinite,
+                  (0...1).contains(c.referenceCoverage), (0...1).contains(c.drawingCoverage) else { return nil }
+            return min(c.referenceCoverage,c.drawingCoverage)
+        }
+        if (validContour ?? r) < 0.75 { advice.append(.outline) }
         if d < 0.75 { advice.append(.simplify) }
-        if advice.isEmpty { return min(r,d) >= 0.9 ? [.practice] : [.compareDetails] }
+        if advice.isEmpty { return min(r,d) >= 0.9 && (validContour ?? 1) >= 0.9 ? [.practice] : [.compareDetails] }
         return advice + [.compareDetails]
     }
 }
