@@ -274,3 +274,6 @@
 
 ## Artora 3.0 — 3.7A Live camera foundation
 - Added rear AVFoundation session on serial queue, permission handling, generation guard for permission callbacks, stop on disappearance/inactive scene, live preview, lesson picker and manual opacity overlay. Review screen navigation added. No frame output, paper registration, automatic orientation handling, interruption recovery or live assessment yet. No audio capture or upload. 119 existing tests expected; no new tests or verified build/device camera test. Next: frame pipeline and paper detection.
+
+## Artora 3.0 — 3.7B Paper candidate detection
+- Added AVCaptureVideoDataOutput with late-frame discard and Vision rectangle detection at most 2 Hz on serial camera queue. Added bilingual candidate status; explicit Combine import and NSObject delegate conformance. Rectangle observations contain corners but only detection status is published; no coordinate mapping, tracking, paper identity verification or perspective correction yet. Raw buffer orientation used. No new tests, build or device verification. Next: corner geometry and preview mapping.
