@@ -250,3 +250,6 @@
 
 ## Artora 3.0 — 3.5Z Architecture Academy
 - CI 48964137701 success for 2f30fd1. Enabled pressure playback for six architecture lessons (44/50 migrated), retaining construction guides, semantic opacity and original-path fallback. Two tests authored for 30 non-guide stages, six guide roles and inclusive canvas boundary endpoints (98 expected). Existing architectural geometry unchanged; no new artwork or perspective accuracy certification. Current CI and physical device QA pending. Next: Landscape Academy.
+
+## Artora 3.0 — 3.5H Landscape Academy
+- Enabled pressure playback for six landscape lessons; all 50 lesson IDs now integrated into the new playback pipeline, with guide and specialized shading exceptions. Two tests authored for 30 non-guide landscape stages and catalog uniqueness/300 stage count (100 expected). Architecture CI 48968474969 in progress at inspection. Current CI and physical visual/performance QA pending. Existing artwork retained. Next: verify full migration and address renderer performance before Intelligent Drawing Coach.
