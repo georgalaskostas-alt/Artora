@@ -1,0 +1,2 @@
+# First device QA
+Run scripts/prepare-local.sh using bash on a Mac with full Xcode and XcodeGen. Select a personal development team in Signing & Capabilities, connect iPhone, select device and Run. Do not commit signing credentials. Check onboarding, all tabs, lesson completion, relaunch, camera denial and cancellation, photo orientation, gallery, offline mode, VoiceOver and large text. Purchases remain disabled. Record exact device, iOS version, commit and failures. No release approval until CI and manual QA pass.
